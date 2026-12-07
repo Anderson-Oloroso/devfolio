@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 424 64" width="424" height="64" fill="none" role="img" aria-labelledby="brand-lockup-title brand-lockup-desc" data-brand="Anderson-Oloroso" data-concept="Aegis-Nexus-Lockup">
+  <title id="brand-lockup-title">Anderson-Oloroso — DevFolio Brand Lockup</title>
+  <desc id="brand-lockup-desc">Horizontal architectural lockup pairing the Aegis Nexus H-A-O monogram with custom geometric 45-degree chamfered vector lettering for ANDERSON-OLOROSO.</desc>
+
+  <!-- Architectural Brand Mark (0..64) -->
+  <g id="lockup-mark">
+    <g id="layer-routes" data-layer="routes" stroke="currentColor" stroke-width="5" stroke-linecap="butt" stroke-linejoin="miter">
+      <path id="path-routes-shell" d="M 27 8 L 18 8 L 6 20 L 6 44 L 18 56 L 27 56" />
+    </g>
+    <g id="layer-controllers" data-layer="controllers" stroke="currentColor" stroke-width="5" stroke-linecap="butt" stroke-linejoin="miter">
+      <path id="path-controllers-tie-left" d="M 6 32 L 18 32" />
+      <path id="path-controllers-arch" d="M 18 42 L 18 32 L 28 22 L 36 22 L 46 32 L 46 42" />
+      <path id="path-controllers-tie-right" d="M 46 32 L 58 32" />
+    </g>
+    <g id="layer-services" data-layer="services" stroke="var(--brand-accent, #10B981)" stroke-width="4.5" stroke-linecap="butt" stroke-linejoin="round">
+      <path id="path-services-vector-node" d="M 32 33 A 5.5 5.5 0 0 1 32 44 A 5.5 5.5 0 0 1 32 33 Z" />
+    </g>
+    <g id="layer-repositories" data-layer="repositories" stroke="currentColor" stroke-width="5" stroke-linecap="butt" stroke-linejoin="miter">
+      <path id="path-repositories-shell" d="M 37 8 L 46 8 L 58 20 L 58 44 L 46 56 L 37 56" />
+    </g>
+  </g>
+
+  <!-- Vertical Boundary Hairline -->
+  <g id="lockup-divider" data-layer="divider">
+    <line id="path-divider-rule" x1="74" y1="14" x2="74" y2="50" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.24" stroke-linecap="butt" />
+  </g>
+
+  <!-- Bespoke Geometric Vector Wordmark: ANDERSON-OLOROSO (no external fonts) -->
+  <g id="lockup-wordmark" data-layer="wordmark" stroke="currentColor" stroke-width="3.25" stroke-linecap="butt" stroke-linejoin="miter">
+    <g id="wordmark-anderson">
+      <path id="glyph-a1" d="M 90 42 L 90 27 L 95 22 L 99 22 L 104 27 L 104 42 M 90 35 L 104 35" />
+      <path id="glyph-n1" d="M 111 42 L 111 22 M 111.4 23.1 L 124.6 40.9 M 125 42 L 125 22" />
+      <path id="glyph-d1" d="M 132 22 L 141 22 L 146 27 L 146 37 L 141 42 L 132 42 Z" />
+      <path id="glyph-e1" d="M 165 22 L 153 22 L 153 42 L 165 42 M 153 32 L 163 32" />
+      <path id="glyph-r1" d="M 172 42 L 172 22 L 182 22 L 186 26 L 186 29 L 182 33 L 172 33 M 180 33 L 186 42" />
+      <path id="glyph-s1" d="M 207 26 L 203 22 L 197 22 L 193 26 L 193 29 L 196 32 L 204 32 L 207 35 L 207 38 L 203 42 L 197 42 L 193 38" />
+      <path id="glyph-o1" d="M 218 22 L 224 22 L 228 26 L 228 38 L 224 42 L 218 42 L 214 38 L 214 26 Z" />
+      <path id="glyph-n2" d="M 235 42 L 235 22 M 235.4 23.1 L 248.6 40.9 M 249 42 L 249 22" />
+    </g>
+
+    <g id="wordmark-bridge" stroke="var(--brand-accent, #10B981)" stroke-width="3.5">
+      <path id="glyph-hyphen" d="M 257 32 L 267 32" />
+    </g>
+
+    <g id="wordmark-oloroso">
+      <path id="glyph-o2" d="M 279 22 L 285 22 L 289 26 L 289 38 L 285 42 L 279 42 L 275 38 L 275 26 Z" />
+      <path id="glyph-l1" d="M 296 22 L 296 42 L 308 42" />
+      <path id="glyph-o3" d="M 319 22 L 325 22 L 329 26 L 329 38 L 325 42 L 319 42 L 315 38 L 315 26 Z" />
+      <path id="glyph-r2" d="M 336 42 L 336 22 L 346 22 L 350 26 L 350 29 L 346 33 L 336 33 M 344 33 L 350 42" />
+      <path id="glyph-o4" d="M 361 22 L 367 22 L 371 26 L 371 38 L 367 42 L 361 42 L 357 38 L 357 26 Z" />
+      <path id="glyph-s2" d="M 392 26 L 388 22 L 382 22 L 378 26 L 378 29 L 381 32 L 389 32 L 392 35 L 392 38 L 388 42 L 382 42 L 378 38" />
+      <path id="glyph-o5" d="M 403 22 L 409 22 L 413 26 L 413 38 L 409 42 L 403 42 L 399 38 L 399 26 Z" />
+    </g>
+  </g>
+</svg>
