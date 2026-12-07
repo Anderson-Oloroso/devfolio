@@ -16,7 +16,9 @@ export function ArchitectureSection({ onSelectProofFilter }: ArchitectureSection
   const activeDomain =
     STACK_DOMAINS.find((d) => d.id === activeDomainId) ?? STACK_DOMAINS[0];
   const domainSkills = TECH_SKILLS.filter((skill) => skill.domain === activeDomain.id);
-  const pipelineStages = activeDomain.pipelineFormula.split('→').map((s) => s.trim());
+  const pipelineStages = pick(activeDomain.pipelineFormula)
+    .split('→')
+    .map((s) => s.trim());
 
   const handleProofClick = (keyword: string) => {
     onSelectProofFilter(keyword);

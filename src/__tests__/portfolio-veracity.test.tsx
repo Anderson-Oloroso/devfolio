@@ -131,5 +131,15 @@ describe('DevFolio Veracity, Asset Integrity & Bilingual Parity Suite', () => {
     expect(document.documentElement.classList.contains('dark')).toBe(true);
     fireEvent.click(themeBtn);
     expect(document.documentElement.classList.contains('light')).toBe(true);
+
+    // Verify interactive Architecture Inspector Modal opens and translates
+    const inspectButtons = screen.getAllByText('Inspeccionar Arquitectura');
+    expect(inspectButtons.length).toBeGreaterThanOrEqual(14);
+    fireEvent.click(inspectButtons[0]);
+    expect(screen.getByText('Arquitectura Interna del Sistema')).toBeInTheDocument();
+
+    // Switch language while modal is open and verify instant translation inside dialog
+    fireEvent.click(enBtn);
+    expect(screen.getByText('Internal System Architecture')).toBeInTheDocument();
   });
 });

@@ -145,25 +145,25 @@ export function CareerSection() {
                         <div className="mt-2.5 grid grid-cols-1 gap-2 sm:grid-cols-2">
                           {exp.architectureLayers.map((layer, idx) => (
                             <div
-                              key={layer}
+                              key={idx}
                               className="font-mono flex items-center gap-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-2 text-xs text-[var(--fg-primary)]"
                             >
                               <span className="text-[var(--accent-primary)]">
                                 0{idx + 1}.
                               </span>
-                              <span>{layer}</span>
+                              <span>{pick(layer)}</span>
                             </div>
                           ))}
                         </div>
                       </div>
 
                       <div className="mt-4 flex flex-wrap gap-1.5">
-                        {exp.technologies.map((tech) => (
+                        {exp.technologies.map((tech, idx) => (
                           <span
-                            key={tech}
+                            key={idx}
                             className="font-mono rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-elevated)]/60 px-2.5 py-1 text-[11px] text-[var(--fg-secondary)]"
                           >
-                            {tech}
+                            {pick(tech)}
                           </span>
                         ))}
                       </div>

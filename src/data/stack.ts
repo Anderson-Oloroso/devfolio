@@ -11,7 +11,10 @@ export const STACK_DOMAINS: StackDomain[] = [
       es: 'Node.js 20/22+ LTS · Express 5 OOP · Python · TypeScript',
       en: 'Node.js 20/22+ LTS · Express 5 OOP · Python · TypeScript',
     },
-    pipelineFormula: 'routes → controllers → services → repositories',
+    pipelineFormula: {
+      es: 'routes → controllers → services → repositories',
+      en: 'routes → controllers → services → repositories',
+    },
     description: {
       es: 'Servicios desacoplados con programación orientada a objetos, validación estricta de contratos en la frontera (Zod / express-validator), DTOs y manejo centralizado de errores.',
       en: 'Decoupled services built with object-oriented patterns, strict boundary contract validation (Zod / express-validator), DTOs, and centralized error handling.',
@@ -28,7 +31,10 @@ export const STACK_DOMAINS: StackDomain[] = [
       es: 'PostgreSQL · PL/pgSQL · MySQL 8 InnoDB · Qdrant · Redis',
       en: 'PostgreSQL · PL/pgSQL · MySQL 8 InnoDB · Qdrant · Redis',
     },
-    pipelineFormula: 'requirements/ → diagram/ → ddl/ → dml/ → dql/',
+    pipelineFormula: {
+      es: 'requirements/ → diagram/ → ddl/ → dml/ → dql/',
+      en: 'requirements/ → diagram/ → ddl/ → dml/ → dql/',
+    },
     description: {
       es: 'Modelado relacional normalizado antes de escribir endpoints, procedimientos almacenados, triggers transaccionales, Row-Level Security y búsqueda vectorial híbrida.',
       en: 'Normalized relational modeling prior to coding endpoints, stored procedures, transactional triggers, Row-Level Security, and hybrid vector similarity search.',
@@ -45,7 +51,10 @@ export const STACK_DOMAINS: StackDomain[] = [
       es: 'Google Gemini API · Embeddings · Qdrant · n8n · SQLite Vector',
       en: 'Google Gemini API · Embeddings · Qdrant · n8n · SQLite Vector',
     },
-    pipelineFormula: 'PDF/Docs → Gemini Embeddings → Qdrant Payload Filter → Grounded Role',
+    pipelineFormula: {
+      es: 'PDF/Docs → Embeddings Gemini → Filtro Payload Qdrant → Rol Inalterable',
+      en: 'PDF/Docs → Gemini Embeddings → Qdrant Payload Filter → Immutable Role',
+    },
     description: {
       es: 'Asistentes empresariales y educativos con System Prompt de rol inalterable, recuperación semántica filtrada por payload y memoria conversacional sin alucinaciones fuera de dominio.',
       en: 'Enterprise and educational assistants enforcing immutable System Prompts, payload-filtered semantic retrieval, and conversational memory without out-of-domain hallucinations.',
@@ -62,7 +71,10 @@ export const STACK_DOMAINS: StackDomain[] = [
       es: 'Docker Compose · JWT/RBAC · Criptografía · Bruno · Postman',
       en: 'Docker Compose · JWT/RBAC · Cryptography · Bruno · Postman',
     },
-    pipelineFormula: 'CORS + Rate-Limit → JWT/WebAuthn → E2EE / Bcrypt → Bruno & Vitest',
+    pipelineFormula: {
+      es: 'CORS + Rate-Limit → JWT/WebAuthn → E2EE / Bcrypt → Bruno & Vitest',
+      en: 'CORS + Rate-Limit → JWT/WebAuthn → E2EE / Bcrypt → Bruno & Vitest',
+    },
     description: {
       es: 'Entornos multi-servicio reproducibles con Docker Compose, autenticación stateless y Zero-Knowledge (Argon2id / XChaCha20 / AES-128) y colecciones HTTP versionadas en Git.',
       en: 'Reproducible multi-service Docker Compose stacks, stateless and Zero-Knowledge cryptography (Argon2id / XChaCha20 / AES-128), and Git-versioned HTTP contract suites.',
@@ -261,7 +273,7 @@ export const TECH_SKILLS: TechSkillItem[] = [
   },
   {
     id: 'git-cpp',
-    name: 'Git / GitHub & C++ (En exploración)',
+    name: 'Git, GitHub & C++',
     domain: 'devops_security',
     status: 'exploring',
     roleNote: {

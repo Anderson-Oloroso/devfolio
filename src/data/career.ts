@@ -41,12 +41,31 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
       },
     ],
     architectureLayers: [
-      'Boundary Validation & Error Middleware',
-      'OMS Domain Models & Services',
-      'Redis Cache + Realtime WebSockets',
-      'Normalized SQL + Docker Stack',
+      {
+        es: 'Validación de Frontera & Middleware de Errores',
+        en: 'Boundary Validation & Error Middleware',
+      },
+      {
+        es: 'Modelos y Servicios de Dominio OMS',
+        en: 'OMS Domain Models & Services',
+      },
+      {
+        es: 'Caché Redis + WebSockets en Tiempo Real',
+        en: 'Redis Cache + Realtime WebSockets',
+      },
+      {
+        es: 'SQL Normalizado + Despliegue Docker',
+        en: 'Normalized SQL + Docker Stack',
+      },
     ],
-    technologies: ['Node.js', 'Redis', 'WebSockets', 'SQL', 'Docker', 'API Testing'],
+    technologies: [
+      { es: 'Node.js', en: 'Node.js' },
+      { es: 'Redis', en: 'Redis' },
+      { es: 'WebSockets', en: 'WebSockets' },
+      { es: 'SQL', en: 'SQL' },
+      { es: 'Docker', en: 'Docker' },
+      { es: 'Pruebas de API', en: 'API Testing' },
+    ],
   },
   {
     id: 'campuslands-alba',
@@ -83,12 +102,29 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
       },
     ],
     architectureLayers: [
-      'QR Multi-Role Pairing Guard',
-      'Medication & Fall Alert Engine',
-      'Firebase Realtime Services',
-      'Agile Scrum Sprint Governance',
+      {
+        es: 'Vinculación Multi-Rol Segura por QR',
+        en: 'QR Multi-Role Pairing Guard',
+      },
+      {
+        es: 'Motor de Recordatorios y Alerta de Caídas',
+        en: 'Medication & Fall Alert Engine',
+      },
+      {
+        es: 'Servicios Firebase en Tiempo Real',
+        en: 'Firebase Realtime Services',
+      },
+      {
+        es: 'Gobernanza Ágil de Sprints Scrum',
+        en: 'Agile Scrum Sprint Governance',
+      },
     ],
-    technologies: ['Node.js', 'Firebase', 'QR Role Auth', 'Scrum'],
+    technologies: [
+      { es: 'Node.js', en: 'Node.js' },
+      { es: 'Firebase', en: 'Firebase' },
+      { es: 'Autenticación QR por Rol', en: 'QR Role Auth' },
+      { es: 'Scrum', en: 'Scrum' },
+    ],
   },
   {
     id: 'mindef-informatica',
@@ -121,12 +157,29 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
       },
     ],
     architectureLayers: [
-      'Hardware & Software Diagnostics',
-      'Preventive & Corrective Maintenance',
-      'Digital Registry Normalization',
-      'Internal Inventory Control',
+      {
+        es: 'Diagnóstico de Equipos y Software',
+        en: 'Hardware & Software Diagnostics',
+      },
+      {
+        es: 'Mantenimiento Preventivo y Correctivo',
+        en: 'Preventive & Corrective Maintenance',
+      },
+      {
+        es: 'Normalización de Registros Digitales',
+        en: 'Digital Registry Normalization',
+      },
+      {
+        es: 'Control Interno de Inventarios',
+        en: 'Internal Inventory Control',
+      },
     ],
-    technologies: ['IT Support', 'Systems Diagnostics', 'Digital Inventories', 'Networks'],
+    technologies: [
+      { es: 'Soporte Técnico IT', en: 'IT Technical Support' },
+      { es: 'Diagnóstico de Sistemas', en: 'Systems Diagnostics' },
+      { es: 'Inventarios Digitales', en: 'Digital Inventories' },
+      { es: 'Redes', en: 'Networks' },
+    ],
   },
 ];
 

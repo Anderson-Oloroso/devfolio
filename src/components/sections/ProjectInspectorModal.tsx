@@ -109,9 +109,9 @@ export function ProjectInspectorModal({
                 </span>
                 <div className="mt-3 flex flex-wrap items-center gap-2">
                   {project.topologyNodes.map((node, index) => (
-                    <div key={node} className="flex items-center gap-2">
+                    <div key={index} className="flex items-center gap-2">
                       <span className="font-mono rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs text-[var(--fg-primary)]">
-                        {node}
+                        {pick(node)}
                       </span>
                       {index < project.topologyNodes.length - 1 && (
                         <ArrowRight
