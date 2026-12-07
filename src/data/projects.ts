@@ -55,7 +55,12 @@ export const PROJECTS_DATA: ProjectItem[] = [
       'Docker',
     ],
     repoUrl: 'https://github.com/Anderson-Oloroso/prisma-vault',
-    topologyNodes: ['React 19 + Worker E2EE', 'WebAuthn + Ed25519 Guard', 'Express 5 TS API', 'PostgreSQL 17 RLS + Redis'],
+    topologyNodes: [
+      { es: 'React 19 + Worker E2EE', en: 'React 19 + Worker E2EE' },
+      { es: 'Guardia WebAuthn + Ed25519', en: 'WebAuthn + Ed25519 Guard' },
+      { es: 'API Express 5 TS', en: 'Express 5 TS API' },
+      { es: 'PostgreSQL 17 RLS + Redis', en: 'PostgreSQL 17 RLS + Redis' },
+    ],
   },
   {
     id: 'orion-link',
@@ -128,7 +133,12 @@ export const PROJECTS_DATA: ProjectItem[] = [
         url: 'https://github.com/Anderson-Oloroso/orion-link-frontend',
       },
     ],
-    topologyNodes: ['NOC Role Workspaces', 'Dual JWT + 4-Role RBAC', 'Express 5 OOP Core', 'MySQL 8 (13 Tables + SPs)'],
+    topologyNodes: [
+      { es: 'Workspaces NOC por Rol', en: 'NOC Role Workspaces' },
+      { es: 'JWT Dual + RBAC 4 Roles', en: 'Dual JWT + 4-Role RBAC' },
+      { es: 'Núcleo Express 5 OOP', en: 'Express 5 OOP Core' },
+      { es: 'MySQL 8 (13 Tablas + SPs)', en: 'MySQL 8 (13 Tables + SPs)' },
+    ],
   },
   {
     id: 'sibila-desk-backend',
@@ -195,7 +205,12 @@ export const PROJECTS_DATA: ProjectItem[] = [
         kind: 'docs',
       },
     ],
-    topologyNodes: ['IT Support Client', 'JWT + SemVer Guard', 'Express 5 + SQL KPIs', 'MySQL 8 ↔ Qdrant 3072d'],
+    topologyNodes: [
+      { es: 'Cliente Soporte IT', en: 'IT Support Client' },
+      { es: 'Guardia JWT + SemVer', en: 'JWT + SemVer Guard' },
+      { es: 'Express 5 + KPIs SQL', en: 'Express 5 + SQL KPIs' },
+      { es: 'MySQL 8 ↔ Qdrant 3072d', en: 'MySQL 8 ↔ Qdrant 3072d' },
+    ],
   },
   {
     id: 'ecosfera',
@@ -243,7 +258,12 @@ export const PROJECTS_DATA: ProjectItem[] = [
       'YouTube Embed',
     ],
     repoUrl: 'https://github.com/Anderson-Oloroso/ecosfera',
-    topologyNodes: ['Chat & 4-Stage Studio', 'In-RAM LRU Cache Gate', 'Gemini Embedding 768d', 'Native node:sqlite BLOBs'],
+    topologyNodes: [
+      { es: 'Chat & Estudio 4 Etapas', en: 'Chat & 4-Stage Studio' },
+      { es: 'Compuerta Caché LRU RAM', en: 'In-RAM LRU Cache Gate' },
+      { es: 'Embedding Gemini 768d', en: 'Gemini Embedding 768d' },
+      { es: 'BLOBs node:sqlite Nativo', en: 'Native node:sqlite BLOBs' },
+    ],
   },
   {
     id: 'qtrail',
@@ -291,7 +311,12 @@ export const PROJECTS_DATA: ProjectItem[] = [
       'CSS3 Dual-Theme',
     ],
     repoUrl: 'https://github.com/Anderson-Oloroso/qtrail',
-    topologyNodes: ['Dual-Theme Notes UI', 'Express 5 Layered API', 'gemini-embedding-001', 'Qdrant Hybrid Payload'],
+    topologyNodes: [
+      { es: 'UI Bitema de Notas', en: 'Dual-Theme Notes UI' },
+      { es: 'API Express 5 por Capas', en: 'Express 5 Layered API' },
+      { es: 'gemini-embedding-001', en: 'gemini-embedding-001' },
+      { es: 'Payload Híbrido Qdrant', en: 'Qdrant Hybrid Payload' },
+    ],
   },
   {
     id: 'lueurfle-ecosystem',
@@ -351,7 +376,12 @@ export const PROJECTS_DATA: ProjectItem[] = [
         url: 'https://github.com/Anderson-Oloroso/lueurfle-n8n-rag',
       },
     ],
-    topologyNodes: ['Lueur OOP Web UI', 'Guardrail + %PDF- Gate', 'n8n Agent Workflows', 'Qdrant 3072d Cosine'],
+    topologyNodes: [
+      { es: 'UI Web Lueur OOP', en: 'Lueur OOP Web UI' },
+      { es: 'Guardrail + Filtro %PDF-', en: 'Guardrail + %PDF- Gate' },
+      { es: 'Flujos Agente n8n', en: 'n8n Agent Workflows' },
+      { es: 'Qdrant 3072d Cosine', en: 'Qdrant 3072d Cosine' },
+    ],
   },
   {
     id: 'nightowl',
@@ -402,7 +432,12 @@ export const PROJECTS_DATA: ProjectItem[] = [
       'n8n',
     ],
     repoUrl: 'https://github.com/Anderson-Oloroso/nightowl',
-    topologyNodes: ['DNS Ownership Check', 'API + Scanner Spec', 'PostgreSQL + MongoDB', 'Qdrant OWASP RAG'],
+    topologyNodes: [
+      { es: 'Verificación Propiedad DNS', en: 'DNS Ownership Check' },
+      { es: 'Spec API + Escáner', en: 'API + Scanner Spec' },
+      { es: 'PostgreSQL + MongoDB', en: 'PostgreSQL + MongoDB' },
+      { es: 'Qdrant Base OWASP RAG', en: 'Qdrant OWASP RAG' },
+    ],
   },
   {
     id: 'minerva-ecosystem',
@@ -467,7 +502,12 @@ export const PROJECTS_DATA: ProjectItem[] = [
       },
     ],
     diagramUrl: './assets/diagrams/minerva-diagram.png',
-    topologyNodes: ['Minerva RBAC Web UI', 'Passport JWT + Rate Limit', 'Express 5 Services', 'MySQL 8 Pools + Triggers'],
+    topologyNodes: [
+      { es: 'UI Web Minerva RBAC', en: 'Minerva RBAC Web UI' },
+      { es: 'Passport JWT + Rate Limit', en: 'Passport JWT + Rate Limit' },
+      { es: 'Servicios Express 5', en: 'Express 5 Services' },
+      { es: 'MySQL 8 Pools + Triggers', en: 'MySQL 8 Pools + Triggers' },
+    ],
   },
   {
     id: 'karenflix-backend',
@@ -513,7 +553,12 @@ export const PROJECTS_DATA: ProjectItem[] = [
     ],
     repoUrl: 'https://github.com/Anderson-Oloroso/karenflix-backend',
     diagramUrl: './assets/diagrams/karenflix-diagram.png',
-    topologyNodes: ['Swagger / Client Request', 'Tiered Rate Limit + JWT', 'Time-Decay Ranking Core', 'MySQL 8 ACID InnoDB'],
+    topologyNodes: [
+      { es: 'Petición Swagger / Cliente', en: 'Swagger / Client Request' },
+      { es: 'Rate Limit por Nivel + JWT', en: 'Tiered Rate Limit + JWT' },
+      { es: 'Ranking Decaimiento Temporal', en: 'Time-Decay Ranking Core' },
+      { es: 'MySQL 8 ACID InnoDB', en: 'MySQL 8 ACID InnoDB' },
+    ],
   },
   {
     id: 'tessa',
@@ -550,7 +595,12 @@ export const PROJECTS_DATA: ProjectItem[] = [
     ],
     technologies: ['n8n', 'Qdrant', 'Google Gemini', 'MongoDB', 'RAG'],
     repoUrl: 'https://github.com/Anderson-Oloroso/tessa',
-    topologyNodes: ['Store Policy PDFs', 'n8n Ingestion & Agent', 'Qdrant tech_solutions', 'MongoDB Chat Memory'],
+    topologyNodes: [
+      { es: 'PDFs Políticas Tienda', en: 'Store Policy PDFs' },
+      { es: 'Ingesta & Agente n8n', en: 'n8n Ingestion & Agent' },
+      { es: 'Qdrant tech_solutions', en: 'Qdrant tech_solutions' },
+      { es: 'Memoria Chat MongoDB', en: 'MongoDB Chat Memory' },
+    ],
   },
   {
     id: 'lotusneo',
@@ -595,7 +645,12 @@ export const PROJECTS_DATA: ProjectItem[] = [
         kind: 'app',
       },
     ],
-    topologyNodes: ['lotusneo.dev DNS', 'Semantic HTML5 + SRI', 'ES6 Theme & i18n', 'Project Hub Matrix'],
+    topologyNodes: [
+      { es: 'DNS lotusneo.dev', en: 'lotusneo.dev DNS' },
+      { es: 'HTML5 Semántico + SRI', en: 'Semantic HTML5 + SRI' },
+      { es: 'Tema & i18n ES6', en: 'ES6 Theme & i18n' },
+      { es: 'Matriz Central Proyectos', en: 'Project Hub Matrix' },
+    ],
   },
   {
     id: 'tech-zone',
@@ -632,7 +687,12 @@ export const PROJECTS_DATA: ProjectItem[] = [
     ],
     technologies: ['PostgreSQL', 'PL/pgSQL', 'ER Modeling', 'SQL (DDL/DML/DQL)'],
     repoUrl: 'https://github.com/Anderson-Oloroso/tech-zone',
-    topologyNodes: ['requirements.md', 'ER Relational Diagram', 'DDL Schema & Indexes', 'PL/pgSQL + DQL Reports'],
+    topologyNodes: [
+      { es: 'requirements.md', en: 'requirements.md' },
+      { es: 'Diagrama Relacional ER', en: 'ER Relational Diagram' },
+      { es: 'Esquema DDL & Índices', en: 'DDL Schema & Indexes' },
+      { es: 'PL/pgSQL + Reportes DQL', en: 'PL/pgSQL + DQL Reports' },
+    ],
   },
   {
     id: 'master-pass',
@@ -669,7 +729,12 @@ export const PROJECTS_DATA: ProjectItem[] = [
     ],
     technologies: ['Python 3.10+', 'AES-128 (Fernet)', 'SHA-256', 'OS secrets', 'CustomTkinter', 'PyInstaller'],
     repoUrl: 'https://github.com/Anderson-Oloroso/master-pass',
-    topologyNodes: ['CustomTkinter GUI', 'SHA-256 Master PIN', 'OS secrets Generator', 'AES-128 Fernet Vault'],
+    topologyNodes: [
+      { es: 'Interfaz CustomTkinter', en: 'CustomTkinter GUI' },
+      { es: 'PIN Maestro SHA-256', en: 'SHA-256 Master PIN' },
+      { es: 'Generador secrets SO', en: 'OS secrets Generator' },
+      { es: 'Bóveda Fernet AES-128', en: 'AES-128 Fernet Vault' },
+    ],
   },
   {
     id: 'node-express-core',
@@ -706,6 +771,11 @@ export const PROJECTS_DATA: ProjectItem[] = [
     ],
     technologies: ['Node.js 20 ESM', 'Express 5', 'MySQL 8', 'Docker Compose', 'SemVer', 'Bruno'],
     repoUrl: 'https://github.com/Anderson-Oloroso/node-express-core',
-    topologyNodes: ['Bruno HTTP Suites', 'Rate Limit & Validators', '6 Express 5 Modules', 'MySQL 8 Alpine Pool'],
+    topologyNodes: [
+      { es: 'Colecciones HTTP Bruno', en: 'Bruno HTTP Suites' },
+      { es: 'Rate Limit & Validadores', en: 'Rate Limit & Validators' },
+      { es: '6 Módulos Express 5', en: '6 Express 5 Modules' },
+      { es: 'Pool MySQL 8 Alpine', en: 'MySQL 8 Alpine Pool' },
+    ],
   },
 ];

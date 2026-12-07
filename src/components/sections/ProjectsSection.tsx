@@ -250,9 +250,9 @@ export function ProjectsSection({
                       {/* 4-Stage Topology Mini Blueprint */}
                       <div className="mt-4 flex flex-wrap items-center gap-1.5 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-elevated)] px-3.5 py-2.5">
                         {project.topologyNodes.map((node, idx) => (
-                          <div key={node} className="flex items-center gap-1.5">
+                          <div key={idx} className="flex items-center gap-1.5">
                             <span className="font-mono text-[11px] text-[var(--fg-primary)]">
-                              {node}
+                              {pick(node)}
                             </span>
                             {idx < project.topologyNodes.length - 1 && (
                               <ArrowRight

@@ -52,8 +52,8 @@ export interface ExperienceItem {
   badge: BilingualText;
   summary: BilingualText;
   highlights: BilingualText[];
-  architectureLayers: string[];
-  technologies: string[];
+  architectureLayers: BilingualText[];
+  technologies: BilingualText[];
 }
 
 export interface EducationItem {
@@ -80,7 +80,7 @@ export interface StackDomain {
   id: StackDomainId;
   title: BilingualText;
   subtitle: BilingualText;
-  pipelineFormula: string;
+  pipelineFormula: BilingualText;
   description: BilingualText;
   accentColor: string;
 }
@@ -133,7 +133,7 @@ export interface ProjectItem {
   liveEndpoints?: LiveEndpointLink[];
   sisterRepos?: SisterRepoLink[];
   diagramUrl?: string;
-  topologyNodes: [string, string, string, string];
+  topologyNodes: [BilingualText, BilingualText, BilingualText, BilingualText];
 }
 
 export interface HobbyItem {
