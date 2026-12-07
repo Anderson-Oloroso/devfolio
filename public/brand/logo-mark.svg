@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" role="img" aria-labelledby="brand-mark-title brand-mark-desc" data-brand="Anderson-Oloroso" data-concept="Aegis-Nexus">
+  <title id="brand-mark-title">Anderson-Oloroso — Aegis Nexus Brand Mark</title>
+  <desc id="brand-mark-desc">Architectural H-A-O monogram and perimeter boundary lattice with a central semantic vector core, structured into four kinetic backend layers: routes, controllers, services, and repositories.</desc>
+
+  <!-- Layer 1: Routes / Boundary Ingress Gate (Left H-Column + Top-Left Chamfer) -->
+  <g id="layer-routes" data-layer="routes" stroke="currentColor" stroke-width="5" stroke-linecap="butt" stroke-linejoin="miter">
+    <path id="path-routes-shell" d="M 27 8 L 18 8 L 6 20 L 6 44 L 18 56 L 27 56" />
+  </g>
+
+  <!-- Layer 2: Controllers / Structural A-Bridge & H-Crossbar Validation -->
+  <g id="layer-controllers" data-layer="controllers" stroke="currentColor" stroke-width="5" stroke-linecap="butt" stroke-linejoin="miter">
+    <path id="path-controllers-tie-left" d="M 6 32 L 18 32" />
+    <path id="path-controllers-arch" d="M 18 42 L 18 32 L 28 22 L 36 22 L 46 32 L 46 42" />
+    <path id="path-controllers-tie-right" d="M 46 32 L 58 32" />
+  </g>
+
+  <!-- Layer 3: Services / Semantic Vector Core (O-Node Anchor) -->
+  <g id="layer-services" data-layer="services" stroke="var(--brand-accent, #10B981)" stroke-width="4.5" stroke-linecap="butt" stroke-linejoin="round">
+    <path id="path-services-vector-node" d="M 32 33 A 5.5 5.5 0 0 1 32 44 A 5.5 5.5 0 0 1 32 33 Z" />
+  </g>
+
+  <!-- Layer 4: Repositories / Persistence Bastion (Right H-Column + Bottom-Right Chamfer) -->
+  <g id="layer-repositories" data-layer="repositories" stroke="currentColor" stroke-width="5" stroke-linecap="butt" stroke-linejoin="miter">
+    <path id="path-repositories-shell" d="M 37 8 L 46 8 L 58 20 L 58 44 L 46 56 L 37 56" />
+  </g>
+</svg>
