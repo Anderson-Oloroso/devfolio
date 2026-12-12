@@ -5,6 +5,8 @@ import { useGitHubSync } from './hooks/useGitHubSync';
 import { Navbar } from './components/layout/Navbar';
 import { CommandPalette } from './components/layout/CommandPalette';
 import { Footer } from './components/layout/Footer';
+import { ScrollProgressSpine } from './components/ui/ScrollProgressSpine';
+import { TechMarqueeRibbon } from './components/ui/TechMarqueeRibbon';
 import { HeroSection } from './components/sections/HeroSection';
 import { ArchitectureSection } from './components/sections/ArchitectureSection';
 import { ProjectsSection } from './components/sections/ProjectsSection';
@@ -30,6 +32,7 @@ function DevFolioShell() {
 
   return (
     <div className="bg-architectural-grid relative min-h-screen">
+      <ScrollProgressSpine />
       <Navbar onOpenCommandPalette={() => setCommandOpen(true)} />
 
       <main id="main-content">
@@ -37,6 +40,7 @@ function DevFolioShell() {
           githubSync={githubSync}
           onOpenCommandPalette={() => setCommandOpen(true)}
         />
+        <TechMarqueeRibbon />
         <ArchitectureSection onSelectProofFilter={setProofKeyword} />
         <ProjectsSection
           githubSync={githubSync}

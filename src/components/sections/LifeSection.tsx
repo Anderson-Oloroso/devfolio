@@ -52,9 +52,18 @@ export function LifeSection() {
         {/* Asymmetric Editorial Photo Bento Grid (8 Verified Personal Interests) */}
         <div className="mt-12 grid auto-rows-[220px] grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-4">
           {HOBBIES_DATA.map((hobby, index) => (
-            <button
+            <motion.button
               key={hobby.id}
               type="button"
+              initial={{ opacity: 0, y: 20, scale: 0.98 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, amount: 0.12 }}
+              transition={{
+                duration: 0.5,
+                delay: index * 0.05,
+                ease: [0.16, 1, 0.3, 1],
+              }}
+              whileHover={{ y: -3 }}
               onClick={() => setSelectedIndex(index)}
               className={`group relative cursor-pointer overflow-hidden rounded-3xl border border-[var(--border-hairline)] text-left focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)] ${hobby.spanClass}`}
             >
@@ -84,7 +93,7 @@ export function LifeSection() {
                   {pick(hobby.story)}
                 </p>
               </div>
-            </button>
+            </motion.button>
           ))}
         </div>
       </div>
