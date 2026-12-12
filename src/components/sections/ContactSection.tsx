@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { PROFILE_DATA } from '../../data/profile';
+import { KineticSection } from '../ui/KineticSection';
 
 export function ContactSection() {
   const { pick, t } = useLanguage();
@@ -23,11 +24,8 @@ export function ContactSection() {
   };
 
   return (
-    <section
-      id="contact"
-      className="border-t border-[var(--border-hairline)] px-4 py-20 sm:px-6 sm:py-28"
-    >
-      <div className="mx-auto max-w-7xl">
+    <KineticSection id="contact">
+      <div>
         <div className="surface-card overflow-hidden rounded-3xl p-6 sm:p-10 lg:p-12">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
             {/* Left 6 Columns: Narrative, Philosophy & Direct Email Actions */}
@@ -214,6 +212,6 @@ export function ContactSection() {
           </div>
         </div>
       </div>
-    </section>
+    </KineticSection>
   );
 }

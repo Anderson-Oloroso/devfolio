@@ -15,6 +15,7 @@ import {
   EXPERIENCE_DATA,
 } from '../../data/career';
 import { PROFILE_DATA } from '../../data/profile';
+import { KineticSection } from '../ui/KineticSection';
 import { IsometricStackPreview } from './IsometricStackPreview';
 
 export function CareerSection() {
@@ -25,11 +26,8 @@ export function CareerSection() {
   );
 
   return (
-    <section
-      id="career"
-      className="border-t border-[var(--border-hairline)] px-4 py-20 sm:px-6 sm:py-28"
-    >
-      <div className="mx-auto max-w-7xl">
+    <KineticSection id="career">
+      <div>
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-3xl">
             <h2 className="font-display text-3xl font-bold tracking-tight text-[var(--fg-primary)] sm:text-4xl">
@@ -301,6 +299,6 @@ export function CareerSection() {
           </aside>
         </div>
       </div>
-    </section>
+    </KineticSection>
   );
 }
