@@ -140,5 +140,12 @@ describe('DevFolio Veracity, Asset Integrity & Bilingual Parity Suite', () => {
     // Switch language while modal is open and verify instant translation inside dialog
     fireEvent.click(enBtn);
     expect(screen.getByText('Internal System Architecture')).toBeInTheDocument();
+
+    // Enforce zero presence of removed CV endorsements or MINDEF entry
+    const fullText = document.body.textContent ?? '';
+    expect(fullText).not.toMatch(/Ministerio de la Defensa/i);
+    expect(fullText).not.toMatch(/Rodrigo Ram[ií]rez/i);
+    expect(fullText).not.toMatch(/Francisco Antonio Boc/i);
+    expect(fullText).not.toMatch(/Brandon Estiben Ix[eé]n/i);
   });
 });

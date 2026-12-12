@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import type { ProjectItem } from '../../types/portfolio';
+import { ProjectVisualBanner } from './ProjectVisualBanner';
 
 interface ProjectInspectorModalProps {
   project: ProjectItem | null;
@@ -87,6 +88,8 @@ export function ProjectInspectorModal({
 
             {/* Scrollable Body */}
             <div className="space-y-6 overflow-y-auto px-6 py-6">
+              <ProjectVisualBanner project={project} size="modal" />
+
               {project.isSpecPhase && (
                 <div className="flex items-start gap-3 rounded-2xl border border-[var(--accent-tertiary)]/40 bg-[var(--accent-tertiary)]/10 p-4 text-xs leading-relaxed text-[var(--fg-primary)]">
                   <AlertCircle

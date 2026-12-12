@@ -2,6 +2,17 @@
 
 All notable changes to **DevFolio** are documented in this file following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2026-12-11
+
+### Added
+- **Kinetic Scroll Choreography (`ScrollProgressSpine` & `TechMarqueeRibbon`):** Continuous spring-driven top progress rail, desktop section waypoint spine with live percentage counter, and dual-track counter-scrolling technical marquee.
+- **Bespoke Visual Project Schematics (`ProjectVisualBanner`):** Custom animated SVG schematics and framed architecture diagram previews across all 14 project cards and the Architecture Inspector modal (Zero-Knowledge vault rings, FTTH dBm optical waveform, SQL KPI chart, 16-bar RAG equalizer, cosine constellation, OCEAN bars, and Mini-SOC radar).
+- **Interactive Layer Packet Simulator (`LivePipelineVisualizer`):** Live request packet trace simulator inside the Architecture Workbench with stage latency telemetry.
+- **3D Perspective Hero & Isometric Stack Inspector (`IsometricStackPreview`):** Pointer-reactive 3D perspective stage and count-up telemetry in the Hero, plus an animated 4-slab isometric layer inspector in the Career section and scroll-choreographed photo Bento cards.
+
+### Removed
+- Streamlined the Career section to focus exclusively on active software engineering roles without public CV reference blocks.
+
 ## [1.0.0] - 2026-12-07
 
 ### Added

@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowRight, CheckCircle2, Compass, Layers, Terminal } from 'lucide-react';
+import { CheckCircle2, Compass, Layers } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { STACK_DOMAINS, TECH_SKILLS } from '../../data/stack';
 import type { StackDomainId } from '../../types/portfolio';
+import { LivePipelineVisualizer } from './LivePipelineVisualizer';
 
 interface ArchitectureSectionProps {
   onSelectProofFilter: (keyword: string) => void;
@@ -89,40 +90,13 @@ export function ArchitectureSection({ onSelectProofFilter }: ArchitectureSection
             })}
           </div>
 
-          {/* Right 7 Columns: Active Pipeline Diagram + Verified Tooling Cards */}
+          {/* Right 7 Columns: Live Animated Layer Circuit + Verified Tooling Cards */}
           <div className="lg:col-span-7">
             <div className="surface-card rounded-3xl p-5 sm:p-7">
-              {/* Visual Execution Pipeline Bar */}
-              <div className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-elevated)] p-4">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-2 text-xs font-semibold text-[var(--fg-secondary)]">
-                    <Terminal
-                      className="h-3.5 w-3.5 text-[var(--accent-primary)]"
-                      aria-hidden="true"
-                    />
-                    <span>{t.architecture.pipelineLabel}</span>
-                  </span>
-                  <span className="font-mono text-[11px] text-[var(--fg-muted)]">
-                    Spec-First · Anderson-Oloroso
-                  </span>
-                </div>
-
-                <div className="mt-3 flex flex-wrap items-center gap-2">
-                  {pipelineStages.map((stage, idx) => (
-                    <div key={stage} className="flex items-center gap-2">
-                      <span className="font-mono rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-medium text-[var(--fg-primary)]">
-                        {stage}
-                      </span>
-                      {idx < pipelineStages.length - 1 && (
-                        <ArrowRight
-                          className="h-3.5 w-3.5 shrink-0 text-[var(--accent-primary)]"
-                          aria-hidden="true"
-                        />
-                      )}
-                    </div>
-                  ))}
-                </div>
-              </div>
+              <LivePipelineVisualizer
+                stages={pipelineStages}
+                accentColor={activeDomain.accentColor}
+              />
 
               <p className="mt-4 text-xs text-[var(--fg-muted)]">
                 {t.architecture.activeLayerHint}
