@@ -54,9 +54,6 @@ describe('DevFolio Veracity, Asset Integrity & Bilingual Parity Suite', () => {
       'public/assets/profile/hnk.jpeg',
       'public/assets/cv/CV_Personalizado_Henrik_Anderson_Oloroso.pdf',
       ...HOBBIES_DATA.map((h) => `public/${h.imageUrl.replace(/^\.\//, '')}`),
-      ...PROJECTS_DATA.filter((p) => p.diagramUrl).map(
-        (p) => `public/${p.diagramUrl!.replace(/^\.\//, '')}`,
-      ),
     ];
 
     for (const relPath of requiredFiles) {

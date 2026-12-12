@@ -125,7 +125,6 @@ export interface ProjectItem {
   demoUrl?: string;
   liveEndpoints?: LiveEndpointLink[];
   sisterRepos?: SisterRepoLink[];
-  diagramUrl?: string;
   topologyNodes: [BilingualText, BilingualText, BilingualText, BilingualText];
 }
 
