@@ -16,6 +16,7 @@ import {
   MapPin,
 } from 'lucide-react';
 import { BrandLogo } from '../brand/BrandLogo';
+import { ExplodableBrandCore } from '../brand/ExplodableBrandCore';
 import { VectorTopologyCanvas } from '../canvas/VectorTopologyCanvas';
 import { useLanguage } from '../../context/LanguageContext';
 import { PROFILE_DATA } from '../../data/profile';
@@ -82,9 +83,10 @@ function AnimatedCounter({
 }
 
 export function HeroSection({ githubSync, onOpenCommandPalette }: HeroSectionProps) {
-  const { pick, t } = useLanguage();
+  const { lang, pick, t } = useLanguage();
   const prefersReducedMotion = Boolean(useReducedMotion());
   const [localTime, setLocalTime] = useState<string>(formatGuatemalaTime);
+  const [heroStageMode, setHeroStageMode] = useState<'core' | 'lattice'>('core');
 
   // Subtle 3D Tilt Physics for the Architectural Portrait & Topology Stage
   const mouseX = useMotionValue(0);
@@ -300,12 +302,48 @@ export function HeroSection({ githubSync, onOpenCommandPalette }: HeroSectionPro
               }
               className="surface-card relative overflow-hidden rounded-3xl p-4 sm:p-5"
             >
-              {/* Background Interactive Topology Canvas Layer */}
-              <div className="relative h-52 w-full overflow-hidden rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-elevated)] sm:h-56">
-                <VectorTopologyCanvas />
-                <div className="pointer-events-none absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-[11px] text-[var(--fg-muted)]">
-                  <span className="font-mono truncate">{t.hero.interactiveHint}</span>
+              {/* Interactive Stage Switcher: Explodable H-A-O Monolith vs Vector Lattice */}
+              <div className="mb-3 flex items-center justify-between gap-2">
+                <span className="font-mono text-[11px] font-semibold text-[var(--fg-muted)]">
+                  {lang === 'en' ? 'INTERACTIVE STAGE' : 'ESCENARIO INTERACTIVO'}
+                </span>
+                <div className="inline-flex rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-elevated)] p-0.5">
+                  <button
+                    type="button"
+                    onClick={() => setHeroStageMode('core')}
+                    className={`cursor-pointer rounded-lg px-2.5 py-1 font-mono text-[10px] font-semibold transition-colors ${
+                      heroStageMode === 'core'
+                        ? 'bg-[var(--accent-primary)] text-white'
+                        : 'text-[var(--fg-secondary)] hover:text-[var(--fg-primary)]'
+                    }`}
+                  >
+                    {lang === 'en' ? 'H·A·O Core' : 'Núcleo H·A·O'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setHeroStageMode('lattice')}
+                    className={`cursor-pointer rounded-lg px-2.5 py-1 font-mono text-[10px] font-semibold transition-colors ${
+                      heroStageMode === 'lattice'
+                        ? 'bg-[var(--accent-primary)] text-white'
+                        : 'text-[var(--fg-secondary)] hover:text-[var(--fg-primary)]'
+                    }`}
+                  >
+                    {lang === 'en' ? 'Vector Net' : 'Red Vectorial'}
+                  </button>
                 </div>
+              </div>
+
+              <div className="relative h-56 w-full overflow-hidden rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-elevated)] sm:h-60">
+                {heroStageMode === 'core' ? (
+                  <ExplodableBrandCore />
+                ) : (
+                  <>
+                    <VectorTopologyCanvas />
+                    <div className="pointer-events-none absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-[11px] text-[var(--fg-muted)]">
+                      <span className="font-mono truncate">{t.hero.interactiveHint}</span>
+                    </div>
+                  </>
+                )}
               </div>
 
               {/* Editorial Portrait & Bespoke Monogram Signature Card */}
