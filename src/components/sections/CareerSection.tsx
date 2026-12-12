@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import {
-  Award,
   Briefcase,
   CheckCircle2,
   Download,
@@ -13,14 +12,17 @@ import { useLanguage } from '../../context/LanguageContext';
 import {
   ADAPTIVE_SKILLS,
   EDUCATION_DATA,
-  ENDORSEMENTS_DATA,
   EXPERIENCE_DATA,
 } from '../../data/career';
 import { PROFILE_DATA } from '../../data/profile';
+import { IsometricStackPreview } from './IsometricStackPreview';
 
 export function CareerSection() {
   const { pick, t } = useLanguage();
   const [activeTab, setActiveTab] = useState<'experience' | 'education'>('experience');
+  const [selectedExpId, setSelectedExpId] = useState<string>(
+    EXPERIENCE_DATA[0]?.id ?? 'softplus-oms',
+  );
 
   return (
     <section
@@ -93,11 +95,23 @@ export function CareerSection() {
                   transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
                   className="space-y-6"
                 >
-                  {EXPERIENCE_DATA.map((exp) => (
-                    <article
-                      key={exp.id}
-                      className="surface-card rounded-3xl p-6 sm:p-7"
-                    >
+                  {EXPERIENCE_DATA.map((exp) => {
+                    const isFocused = exp.id === selectedExpId;
+                    return (
+                      <motion.article
+                        key={exp.id}
+                        initial={{ opacity: 0, y: 18 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true, amount: 0.15 }}
+                        transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+                        onMouseEnter={() => setSelectedExpId(exp.id)}
+                        onClick={() => setSelectedExpId(exp.id)}
+                        className={`surface-card cursor-pointer rounded-3xl p-6 transition-colors sm:p-7 ${
+                          isFocused
+                            ? 'border-[var(--accent-primary)]/60'
+                            : 'hover:border-[var(--border-strong)]'
+                        }`}
+                      >
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <span className="font-mono rounded-full bg-[var(--accent-primary-soft)] px-3 py-1 text-xs font-semibold text-[var(--accent-primary)]">
                           {pick(exp.badge)}
@@ -167,8 +181,9 @@ export function CareerSection() {
                           </span>
                         ))}
                       </div>
-                    </article>
-                  ))}
+                      </motion.article>
+                    );
+                  })}
                 </motion.div>
               ) : (
                 <motion.div
@@ -179,11 +194,16 @@ export function CareerSection() {
                   transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
                   className="space-y-6"
                 >
-                  {EDUCATION_DATA.map((edu) => (
-                    <article
-                      key={edu.id}
-                      className="surface-card rounded-3xl p-6 sm:p-7"
-                    >
+                  {EDUCATION_DATA.map((edu) => {
+                    return (
+                      <motion.article
+                        key={edu.id}
+                        initial={{ opacity: 0, y: 18 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true, amount: 0.15 }}
+                        transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+                        className="surface-card rounded-3xl p-6 sm:p-7"
+                      >
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <span className="font-display text-sm font-bold text-[var(--accent-primary)]">
                           {edu.institution}
@@ -221,15 +241,22 @@ export function CareerSection() {
                           </div>
                         ))}
                       </div>
-                    </article>
-                  ))}
+                      </motion.article>
+                    );
+                  })}
                 </motion.div>
               )}
             </AnimatePresence>
           </div>
 
-          {/* Right 4 Columns: Adaptive Skills, CV Endorsements & Direct Resume Download */}
+          {/* Right 4 Columns: 3D Isometric Layer Inspector, Adaptive Skills & Direct Resume Download */}
           <aside className="space-y-6 lg:col-span-4">
+            <IsometricStackPreview
+              experiences={EXPERIENCE_DATA}
+              selectedId={selectedExpId}
+              onSelect={setSelectedExpId}
+            />
+
             {/* Adaptive Capabilities */}
             <div className="surface-card rounded-3xl p-6">
               <div className="flex items-center gap-2">
@@ -252,34 +279,6 @@ export function CareerSection() {
                   </li>
                 ))}
               </ul>
-            </div>
-
-            {/* Official CV Endorsements */}
-            <div className="surface-card rounded-3xl p-6">
-              <div className="flex items-center gap-2">
-                <Award className="h-4 w-4 text-[var(--accent-secondary)]" aria-hidden="true" />
-                <h3 className="font-display text-lg font-bold text-[var(--fg-primary)]">
-                  {t.career.endorsementsHeading}
-                </h3>
-              </div>
-              <div className="mt-4 space-y-3">
-                {ENDORSEMENTS_DATA.map((refItem) => (
-                  <div
-                    key={refItem.id}
-                    className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-elevated)] p-3.5"
-                  >
-                    <p className="font-display text-sm font-bold text-[var(--fg-primary)]">
-                      {refItem.name}
-                    </p>
-                    <p className="mt-0.5 text-xs font-medium text-[var(--accent-primary)]">
-                      {pick(refItem.title)}
-                    </p>
-                    <p className="mt-1 text-[11px] text-[var(--fg-muted)]">
-                      {pick(refItem.relationship)}
-                    </p>
-                  </div>
-                ))}
-              </div>
             </div>
 
             {/* Official PDF Callout */}

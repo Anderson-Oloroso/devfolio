@@ -1,5 +1,11 @@
-import { useEffect, useState } from 'react';
-import { motion, useReducedMotion } from 'motion/react';
+import { useEffect, useState, type PointerEvent } from 'react';
+import {
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+  useTransform,
+} from 'motion/react';
 import {
   ArrowDownRight,
   Clock,
@@ -34,10 +40,73 @@ function formatGuatemalaTime(): string {
   }
 }
 
+function AnimatedCounter({
+  value,
+  suffix = '',
+  reduced,
+}: {
+  value: number;
+  suffix?: string;
+  reduced: boolean;
+}) {
+  const [display, setDisplay] = useState(reduced ? value : 0);
+
+  useEffect(() => {
+    if (reduced) {
+      setDisplay(value);
+      return;
+    }
+    let raf = 0;
+    const duration = 1100;
+    const start = performance.now();
+
+    const step = (now: number) => {
+      const elapsed = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - elapsed, 3);
+      setDisplay(Math.round(value * eased));
+      if (elapsed < 1) {
+        raf = window.requestAnimationFrame(step);
+      }
+    };
+
+    raf = window.requestAnimationFrame(step);
+    return () => window.cancelAnimationFrame(raf);
+  }, [reduced, value]);
+
+  return (
+    <>
+      {display.toLocaleString('en-US')}
+      {suffix}
+    </>
+  );
+}
+
 export function HeroSection({ githubSync, onOpenCommandPalette }: HeroSectionProps) {
   const { pick, t } = useLanguage();
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = Boolean(useReducedMotion());
   const [localTime, setLocalTime] = useState<string>(formatGuatemalaTime);
+
+  // Subtle 3D Tilt Physics for the Architectural Portrait & Topology Stage
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+  const springX = useSpring(mouseX, { stiffness: 180, damping: 24 });
+  const springY = useSpring(mouseY, { stiffness: 180, damping: 24 });
+  const rotateX = useTransform(springY, [-0.5, 0.5], [5, -5]);
+  const rotateY = useTransform(springX, [-0.5, 0.5], [-6, 6]);
+
+  const handleStageMove = (event: PointerEvent<HTMLDivElement>) => {
+    if (prefersReducedMotion) return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    const nx = (event.clientX - rect.left) / rect.width - 0.5;
+    const ny = (event.clientY - rect.top) / rect.height - 0.5;
+    mouseX.set(nx);
+    mouseY.set(ny);
+  };
+
+  const handleStageLeave = () => {
+    mouseX.set(0);
+    mouseY.set(0);
+  };
 
   useEffect(() => {
     const interval = window.setInterval(() => {
@@ -50,7 +119,7 @@ export function HeroSection({ githubSync, onOpenCommandPalette }: HeroSectionPro
     prefersReducedMotion
       ? {}
       : {
-          initial: { opacity: 0, y: 18 },
+          initial: { opacity: 0, y: 20 },
           animate: { opacity: 1, y: 0 },
           transition: {
             delay,
@@ -62,12 +131,21 @@ export function HeroSection({ githubSync, onOpenCommandPalette }: HeroSectionPro
   return (
     <section
       id="home"
-      className="relative overflow-hidden px-4 pt-6 pb-16 sm:px-6 sm:pt-10 sm:pb-24"
+      className="relative overflow-hidden px-4 pt-6 pb-16 sm:px-6 sm:pt-10 sm:pb-20"
     >
-      {/* Subtle Architectural Radial Atmosphere */}
-      <div
+      {/* Animated Ambient Architectural Atmosphere */}
+      <motion.div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-36 left-1/2 -z-10 h-[520px] w-[920px] -translate-x-1/2 rounded-full opacity-40 blur-3xl"
+        animate={
+          prefersReducedMotion
+            ? undefined
+            : {
+                scale: [1, 1.06, 1],
+                opacity: [0.36, 0.5, 0.36],
+              }
+        }
+        transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
+        className="pointer-events-none absolute -top-36 left-1/2 -z-10 h-[540px] w-[960px] -translate-x-1/2 rounded-full blur-3xl"
         style={{
           background:
             'radial-gradient(circle at 38% 35%, var(--accent-primary-soft), var(--accent-secondary-soft) 52%, transparent 76%)',
@@ -83,7 +161,12 @@ export function HeroSection({ githubSync, onOpenCommandPalette }: HeroSectionPro
               className="mb-6 flex flex-wrap items-center gap-2.5 text-xs font-medium text-[var(--fg-secondary)]"
             >
               <span className="inline-flex items-center gap-2 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3.5 py-1.5">
-                <span className="h-2 w-2 rounded-full bg-[var(--accent-primary)]" />
+                <span className="relative flex h-2 w-2">
+                  {!prefersReducedMotion && (
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--accent-primary)] opacity-75" />
+                  )}
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--accent-primary)]" />
+                </span>
                 <MapPin className="h-3.5 w-3.5 text-[var(--accent-primary)]" aria-hidden="true" />
                 <span>{t.hero.locationTag}</span>
               </span>
@@ -127,31 +210,37 @@ export function HeroSection({ githubSync, onOpenCommandPalette }: HeroSectionPro
               {...reveal(0.32)}
               className="mt-8 flex flex-wrap items-center gap-3"
             >
-              <a
+              <motion.a
+                whileHover={prefersReducedMotion ? undefined : { scale: 1.02, y: -2 }}
+                whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
                 href="#projects"
-                className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-[var(--accent-primary)] px-5 py-3 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[var(--accent-primary-strong)]"
+                className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-[var(--accent-primary)] px-5 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[var(--accent-primary-strong)]"
               >
                 <span>{t.hero.exploreWork}</span>
                 <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
-              </a>
+              </motion.a>
 
-              <a
+              <motion.a
+                whileHover={prefersReducedMotion ? undefined : { scale: 1.02, y: -2 }}
+                whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
                 href={PROFILE_DATA.contact.cvUrl}
                 download
-                className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-5 py-3 text-sm font-semibold text-[var(--fg-primary)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent-primary)]"
+                className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-5 py-3 text-sm font-semibold text-[var(--fg-primary)] transition-colors hover:border-[var(--accent-primary)]"
               >
                 <Download className="h-4 w-4 text-[var(--accent-primary)]" aria-hidden="true" />
                 <span>{t.hero.downloadCv}</span>
-              </a>
+              </motion.a>
 
-              <button
+              <motion.button
+                whileHover={prefersReducedMotion ? undefined : { scale: 1.02, y: -1 }}
+                whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
                 type="button"
                 onClick={onOpenCommandPalette}
                 className="inline-flex min-h-12 cursor-pointer items-center gap-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-elevated)] px-4 py-3 text-sm font-medium text-[var(--fg-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--fg-primary)]"
               >
                 <Command className="h-4 w-4 text-[var(--accent-secondary)]" aria-hidden="true" />
                 <span>{t.hero.openCommand}</span>
-              </button>
+              </motion.button>
             </motion.div>
 
             {/* Verified External Profiles Bar */}
@@ -191,11 +280,28 @@ export function HeroSection({ githubSync, onOpenCommandPalette }: HeroSectionPro
             </motion.div>
           </div>
 
-          {/* Right 5 Columns: Editorial Portrait + Interactive Vector Topology Stage */}
-          <motion.div {...reveal(0.16)} className="lg:col-span-5">
-            <div className="surface-card relative overflow-hidden rounded-3xl p-4 sm:p-5">
+          {/* Right 5 Columns: 3D Perspective Portrait + Interactive Vector Topology Stage */}
+          <motion.div
+            {...reveal(0.16)}
+            className="lg:col-span-5"
+            style={{ perspective: 1100 }}
+          >
+            <motion.div
+              onPointerMove={handleStageMove}
+              onPointerLeave={handleStageLeave}
+              style={
+                prefersReducedMotion
+                  ? undefined
+                  : {
+                      rotateX,
+                      rotateY,
+                      transformStyle: 'preserve-3d',
+                    }
+              }
+              className="surface-card relative overflow-hidden rounded-3xl p-4 sm:p-5"
+            >
               {/* Background Interactive Topology Canvas Layer */}
-              <div className="relative h-48 w-full overflow-hidden rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-elevated)] sm:h-52">
+              <div className="relative h-52 w-full overflow-hidden rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-elevated)] sm:h-56">
                 <VectorTopologyCanvas />
                 <div className="pointer-events-none absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-[11px] text-[var(--fg-muted)]">
                   <span className="font-mono truncate">{t.hero.interactiveHint}</span>
@@ -204,14 +310,23 @@ export function HeroSection({ githubSync, onOpenCommandPalette }: HeroSectionPro
 
               {/* Editorial Portrait & Bespoke Monogram Signature Card */}
               <div className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-center">
-                <div className="relative h-32 w-32 shrink-0 overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] sm:h-36 sm:w-36">
+                <div className="group relative h-32 w-32 shrink-0 overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] sm:h-36 sm:w-36">
                   <img
                     src={PROFILE_DATA.portraitUrl}
                     alt={t.hero.portraitAlt}
                     width={288}
                     height={288}
                     fetchPriority="high"
-                    className="h-full w-full object-cover object-top"
+                    className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                  />
+                  {/* Subtle Corner Architectural Framing Reticles */}
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute top-2 left-2 h-3 w-3 border-t-2 border-l-2 border-[var(--accent-primary)]"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute right-2 bottom-2 h-3 w-3 border-r-2 border-b-2 border-[var(--accent-primary)]"
                   />
                 </div>
 
@@ -233,18 +348,21 @@ export function HeroSection({ githubSync, onOpenCommandPalette }: HeroSectionPro
                   </div>
                 </div>
               </div>
-            </div>
+            </motion.div>
           </motion.div>
         </div>
 
-        {/* Bottom Architectural Telemetry Strip (100% Verified Facts) */}
+        {/* Bottom Architectural Telemetry Strip with Animated Count-Up */}
         <motion.div
-          {...reveal(0.44)}
+          {...reveal(0.42)}
           className="surface-card mt-10 grid grid-cols-2 gap-4 rounded-2xl p-4 sm:grid-cols-4 sm:p-6"
         >
           <div className="border-r-0 border-[var(--border-hairline)] pr-2 sm:border-r">
             <p className="font-display tabular-nums text-2xl font-extrabold text-[var(--fg-primary)] sm:text-3xl">
-              {githubSync.totalPublicRepos}
+              <AnimatedCounter
+                value={githubSync.totalPublicRepos}
+                reduced={prefersReducedMotion}
+              />
             </p>
             <p className="mt-1 text-xs font-medium text-[var(--fg-muted)]">
               {t.hero.publicReposLabel}
@@ -253,7 +371,10 @@ export function HeroSection({ githubSync, onOpenCommandPalette }: HeroSectionPro
 
           <div className="border-r-0 border-[var(--border-hairline)] pr-2 sm:border-r">
             <p className="font-display tabular-nums text-2xl font-extrabold text-[var(--accent-primary)] sm:text-3xl">
-              {githubSync.ownPublicRepos}
+              <AnimatedCounter
+                value={githubSync.ownPublicRepos}
+                reduced={prefersReducedMotion}
+              />
             </p>
             <p className="mt-1 text-xs font-medium text-[var(--fg-muted)]">
               {t.hero.ownReposLabel}
@@ -262,7 +383,11 @@ export function HeroSection({ githubSync, onOpenCommandPalette }: HeroSectionPro
 
           <div className="border-r-0 border-[var(--border-hairline)] pr-2 sm:border-r">
             <p className="font-display tabular-nums text-2xl font-extrabold text-[var(--fg-primary)] sm:text-3xl">
-              2,100 h
+              <AnimatedCounter
+                value={2100}
+                suffix=" h"
+                reduced={prefersReducedMotion}
+              />
             </p>
             <p className="mt-1 text-xs font-medium text-[var(--fg-muted)]">
               {t.hero.intensiveHoursLabel}
