@@ -16,6 +16,7 @@ import { PROJECTS_DATA } from '../../data/projects';
 import type { GitHubSyncState } from '../../hooks/useGitHubSync';
 import type { ProjectCategory, ProjectItem } from '../../types/portfolio';
 import { ProjectInspectorModal } from './ProjectInspectorModal';
+import { ProjectVisualBanner } from './ProjectVisualBanner';
 
 interface ProjectsSectionProps {
   githubSync: GitHubSyncState;
@@ -220,6 +221,11 @@ export function ProjectsSection({
                     }`}
                   >
                     <div>
+                      {/* Bespoke Animated Architectural Visual Schematic Banner */}
+                      <div className="mb-5">
+                        <ProjectVisualBanner project={project} size="card" />
+                      </div>
+
                       {/* Status & Timestamp Header */}
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="flex flex-wrap items-center gap-2">
