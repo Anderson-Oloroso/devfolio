@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import {
-  Award,
   Briefcase,
   CheckCircle2,
   Download,
@@ -13,7 +12,6 @@ import { useLanguage } from '../../context/LanguageContext';
 import {
   ADAPTIVE_SKILLS,
   EDUCATION_DATA,
-  ENDORSEMENTS_DATA,
   EXPERIENCE_DATA,
 } from '../../data/career';
 import { PROFILE_DATA } from '../../data/profile';
@@ -228,7 +226,7 @@ export function CareerSection() {
             </AnimatePresence>
           </div>
 
-          {/* Right 4 Columns: Adaptive Skills, CV Endorsements & Direct Resume Download */}
+          {/* Right 4 Columns: Adaptive Skills & Direct Resume Download */}
           <aside className="space-y-6 lg:col-span-4">
             {/* Adaptive Capabilities */}
             <div className="surface-card rounded-3xl p-6">
@@ -252,34 +250,6 @@ export function CareerSection() {
                   </li>
                 ))}
               </ul>
-            </div>
-
-            {/* Official CV Endorsements */}
-            <div className="surface-card rounded-3xl p-6">
-              <div className="flex items-center gap-2">
-                <Award className="h-4 w-4 text-[var(--accent-secondary)]" aria-hidden="true" />
-                <h3 className="font-display text-lg font-bold text-[var(--fg-primary)]">
-                  {t.career.endorsementsHeading}
-                </h3>
-              </div>
-              <div className="mt-4 space-y-3">
-                {ENDORSEMENTS_DATA.map((refItem) => (
-                  <div
-                    key={refItem.id}
-                    className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-elevated)] p-3.5"
-                  >
-                    <p className="font-display text-sm font-bold text-[var(--fg-primary)]">
-                      {refItem.name}
-                    </p>
-                    <p className="mt-0.5 text-xs font-medium text-[var(--accent-primary)]">
-                      {pick(refItem.title)}
-                    </p>
-                    <p className="mt-1 text-[11px] text-[var(--fg-muted)]">
-                      {pick(refItem.relationship)}
-                    </p>
-                  </div>
-                ))}
-              </div>
             </div>
 
             {/* Official PDF Callout */}

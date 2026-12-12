@@ -67,13 +67,6 @@ export interface EducationItem {
   focusAreas: BilingualText[];
 }
 
-export interface EndorsementItem {
-  id: string;
-  name: string;
-  title: BilingualText;
-  relationship: BilingualText;
-}
-
 export type StackDomainId = 'backend' | 'data' | 'ai_rag' | 'devops_security';
 
 export interface StackDomain {
