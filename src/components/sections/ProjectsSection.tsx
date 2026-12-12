@@ -2,9 +2,11 @@ import { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import {
   ArrowRight,
+  Boxes,
   ExternalLink,
   GitCommitHorizontal,
   Layers,
+  Minimize2,
   Radio,
   Search,
   Sparkles,
@@ -15,6 +17,7 @@ import { PROFILE_DATA } from '../../data/profile';
 import { PROJECTS_DATA } from '../../data/projects';
 import type { GitHubSyncState } from '../../hooks/useGitHubSync';
 import type { ProjectCategory, ProjectItem } from '../../types/portfolio';
+import { KineticSection } from '../ui/KineticSection';
 import { ProjectInspectorModal } from './ProjectInspectorModal';
 import { ProjectVisualBanner } from './ProjectVisualBanner';
 
@@ -38,10 +41,12 @@ export function ProjectsSection({
   externalSearchKeyword,
   onClearExternalKeyword,
 }: ProjectsSectionProps) {
-  const { pick, t } = useLanguage();
+  const { lang, pick, t } = useLanguage();
   const [selectedCategory, setSelectedCategory] = useState<ProjectCategory>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [inspectedProject, setInspectedProject] = useState<ProjectItem | null>(null);
+  const [explodeAll, setExplodeAll] = useState(false);
+  const [hoveredProjectId, setHoveredProjectId] = useState<string | null>(null);
 
   useEffect(() => {
     if (externalSearchKeyword) {
@@ -83,11 +88,8 @@ export function ProjectsSection({
   };
 
   return (
-    <section
-      id="projects"
-      className="border-t border-[var(--border-hairline)] px-4 py-20 sm:px-6 sm:py-28"
-    >
-      <div className="mx-auto max-w-7xl">
+    <KineticSection id="projects">
+      <div>
         {/* Header & Live GitHub Sync Telemetry */}
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-3xl">
@@ -152,7 +154,26 @@ export function ProjectsSection({
             })}
           </div>
 
-          <div className="relative w-full lg:max-w-sm">
+          <div className="flex w-full flex-col gap-2.5 sm:flex-row sm:items-center lg:w-auto">
+            <button
+              type="button"
+              onClick={() => setExplodeAll((prev) => !prev)}
+              className="inline-flex min-h-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-2 text-xs font-semibold text-[var(--fg-primary)] transition-colors hover:border-[var(--accent-primary)]"
+            >
+              {explodeAll ? (
+                <>
+                  <Minimize2 className="h-3.5 w-3.5 text-[var(--accent-primary)]" aria-hidden="true" />
+                  <span>{lang === 'en' ? 'Assemble All (14)' : 'Armar Todos (14)'}</span>
+                </>
+              ) : (
+                <>
+                  <Boxes className="h-3.5 w-3.5 text-[var(--accent-secondary)]" aria-hidden="true" />
+                  <span>{lang === 'en' ? 'Explode All (14)' : 'Desarmar Todos (14)'}</span>
+                </>
+              )}
+            </button>
+
+            <div className="relative w-full lg:w-72">
             <Search
               className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[var(--fg-muted)]"
               aria-hidden="true"
@@ -168,19 +189,20 @@ export function ProjectsSection({
               aria-label={t.projects.searchPlaceholder}
               className="min-h-11 w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] py-2.5 pr-9 pl-10 text-sm text-[var(--fg-primary)] placeholder:text-[var(--fg-muted)] focus:border-[var(--accent-primary)] focus:outline-none"
             />
-            {searchQuery && (
-              <button
-                type="button"
-                onClick={() => {
-                  setSearchQuery('');
-                  onClearExternalKeyword();
-                }}
-                aria-label={t.projects.clearSearch}
-                className="absolute top-1/2 right-2.5 flex h-7 w-7 -translate-y-1/2 cursor-pointer items-center justify-center rounded-lg text-[var(--fg-muted)] hover:bg-[var(--bg-elevated)] hover:text-[var(--fg-primary)]"
-              >
-                <X className="h-3.5 w-3.5" aria-hidden="true" />
-              </button>
-            )}
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSearchQuery('');
+                    onClearExternalKeyword();
+                  }}
+                  aria-label={t.projects.clearSearch}
+                  className="absolute top-1/2 right-2.5 flex h-7 w-7 -translate-y-1/2 cursor-pointer items-center justify-center rounded-lg text-[var(--fg-muted)] hover:bg-[var(--bg-elevated)] hover:text-[var(--fg-primary)]"
+                >
+                  <X className="h-3.5 w-3.5" aria-hidden="true" />
+                </button>
+              )}
+            </div>
           </div>
         </div>
 
@@ -204,26 +226,44 @@ export function ProjectsSection({
             className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2"
           >
             <AnimatePresence mode="popLayout">
-              {filteredProjects.map((project) => {
+              {filteredProjects.map((project, idx) => {
                 const liveRepo = githubSync.repoMap[project.repoName];
                 const pushedDate = liveRepo?.pushedAt || project.pushedAt;
+                const isHovered = hoveredProjectId === project.id;
+                const otherHovered = hoveredProjectId !== null && !isHovered;
 
                 return (
                   <motion.article
                     layout
                     key={project.id}
-                    initial={{ opacity: 0, y: 14 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, scale: 0.97 }}
-                    transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-                    className={`surface-card group flex flex-col justify-between rounded-3xl p-6 transition-colors hover:border-[var(--border-strong)] ${
+                    onMouseEnter={() => setHoveredProjectId(project.id)}
+                    onMouseLeave={() => setHoveredProjectId(null)}
+                    initial={{
+                      opacity: 0,
+                      scale: 0.84,
+                      x: idx % 2 === 0 ? -26 : 26,
+                      y: 28,
+                    }}
+                    animate={{
+                      opacity: otherHovered ? 0.84 : 1,
+                      scale: isHovered ? 1.022 : otherHovered ? 0.972 : 1,
+                      x: 0,
+                      y: 0,
+                    }}
+                    exit={{ opacity: 0, scale: 0.78, y: -14 }}
+                    transition={{ type: 'spring', stiffness: 270, damping: 24 }}
+                    className={`surface-card group flex flex-col justify-between rounded-3xl p-6 transition-colors hover:border-[var(--accent-primary)] ${
                       project.featured ? 'md:p-7' : ''
                     }`}
                   >
                     <div>
-                      {/* Bespoke Animated Architectural Visual Schematic Banner */}
+                      {/* Unified Exploding/Assembling Isometric Hardware Banner */}
                       <div className="mb-5">
-                        <ProjectVisualBanner project={project} size="card" />
+                        <ProjectVisualBanner
+                          project={project}
+                          size="card"
+                          forceExploded={explodeAll}
+                        />
                       </div>
 
                       {/* Status & Timestamp Header */}
@@ -351,6 +391,6 @@ export function ProjectsSection({
         project={inspectedProject}
         onClose={() => setInspectedProject(null)}
       />
-    </section>
+    </KineticSection>
   );
 }
