@@ -3,10 +3,12 @@ import { AnimatePresence, motion } from 'motion/react';
 import { ChevronLeft, ChevronRight, Expand, X } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { HOBBIES_DATA } from '../../data/hobbies';
+import { KineticSection } from '../ui/KineticSection';
 
 export function LifeSection() {
   const { pick, t } = useLanguage();
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+  const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
 
   const selectedHobby =
     selectedIndex !== null ? HOBBIES_DATA[selectedIndex] ?? null : null;
@@ -35,11 +37,8 @@ export function LifeSection() {
   }, [goNext, goPrev, selectedIndex]);
 
   return (
-    <section
-      id="life"
-      className="border-t border-[var(--border-hairline)] px-4 py-20 sm:px-6 sm:py-28"
-    >
-      <div className="mx-auto max-w-7xl">
+    <KineticSection id="life">
+      <div>
         <div className="max-w-3xl">
           <h2 className="font-display text-3xl font-bold tracking-tight text-[var(--fg-primary)] sm:text-4xl">
             {t.life.heading}
@@ -51,22 +50,39 @@ export function LifeSection() {
 
         {/* Asymmetric Editorial Photo Bento Grid (8 Verified Personal Interests) */}
         <div className="mt-12 grid auto-rows-[220px] grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-4">
-          {HOBBIES_DATA.map((hobby, index) => (
-            <motion.button
-              key={hobby.id}
-              type="button"
-              initial={{ opacity: 0, y: 20, scale: 0.98 }}
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={{ once: true, amount: 0.12 }}
-              transition={{
-                duration: 0.5,
-                delay: index * 0.05,
-                ease: [0.16, 1, 0.3, 1],
-              }}
-              whileHover={{ y: -3 }}
-              onClick={() => setSelectedIndex(index)}
-              className={`group relative cursor-pointer overflow-hidden rounded-3xl border border-[var(--border-hairline)] text-left focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)] ${hobby.spanClass}`}
-            >
+          {HOBBIES_DATA.map((hobby, index) => {
+            const isHovered = hoveredIdx === index;
+            const otherHovered = hoveredIdx !== null && !isHovered;
+
+            return (
+              <motion.button
+                key={hobby.id}
+                type="button"
+                onMouseEnter={() => setHoveredIdx(index)}
+                onMouseLeave={() => setHoveredIdx(null)}
+                initial={{
+                  opacity: 0,
+                  y: 26,
+                  x: index % 2 === 0 ? -20 : 20,
+                  scale: 0.86,
+                }}
+                whileInView={{
+                  opacity: otherHovered ? 0.76 : 1,
+                  y: 0,
+                  x: 0,
+                  scale: isHovered ? 1.038 : otherHovered ? 0.96 : 1,
+                }}
+                viewport={{ once: true, amount: 0.12 }}
+                transition={{
+                  type: 'spring',
+                  stiffness: 260,
+                  damping: 22,
+                }}
+                onClick={() => setSelectedIndex(index)}
+                className={`group relative cursor-pointer overflow-hidden rounded-3xl border border-[var(--border-hairline)] text-left focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)] ${
+                  isHovered ? 'z-20 border-[var(--accent-primary)] shadow-xl' : 'z-10'
+                } ${hobby.spanClass}`}
+              >
               <img
                 src={hobby.imageUrl}
                 alt={`${pick(hobby.title)} — ${pick(hobby.pillar)}`}
@@ -93,8 +109,9 @@ export function LifeSection() {
                   {pick(hobby.story)}
                 </p>
               </div>
-            </motion.button>
-          ))}
+              </motion.button>
+            );
+          })}
         </div>
       </div>
 
@@ -185,6 +202,6 @@ export function LifeSection() {
           </div>
         )}
       </AnimatePresence>
-    </section>
+    </KineticSection>
   );
 }

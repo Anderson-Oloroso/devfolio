@@ -4,6 +4,7 @@ import { CheckCircle2, Compass, Layers } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { STACK_DOMAINS, TECH_SKILLS } from '../../data/stack';
 import type { StackDomainId } from '../../types/portfolio';
+import { KineticSection } from '../ui/KineticSection';
 import { LivePipelineVisualizer } from './LivePipelineVisualizer';
 
 interface ArchitectureSectionProps {
@@ -13,6 +14,7 @@ interface ArchitectureSectionProps {
 export function ArchitectureSection({ onSelectProofFilter }: ArchitectureSectionProps) {
   const { pick, t } = useLanguage();
   const [activeDomainId, setActiveDomainId] = useState<StackDomainId>('backend');
+  const [hoveredSkillId, setHoveredSkillId] = useState<string | null>(null);
 
   const activeDomain =
     STACK_DOMAINS.find((d) => d.id === activeDomainId) ?? STACK_DOMAINS[0];
@@ -27,11 +29,8 @@ export function ArchitectureSection({ onSelectProofFilter }: ArchitectureSection
   };
 
   return (
-    <section
-      id="architecture"
-      className="border-t border-[var(--border-hairline)] px-4 py-20 sm:px-6 sm:py-28"
-    >
-      <div className="mx-auto max-w-7xl">
+    <KineticSection id="architecture">
+      <div>
         <div className="max-w-3xl">
           <h2 className="font-display text-3xl font-bold tracking-tight text-[var(--fg-primary)] sm:text-4xl">
             {t.architecture.heading}
@@ -112,12 +111,30 @@ export function ArchitectureSection({ onSelectProofFilter }: ArchitectureSection
                   transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
                   className="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2"
                 >
-                  {domainSkills.map((skill) => {
+                  {domainSkills.map((skill, idx) => {
                     const isExploring = skill.status === 'exploring';
+                    const isHovered = hoveredSkillId === skill.id;
+                    const otherHovered = hoveredSkillId !== null && !isHovered;
+
                     return (
-                      <article
+                      <motion.article
                         key={skill.id}
-                        className="flex flex-col justify-between rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-elevated)]/70 p-4 transition-colors hover:border-[var(--border-strong)]"
+                        onMouseEnter={() => setHoveredSkillId(skill.id)}
+                        onMouseLeave={() => setHoveredSkillId(null)}
+                        initial={{
+                          opacity: 0,
+                          scale: 0.88,
+                          x: idx % 2 === 0 ? -18 : 18,
+                          y: 16,
+                        }}
+                        animate={{
+                          opacity: otherHovered ? 0.78 : 1,
+                          scale: isHovered ? 1.035 : otherHovered ? 0.96 : 1,
+                          x: 0,
+                          y: 0,
+                        }}
+                        transition={{ type: 'spring', stiffness: 280, damping: 24 }}
+                        className="flex flex-col justify-between rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-elevated)]/70 p-4 transition-colors hover:border-[var(--accent-primary)]"
                       >
                         <div>
                           <div className="flex items-start justify-between gap-2">
@@ -166,7 +183,7 @@ export function ArchitectureSection({ onSelectProofFilter }: ArchitectureSection
                             ))}
                           </div>
                         </div>
-                      </article>
+                      </motion.article>
                     );
                   })}
                 </motion.div>
@@ -175,6 +192,6 @@ export function ArchitectureSection({ onSelectProofFilter }: ArchitectureSection
           </div>
         </div>
       </div>
-    </section>
+    </KineticSection>
   );
 }

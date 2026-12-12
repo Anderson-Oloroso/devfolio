@@ -1,7 +1,7 @@
 {
   "name": "devfolio",
   "private": true,
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "DevFolio — Bilingual interactive engineering portfolio & personal brand of Henrik Anderson Oloroso García (Anderson-Oloroso)",
   "type": "module",
   "author": "Henrik Anderson Oloroso García <o.and871@gmail.com> (https://github.com/Anderson-Oloroso)",
