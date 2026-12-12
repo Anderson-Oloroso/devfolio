@@ -2,6 +2,13 @@
 
 All notable changes to **DevFolio** are documented in this file following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.0] - 2026-12-11
+
+### Added
+- **Unified Exploding Isometric Project Visual System (`ProjectVisualBanner`):** Standardized all 14 project cards and modal headers onto a single cohesive 30° isometric hardware blueprint grammar where 4 architectural 3D modules physically disassemble (explode apart) and dock (assemble together) while scaling the central domain reactor core, plus a global **Explode All (14) / Assemble All (14)** control.
+- **Explodable Aegis Nexus Brand Core (`ExplodableBrandCore`):** Above-the-fold Hero interactive stage that disassembles the `H · A · O` SVG monogram into its 4 labeled architectural layers (`routes`, `controllers`, `services · vector`, `repos`) and reassembles magnetically.
+- **Continuous Scroll-Scale Depth & Focus-Lens Scaling (`KineticSection`):** Smooth scroll-driven viewport scaling (`0.92 → 1.0 → 0.93`), radial exploded-to-assembled card entrances, interactive Explode/Assemble toggles on the Architecture Pipeline and Career 3D Isometric Stack, and focus-lens scaling (growing focused cards while receding neighbors) across Skills, Projects, Isometric Slabs, and the 8-photo Life Bento.
+
 ## [1.1.0] - 2026-12-11
 
 ### Added

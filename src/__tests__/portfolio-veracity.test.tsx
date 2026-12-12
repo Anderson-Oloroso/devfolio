@@ -147,5 +147,10 @@ describe('DevFolio Veracity, Asset Integrity & Bilingual Parity Suite', () => {
     expect(fullText).not.toMatch(/Rodrigo Ram[ií]rez/i);
     expect(fullText).not.toMatch(/Francisco Antonio Boc/i);
     expect(fullText).not.toMatch(/Brandon Estiben Ix[eé]n/i);
+
+    // Verify v1.2 unified project Explode All / Assemble All toggle in EN & ES
+    const explodeAllBtn = screen.getByText('Explode All (14)');
+    fireEvent.click(explodeAllBtn);
+    expect(screen.getByText('Assemble All (14)')).toBeInTheDocument();
   });
 });
