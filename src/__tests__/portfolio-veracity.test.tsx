@@ -6,7 +6,7 @@ import { App } from '../App';
 import { TRANSLATIONS } from '../i18n/translations';
 import { PROFILE_DATA } from '../data/profile';
 import { PROJECTS_DATA } from '../data/projects';
-import { EXPERIENCE_DATA, EDUCATION_DATA, ENDORSEMENTS_DATA } from '../data/career';
+import { EXPERIENCE_DATA, EDUCATION_DATA } from '../data/career';
 import { HOBBIES_DATA } from '../data/hobbies';
 
 function flattenKeys(obj: Record<string, unknown>, prefix = ''): string[] {
@@ -72,9 +72,8 @@ describe('DevFolio Veracity, Asset Integrity & Bilingual Parity Suite', () => {
     expect(PROFILE_DATA.githubBaseline.totalPublicRepos).toBe(59);
     expect(PROFILE_DATA.githubBaseline.ownPublicRepos).toBe(45);
 
-    expect(EXPERIENCE_DATA).toHaveLength(3);
+    expect(EXPERIENCE_DATA).toHaveLength(2);
     expect(EDUCATION_DATA).toHaveLength(2);
-    expect(ENDORSEMENTS_DATA).toHaveLength(3);
     expect(HOBBIES_DATA).toHaveLength(8);
     expect(PROJECTS_DATA).toHaveLength(14);
 

@@ -86,7 +86,8 @@ export interface TranslationSchema {
     intro: string;
     experienceTab: string;
     educationTab: string;
-    endorsementsHeading: string;
+    isometricHeading: string;
+    isometricHint: string;
     adaptiveHeading: string;
     layersLabel: string;
     cvCalloutTitle: string;
@@ -233,17 +234,18 @@ export const TRANSLATIONS: Record<Language, TranslationSchema> = {
       },
     },
     career: {
-      heading: 'Experiencia Operativa, Formación Intensiva y Respaldo',
+      heading: 'Experiencia en Ingeniería y Formación Intensiva',
       intro:
-        'Trayectoria documentada al 100% conforme a mi Currículum Vitae oficial: desarrollo backend en tiempo real, liderazgo ágil Scrum, soporte institucional y 2,100 horas de ingeniería intensiva.',
-      experienceTab: 'Experiencia Laboral (3)',
+        'Trayectoria enfocada en desarrollo backend en tiempo real, normalización de datos, liderazgo ágil Scrum y 2,100 horas de formación intensiva en ingeniería de software.',
+      experienceTab: 'Experiencia Laboral (2)',
       educationTab: 'Formación Académica (2)',
-      endorsementsHeading: 'Referencias Académicas y Técnicas (CV)',
+      isometricHeading: 'Inspector Isométrico de Capas',
+      isometricHint: 'Selecciona un rol activo para inspeccionar su pila arquitectónica en vivo',
       adaptiveHeading: 'Habilidades Adaptativas',
       layersLabel: 'Capas de Responsabilidad',
-      cvCalloutTitle: 'Currículum Vitae Oficial Completo',
+      cvCalloutTitle: 'Currículum Vitae Oficial',
       cvCalloutBody:
-        'Descarga la versión PDF original con el detalle íntegro de contacto institucional, formación y referencias.',
+        'Descarga el documento PDF actualizado con el resumen ejecutivo de mi trayectoria técnica y formación.',
       cvCalloutAction: 'Descargar PDF Oficial',
     },
     life: {
@@ -386,17 +388,18 @@ export const TRANSLATIONS: Record<Language, TranslationSchema> = {
       },
     },
     career: {
-      heading: 'Field Experience, Intensive Training & Endorsements',
+      heading: 'Software Engineering Experience & Intensive Training',
       intro:
-        '100% true to my official Curriculum Vitae: real-time backend engineering, agile Scrum leadership, institutional IT operations, and 2,100 hours of intensive software training.',
-      experienceTab: 'Work Experience (3)',
+        'Career focused on real-time backend engineering, relational data normalization, agile Scrum leadership, and 2,100 hours of intensive software engineering training.',
+      experienceTab: 'Work Experience (2)',
       educationTab: 'Academic Training (2)',
-      endorsementsHeading: 'Academic & Technical Endorsements (CV)',
+      isometricHeading: 'Isometric Layer Inspector',
+      isometricHint: 'Select an active role to inspect its live architectural stack',
       adaptiveHeading: 'Adaptive Capabilities',
       layersLabel: 'Responsibility Layers',
-      cvCalloutTitle: 'Complete Official Curriculum Vitae',
+      cvCalloutTitle: 'Official Curriculum Vitae',
       cvCalloutBody:
-        'Download the original PDF resume containing complete institutional contact records, academic hours, and references.',
+        'Download the updated PDF resume featuring the executive summary of my technical background and training.',
       cvCalloutAction: 'Download Official PDF',
     },
     life: {

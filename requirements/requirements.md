@@ -28,9 +28,9 @@ Zero recycled code, layout, or cyberpunk HUD aesthetics from `my-personal-brand`
 6. **Live-Synchronized GitHub Project Showcase & Architecture Inspector**:
    - Curated showcase of 14 flagship & newest repositories (`Prisma Vault v0.3.1`, `Sibila Desk Backend`, `Orion Link FTTH CRM`, `Ecosfera`, `NightOwl Mini-SOC`, `QTrail`, `Lueurfle RAG Ecosystem`, `Tessa`, `Minerva Lib`, `KarenFlix`, `Lotus Neo`, `Node Express Core`, `TechZone`, `MasterPass`).
    - Category filtering with spring layout animations, deep-dive Architecture Drawer (sister repos, verified live demos on Railway/Netlify/Custom Domain, technical architecture diagrams), plus live background synchronization against `https://api.github.com/users/Anderson-Oloroso`.
-7. **Complete Verified Career, Intensive Education & Endorsements**:
-   - Work Experience: **SoftPlus** (`OMS Backend`, 2026–Present), **Campuslands GT** (`ALBA` Backend & Scrum Master, 2026–Present), and **Ministerio de la Defensa Nacional** (IT Assistant, Sept–Oct 2025).
-   - Education: **Campuslands** (Software Development Technician, 2,100 intensive hours, 2026–Present) and **Villa de los Niños – Hermanas de María** (Bachillerato en Computación, 2024–2025), plus verified academic/technical endorsements and adaptive skills.
+7. **Verified Software Engineering Career & Intensive Education**:
+   - Work Experience: **SoftPlus** (`OMS Backend`, 2026–Present) and **Campuslands GT** (`ALBA` Backend & Scrum Master, 2026–Present).
+   - Education: **Campuslands** (Software Development Technician, 2,100 intensive hours, 2026–Present) and **Villa de los Niños – Hermanas de María** (Bachillerato en Computación, 2024–2025), plus adaptive engineering skills.
 8. **Human Rhythm — Asymmetric Editorial Bento & Lightbox**:
    - 8 authentic personal interests outside code (`Calisthenics`, `Futsal`, `Reading`, `Walking`, `Nature`, `Call of Duty: Mobile`, `Family & Friends`, `Adrenaline Adventures`) with verified photography and keyboard-accessible lightbox.
 

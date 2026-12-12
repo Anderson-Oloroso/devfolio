@@ -1,7 +1,6 @@
 import type {
   BilingualText,
   EducationItem,
-  EndorsementItem,
   ExperienceItem,
 } from '../types/portfolio';
 
@@ -126,61 +125,6 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
       { es: 'Scrum', en: 'Scrum' },
     ],
   },
-  {
-    id: 'mindef-informatica',
-    organization: 'Ministerio de la Defensa Nacional',
-    role: {
-      es: 'Asistente de Informática (Práctica Supervisada)',
-      en: 'IT Systems Assistant (Supervised Practicum)',
-    },
-    period: {
-      es: 'Septiembre 2025 — Octubre 2025',
-      en: 'September 2025 — October 2025',
-    },
-    status: 'completed',
-    badge: {
-      es: 'Completado · Infraestructura & Control',
-      en: 'Completed · Infrastructure & Audit',
-    },
-    summary: {
-      es: 'Soporte técnico integral, diagnóstico de sistemas y gestión estructurada de registros digitales en el Departamento de Bienes Inmuebles.',
-      en: 'Comprehensive technical support, hardware/software diagnostics, and structured digital records management in the Real Estate Department.',
-    },
-    highlights: [
-      {
-        es: 'Mantenimiento preventivo y correctivo, así como diagnóstico técnico de equipos de cómputo y programas institucionales.',
-        en: 'Preventive and corrective hardware maintenance alongside systematic diagnostics across institutional workstations and software.',
-      },
-      {
-        es: 'Organización y gestión de registros digitales e inventarios del área para optimizar la trazabilidad y el control interno.',
-        en: 'Structured management of digital registries and departmental inventories to strengthen internal auditability and operational control.',
-      },
-    ],
-    architectureLayers: [
-      {
-        es: 'Diagnóstico de Equipos y Software',
-        en: 'Hardware & Software Diagnostics',
-      },
-      {
-        es: 'Mantenimiento Preventivo y Correctivo',
-        en: 'Preventive & Corrective Maintenance',
-      },
-      {
-        es: 'Normalización de Registros Digitales',
-        en: 'Digital Registry Normalization',
-      },
-      {
-        es: 'Control Interno de Inventarios',
-        en: 'Internal Inventory Control',
-      },
-    ],
-    technologies: [
-      { es: 'Soporte Técnico IT', en: 'IT Technical Support' },
-      { es: 'Diagnóstico de Sistemas', en: 'Systems Diagnostics' },
-      { es: 'Inventarios Digitales', en: 'Digital Inventories' },
-      { es: 'Redes', en: 'Networks' },
-    ],
-  },
 ];
 
 export const EDUCATION_DATA: EducationItem[] = [
@@ -272,44 +216,5 @@ export const ADAPTIVE_SKILLS: BilingualText[] = [
   {
     es: 'Gestión eficiente del tiempo y cumplimiento riguroso de compromisos.',
     en: 'Disciplined time management and reliable fulfillment of commitments.',
-  },
-];
-
-export const ENDORSEMENTS_DATA: EndorsementItem[] = [
-  {
-    id: 'ref-ramirez',
-    name: 'PEM. José Rodrigo Ramírez',
-    title: {
-      es: 'Docente de Bachiller en Computación',
-      en: 'Computer Science High School Faculty',
-    },
-    relationship: {
-      es: 'Referencia académica verificada en CV oficial',
-      en: 'Academic reference verified in official CV',
-    },
-  },
-  {
-    id: 'ref-boc',
-    name: 'M.Sc. Francisco Antonio Boc',
-    title: {
-      es: 'Docente de Química · Magíster en Ciencias',
-      en: 'Chemistry Faculty · Master of Science',
-    },
-    relationship: {
-      es: 'Referencia académica verificada en CV oficial',
-      en: 'Academic reference verified in official CV',
-    },
-  },
-  {
-    id: 'ref-ixen',
-    name: 'Brandon Estiben Ixén',
-    title: {
-      es: 'Técnico en Desarrollo de Software',
-      en: 'Software Development Technician',
-    },
-    relationship: {
-      es: 'Par técnico y colaborador en ecosistemas multi-repositorio (Sibila Desk / KarenFlix)',
-      en: 'Engineering peer & collaborator on multi-repository systems (Sibila Desk / KarenFlix)',
-    },
   },
 ];
