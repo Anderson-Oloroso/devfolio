@@ -78,7 +78,7 @@ export function Navbar({ onOpenCommandPalette }: NavbarProps) {
                 {PROFILE_DATA.handle}
               </span>
               <span className="font-mono text-[11px] text-[var(--fg-muted)]">
-                DevFolio · v1.2
+                DevFolio · v1.3
               </span>
             </span>
           </a>
