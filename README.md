@@ -18,7 +18,7 @@
 - **Interactive Vector Topology Canvas (`VectorTopologyCanvas.tsx`):** DPR-aware 60 FPS spatial node lattice modeling ingress guards, service cores, and relational/vector persistence with pointer gravity, automatic offscreen `IntersectionObserver` pausing, and full `prefers-reduced-motion` respect.
 - **100% Real-Time Bilingual Localization (`ES` ↔ `EN`):** Instant zero-reload language switcher (`LanguageContext.tsx`) with recursive key-parity enforcement, dynamic `<html lang>` and metadata updates, and `localStorage` persistence.
 - **Dual-Theme Architectural System:** Seamless switching between **Obsidian Atelier** (Dark, `#070A10` / `#10B981` Jade Signal) and **Daylight Blueprint** (Light, `#F5F8FC` / `#0B1220` Navy Ink) meeting WCAG AA+ contrast ratios.
-- **Live GitHub Synchronization (`useGitHubSync.ts`):** Queries `https://api.github.com/users/Anderson-Oloroso/repos` with session caching and verified static fallback across 59 public repositories (45 original builds + 14 forks) and 14 deep-inspected flagship architectures.
+- **Live GitHub Synchronization (`useGitHubSync.ts`):** Queries `https://api.github.com/users/Anderson-Oloroso/repos` with session caching and verified static fallback across 58 public repositories (44 original builds + 14 forks) and 14 deep-inspected flagship architectures.
 - **Quick Command Palette (`Ctrl+K` / `⌘K`):** Keyboard-first navigation, instant ES/EN and theme toggles, one-click email copy, and direct CV PDF download.
 
 ---

@@ -66,8 +66,8 @@ describe('DevFolio Veracity, Asset Integrity & Bilingual Parity Suite', () => {
     expect(PROFILE_DATA.handle).toBe('Anderson-Oloroso');
     expect(PROFILE_DATA.contact.email).toBe('o.and871@gmail.com');
     expect(PROFILE_DATA.languages.englishLevel).toBe('C1');
-    expect(PROFILE_DATA.githubBaseline.totalPublicRepos).toBe(59);
-    expect(PROFILE_DATA.githubBaseline.ownPublicRepos).toBe(45);
+    expect(PROFILE_DATA.githubBaseline.totalPublicRepos).toBe(58);
+    expect(PROFILE_DATA.githubBaseline.ownPublicRepos).toBe(44);
 
     expect(EXPERIENCE_DATA).toHaveLength(2);
     expect(EDUCATION_DATA).toHaveLength(2);
