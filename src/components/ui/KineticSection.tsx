@@ -47,7 +47,7 @@ export function KineticSection({
     <section
       id={id}
       ref={sectionRef}
-      className={`border-t border-[var(--border-hairline)] px-4 py-20 sm:px-6 sm:py-28 ${className}`}
+      className={`relative z-10 px-4 py-16 sm:px-6 sm:py-24 ${className}`}
     >
       <motion.div
         style={

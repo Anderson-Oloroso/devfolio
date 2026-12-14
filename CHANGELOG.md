@@ -2,6 +2,16 @@
 
 All notable changes to **DevFolio** are documented in this file following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.0] - 2026-12-13
+
+### Added
+- **Warm Living Architectural Atelier Backdrop (`AmbientAtelierBackdrop`):** Full-viewport ambient illumination with three slow-drifting volumetric radial washes (`--aurora-amber`, `--aurora-jade`, `--aurora-coral`) paired with a 60 FPS DPR-aware blank-space micro-assembly `<canvas>` whose floating architectural shards (`diamond`, `bracket`, `ring`, `dot`) magnetically assemble into an orbital constellation around the user's cursor.
+- **Scroll-Assembled Section Header Sculptures (`SectionHeaderSculpture`):** Filled empty right-hand header voids across sections with four tailored SVG kinetic sculptures (`tesseract` in Architecture, `gyroscope` in Career, `lotus` in Life, and `nexus` in Contact) that physically assemble as the user scrolls into each section and disassemble on hover or click.
+- **Mechanical Section Assembly Bridges (`SectionBridgeDivider`):** Replaced static horizontal divider lines between sections with scroll-linked `[ ◇ ]` mechanical joints and extending warm amber/emerald light beams.
+
+### Changed
+- **Warmer Obsidian & Ivory Palette Tokens (`index.css`):** Calibrated dark (`#090b10` / `#10141f`) and light (`#faf8f4` / `#f2ede4`) canvas tokens with warm amber border highlights to eliminate cold negative spaces while preserving WCAG AA+ contrast and `prefers-reduced-motion` accessibility.
+
 ## [1.3.0] - 2026-12-11
 
 ### Changed

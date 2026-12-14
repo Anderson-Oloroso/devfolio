@@ -2,45 +2,51 @@
 
 :root,
 html.dark {
-  --bg-canvas: #070a10;
-  --bg-surface: #0d121c;
-  --bg-elevated: #131b29;
-  --bg-glass: rgba(13, 18, 28, 0.82);
-  --fg-primary: #f3f6fc;
-  --fg-secondary: #a3b1c6;
-  --fg-muted: #7b8ba5;
+  --bg-canvas: #090b10;
+  --bg-surface: #10141f;
+  --bg-elevated: #161d2b;
+  --bg-glass: rgba(16, 20, 31, 0.84);
+  --fg-primary: #f5f7fc;
+  --fg-secondary: #aab6ca;
+  --fg-muted: #8493ab;
   --accent-primary: #10b981;
   --accent-primary-strong: #059669;
   --accent-primary-soft: rgba(16, 185, 129, 0.14);
   --accent-secondary: #38bdf8;
   --accent-secondary-soft: rgba(56, 189, 248, 0.13);
   --accent-tertiary: #f59e0b;
-  --border-hairline: rgba(148, 163, 184, 0.15);
-  --border-strong: rgba(148, 163, 184, 0.28);
-  --grid-line: rgba(148, 163, 184, 0.055);
+  --aurora-amber: rgba(245, 158, 11, 0.16);
+  --aurora-jade: rgba(16, 185, 129, 0.13);
+  --aurora-coral: rgba(251, 113, 133, 0.09);
+  --border-hairline: rgba(148, 163, 184, 0.16);
+  --border-strong: rgba(245, 158, 11, 0.30);
+  --grid-line: rgba(148, 163, 184, 0.052);
   --shadow-architectural: 0 18px 44px -16px rgba(2, 6, 14, 0.72), 0 4px 12px -2px rgba(2, 6, 14, 0.45);
   --brand-accent: #10b981;
   color-scheme: dark;
 }
 
 html.light {
-  --bg-canvas: #f5f8fc;
+  --bg-canvas: #faf8f4;
   --bg-surface: #ffffff;
-  --bg-elevated: #ebf1f8;
-  --bg-glass: rgba(255, 255, 255, 0.86);
-  --fg-primary: #0b1220;
-  --fg-secondary: #33425b;
-  --fg-muted: #52627c;
+  --bg-elevated: #f2ede4;
+  --bg-glass: rgba(255, 253, 249, 0.88);
+  --fg-primary: #121621;
+  --fg-secondary: #384357;
+  --fg-muted: #59657b;
   --accent-primary: #059669;
   --accent-primary-strong: #047857;
   --accent-primary-soft: rgba(5, 150, 105, 0.11);
   --accent-secondary: #0284c7;
   --accent-secondary-soft: rgba(2, 132, 199, 0.11);
   --accent-tertiary: #d97706;
-  --border-hairline: rgba(15, 23, 42, 0.12);
-  --border-strong: rgba(15, 23, 42, 0.24);
-  --grid-line: rgba(15, 23, 42, 0.045);
-  --shadow-architectural: 0 18px 40px -18px rgba(15, 23, 42, 0.16), 0 4px 12px -3px rgba(15, 23, 42, 0.08);
+  --aurora-amber: rgba(217, 119, 6, 0.12);
+  --aurora-jade: rgba(5, 150, 105, 0.10);
+  --aurora-coral: rgba(244, 63, 94, 0.07);
+  --border-hairline: rgba(30, 41, 59, 0.12);
+  --border-strong: rgba(217, 119, 6, 0.28);
+  --grid-line: rgba(30, 41, 59, 0.042);
+  --shadow-architectural: 0 18px 40px -18px rgba(15, 23, 42, 0.14), 0 4px 12px -3px rgba(15, 23, 42, 0.07);
   --brand-accent: #059669;
   color-scheme: light;
 }
@@ -196,9 +202,34 @@ html.light {
   animation-play-state: paused;
 }
 
+@keyframes aurora-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(24px, -18px, 0) scale(1.06);
+  }
+}
+
+.ambient-aurora-warm {
+  animation: aurora-drift 22s ease-in-out infinite;
+}
+
+.ambient-aurora-jade {
+  animation: aurora-drift 26s ease-in-out infinite reverse;
+}
+
+.ambient-aurora-coral {
+  animation: aurora-drift 30s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee,
-  .animate-marquee-reverse {
+  .animate-marquee-reverse,
+  .ambient-aurora-warm,
+  .ambient-aurora-jade,
+  .ambient-aurora-coral {
     animation: none;
   }
 }

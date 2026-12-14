@@ -7,6 +7,8 @@ import { CommandPalette } from './components/layout/CommandPalette';
 import { Footer } from './components/layout/Footer';
 import { ScrollProgressSpine } from './components/ui/ScrollProgressSpine';
 import { TechMarqueeRibbon } from './components/ui/TechMarqueeRibbon';
+import { AmbientAtelierBackdrop } from './components/ui/AmbientAtelierBackdrop';
+import { SectionBridgeDivider } from './components/ui/SectionBridgeDivider';
 import { HeroSection } from './components/sections/HeroSection';
 import { ArchitectureSection } from './components/sections/ArchitectureSection';
 import { ProjectsSection } from './components/sections/ProjectsSection';
@@ -32,23 +34,29 @@ function DevFolioShell() {
 
   return (
     <div className="bg-architectural-grid relative min-h-screen">
+      <AmbientAtelierBackdrop />
       <ScrollProgressSpine />
       <Navbar onOpenCommandPalette={() => setCommandOpen(true)} />
 
-      <main id="main-content">
+      <main id="main-content" className="relative z-10">
         <HeroSection
           githubSync={githubSync}
           onOpenCommandPalette={() => setCommandOpen(true)}
         />
         <TechMarqueeRibbon />
+        <SectionBridgeDivider accent="amber" />
         <ArchitectureSection onSelectProofFilter={setProofKeyword} />
+        <SectionBridgeDivider accent="jade" />
         <ProjectsSection
           githubSync={githubSync}
           externalSearchKeyword={proofKeyword}
           onClearExternalKeyword={() => setProofKeyword('')}
         />
+        <SectionBridgeDivider accent="azure" />
         <CareerSection />
+        <SectionBridgeDivider accent="amber" />
         <LifeSection />
+        <SectionBridgeDivider accent="jade" />
         <ContactSection />
       </main>
 
