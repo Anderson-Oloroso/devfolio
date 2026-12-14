@@ -339,52 +339,55 @@ export function HeroSection({ githubSync, onOpenCommandPalette }: HeroSectionPro
                 ) : (
                   <>
                     <VectorTopologyCanvas />
-                    <div className="pointer-events-none absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-[11px] text-[var(--fg-muted)]">
-                      <span className="font-mono truncate">{t.hero.interactiveHint}</span>
+                    <div className="pointer-events-none absolute right-3 bottom-2.5 left-3 flex items-center justify-between text-[11px] text-[var(--fg-muted)]">
+                      <span className="font-mono leading-snug">{t.hero.interactiveHint}</span>
                     </div>
                   </>
                 )}
               </div>
 
-              {/* Editorial Portrait & Bespoke Monogram Signature Card */}
-              <div className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-center">
-                <div className="group relative h-32 w-32 shrink-0 overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] sm:h-36 sm:w-36">
-                  <img
-                    src={PROFILE_DATA.portraitUrl}
-                    alt={t.hero.portraitAlt}
-                    width={288}
-                    height={288}
-                    fetchPriority="high"
-                    className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
-                  />
-                  {/* Subtle Corner Architectural Framing Reticles */}
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute top-2 left-2 h-3 w-3 border-t-2 border-l-2 border-[var(--accent-primary)]"
-                  />
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute right-2 bottom-2 h-3 w-3 border-r-2 border-b-2 border-[var(--accent-primary)]"
-                  />
-                </div>
-
-                <div className="flex flex-1 flex-col justify-between gap-3">
-                  <div className="flex items-center justify-between">
-                    <BrandLogo
-                      variant="lockup"
-                      size={26}
-                      className="max-w-[200px] text-[var(--fg-primary)]"
+              {/* Editorial Portrait, Monogram Signature & Complete Personal Description */}
+              <div className="mt-4 flex flex-col gap-3.5">
+                <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+                  <div className="group relative h-28 w-28 shrink-0 overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] sm:h-32 sm:w-32">
+                    <img
+                      src={PROFILE_DATA.portraitUrl}
+                      alt={t.hero.portraitAlt}
+                      width={288}
+                      height={288}
+                      fetchPriority="high"
+                      className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                    />
+                    {/* Subtle Corner Architectural Framing Reticles */}
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute top-2 left-2 h-3 w-3 border-t-2 border-l-2 border-[var(--accent-primary)]"
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute right-2 bottom-2 h-3 w-3 border-r-2 border-b-2 border-[var(--accent-primary)]"
                     />
                   </div>
 
-                  <p className="text-sm leading-relaxed text-[var(--fg-secondary)]">
-                    {pick(PROFILE_DATA.about).slice(0, 170)}…
-                  </p>
+                  <div className="flex flex-1 flex-col justify-center gap-2.5">
+                    <BrandLogo
+                      variant="lockup"
+                      size={26}
+                      className="max-w-[210px] text-[var(--fg-primary)]"
+                    />
 
-                  <div className="font-mono rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-elevated)] px-3 py-2 text-[11px] text-[var(--accent-primary)]">
-                    routes → controllers → services → repositories
+                    <div className="font-mono rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-elevated)] px-3 py-2 text-[11px] leading-relaxed text-[var(--accent-primary)]">
+                      routes → controllers → services → repositories
+                    </div>
                   </div>
                 </div>
+
+                <p
+                  data-testid="hero-full-about"
+                  className="border-t border-[var(--border-hairline)] pt-3.5 text-sm leading-relaxed text-[var(--fg-secondary)]"
+                >
+                  {pick(PROFILE_DATA.about)}
+                </p>
               </div>
             </motion.div>
           </motion.div>
