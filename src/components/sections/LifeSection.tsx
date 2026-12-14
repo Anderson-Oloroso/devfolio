@@ -4,7 +4,6 @@ import { ChevronLeft, ChevronRight, Expand, X } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { HOBBIES_DATA } from '../../data/hobbies';
 import { KineticSection } from '../ui/KineticSection';
-import { SectionHeaderSculpture } from '../ui/SectionHeaderSculpture';
 
 export function LifeSection() {
   const { pick, t } = useLanguage();
@@ -40,18 +39,13 @@ export function LifeSection() {
   return (
     <KineticSection id="life">
       <div>
-        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <h2 className="font-display text-3xl font-bold tracking-tight text-[var(--fg-primary)] sm:text-4xl">
-              {t.life.heading}
-            </h2>
-            <p className="mt-4 text-base leading-relaxed text-[var(--fg-secondary)] sm:text-lg">
-              {t.life.intro}
-            </p>
-          </div>
-          <div className="lg:col-span-5">
-            <SectionHeaderSculpture variant="lotus" />
-          </div>
+        <div className="max-w-3xl">
+          <h2 className="font-display text-3xl font-bold tracking-tight text-[var(--fg-primary)] sm:text-4xl">
+            {t.life.heading}
+          </h2>
+          <p className="mt-4 text-base leading-relaxed text-[var(--fg-secondary)] sm:text-lg">
+            {t.life.intro}
+          </p>
         </div>
 
         {/* Asymmetric Editorial Photo Bento Grid (8 Verified Personal Interests) */}
