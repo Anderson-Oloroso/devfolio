@@ -501,7 +501,6 @@ export const PROJECTS_DATA: ProjectItem[] = [
         url: 'https://github.com/Anderson-Oloroso/minerva-lib',
       },
     ],
-    diagramUrl: './assets/diagrams/minerva-diagram.png',
     topologyNodes: [
       { es: 'UI Web Minerva RBAC', en: 'Minerva RBAC Web UI' },
       { es: 'Passport JWT + Rate Limit', en: 'Passport JWT + Rate Limit' },
@@ -552,7 +551,6 @@ export const PROJECTS_DATA: ProjectItem[] = [
       'Docker Compose',
     ],
     repoUrl: 'https://github.com/Anderson-Oloroso/karenflix-backend',
-    diagramUrl: './assets/diagrams/karenflix-diagram.png',
     topologyNodes: [
       { es: 'Petición Swagger / Cliente', en: 'Swagger / Client Request' },
       { es: 'Rate Limit por Nivel + JWT', en: 'Tiered Rate Limit + JWT' },

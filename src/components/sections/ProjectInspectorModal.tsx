@@ -158,23 +158,6 @@ export function ProjectInspectorModal({
                 </ul>
               </div>
 
-              {/* Optional Verified Architecture Diagram */}
-              {project.diagramUrl && (
-                <div>
-                  <h4 className="font-display text-base font-bold text-[var(--fg-primary)]">
-                    {t.projects.modal.diagramHeading}
-                  </h4>
-                  <div className="mt-3 overflow-hidden rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-elevated)] p-2">
-                    <img
-                      src={project.diagramUrl}
-                      alt={`${pick(project.title)} — Architecture Diagram`}
-                      loading="lazy"
-                      className="max-h-80 w-full rounded-xl object-contain"
-                    />
-                  </div>
-                </div>
-              )}
-
               {/* Live Endpoints & Sister Repositories */}
               {(project.liveEndpoints?.length || project.sisterRepos?.length) && (
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">

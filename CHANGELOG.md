@@ -2,6 +2,11 @@
 
 All notable changes to **DevFolio** are documented in this file following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.0] - 2026-12-11
+
+### Changed
+- **14 Unique Dark-Contrast Kinetic Project Banners (`ProjectVisualBanner`):** Removed the light-background physical data-modeling raster images (`minerva-diagram.png` and `karenflix-diagram.png`) that broke visual contrast, and crafted 14 distinct, repository-specific animated SVG scenes (fanning library volumes for `Minerva Lib`, 3D cinema triptych & decay curve for `KarenFlix`, Bezier n8n workflow for `Tessa`, blooming geometric lotus for `Lotus Neo`, dark-contrast PostgreSQL ER tables for `TechZone`, unlocking AES-128 padlock for `MasterPass`, 6-pod hexagonal Docker cluster for `Node Express Core`, plus tailored kinetic scenes for `Prisma Vault`, `Orion Link`, `Sibila Desk`, `Ecosfera`, `QTrail`, `Lueurfle`, and `NightOwl`), each sharing the same high-contrast `#070c16` obsidian palette and interactive explode/assemble & scale physics.
+
 ## [1.2.0] - 2026-12-11
 
 ### Added
