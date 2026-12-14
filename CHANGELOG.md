@@ -2,6 +2,15 @@
 
 All notable changes to **DevFolio** are documented in this file following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.5.0] - 2026-12-13
+
+### Added
+- **Scroll-Assembled Background Isometric Workstation (`ScrollWorkstationRig`):** Fixed full-viewport 3D isometric engineering computer & modular server rig composed of 9 mechanical/hardware subsystems (CNC base chassis with USB-C I/O, circuit-traced motherboard PCB, levitating silicon CPU core, dual DDR5/NVMe blades, scroll-spinning thermal fan, sculpted isometric keyboard & glass trackpad deck, angled monitor bezel with dual hinges, floating holographic IDE code screen, and fiber-linked 3-blade server pod) that continuously assemble and disassemble across open blank spaces as the user scrolls.
+
+### Changed
+- **Complete Untruncated Hero Personal Biography (`HeroSection`):** Removed the 170-character slice truncation in the Hero portrait signature card so 100% of the personal description (`PROFILE_DATA.about`) renders clearly in both Spanish and English.
+- **Translucent Architectural Glass Surfaces (`index.css`):** Tuned `.surface-card` and `.surface-elevated` with semi-translucent glass tokens and subtle backdrop blur so the animated background workstation remains softly visible ("medio desvanecido") behind foreground content while preserving full WCAG AA+ text contrast.
+
 ## [1.4.0] - 2026-12-13
 
 ### Added

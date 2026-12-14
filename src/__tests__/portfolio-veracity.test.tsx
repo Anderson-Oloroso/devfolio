@@ -104,6 +104,13 @@ describe('DevFolio Veracity, Asset Integrity & Bilingual Parity Suite', () => {
     expect(
       screen.getByText('EQUILIBRIO CÁLIDO · PRISMA HUMANO'),
     ).toBeInTheDocument();
+    expect(screen.getByTestId('hero-full-about')).toHaveTextContent(
+      PROFILE_DATA.about.es,
+    );
+    expect(screen.getByTestId('scroll-workstation-rig')).toBeInTheDocument();
+    expect(
+      screen.getByText('ESTACIÓN DE INGENIERÍA · ENSAMBLE AL SCROLL'),
+    ).toBeInTheDocument();
 
     // Switch to English in real time
     const enBtn = screen.getByTestId('lang-btn-en');
@@ -124,6 +131,12 @@ describe('DevFolio Veracity, Asset Integrity & Bilingual Parity Suite', () => {
     ).toBeInTheDocument();
     expect(
       screen.getByText('WARM BALANCE · HUMAN PRISM'),
+    ).toBeInTheDocument();
+    expect(screen.getByTestId('hero-full-about')).toHaveTextContent(
+      PROFILE_DATA.about.en,
+    );
+    expect(
+      screen.getByText('WORKSTATION RIG · SCROLL ASSEMBLY'),
     ).toBeInTheDocument();
 
     // Switch back to Spanish in real time
