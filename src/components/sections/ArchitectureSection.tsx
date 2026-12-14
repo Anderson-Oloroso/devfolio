@@ -5,6 +5,7 @@ import { useLanguage } from '../../context/LanguageContext';
 import { STACK_DOMAINS, TECH_SKILLS } from '../../data/stack';
 import type { StackDomainId } from '../../types/portfolio';
 import { KineticSection } from '../ui/KineticSection';
+import { SectionHeaderSculpture } from '../ui/SectionHeaderSculpture';
 import { LivePipelineVisualizer } from './LivePipelineVisualizer';
 
 interface ArchitectureSectionProps {
@@ -31,13 +32,18 @@ export function ArchitectureSection({ onSelectProofFilter }: ArchitectureSection
   return (
     <KineticSection id="architecture">
       <div>
-        <div className="max-w-3xl">
-          <h2 className="font-display text-3xl font-bold tracking-tight text-[var(--fg-primary)] sm:text-4xl">
-            {t.architecture.heading}
-          </h2>
-          <p className="mt-4 text-base leading-relaxed text-[var(--fg-secondary)] sm:text-lg">
-            {t.architecture.intro}
-          </p>
+        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <h2 className="font-display text-3xl font-bold tracking-tight text-[var(--fg-primary)] sm:text-4xl">
+              {t.architecture.heading}
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-[var(--fg-secondary)] sm:text-lg">
+              {t.architecture.intro}
+            </p>
+          </div>
+          <div className="lg:col-span-5">
+            <SectionHeaderSculpture variant="tesseract" />
+          </div>
         </div>
 
         <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-12">
