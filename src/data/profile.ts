@@ -57,8 +57,8 @@ export const PROFILE_DATA: ProfileData = {
   },
   portraitUrl: './assets/profile/hnk.jpeg',
   githubBaseline: {
-    totalPublicRepos: 59,
-    ownPublicRepos: 45,
+    totalPublicRepos: 58,
+    ownPublicRepos: 44,
     forkPublicRepos: 14,
     accountCreatedYear: 2024,
   },

@@ -2,6 +2,11 @@
 
 All notable changes to **DevFolio** are documented in this file following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.6.1] - 2026-12-14
+
+### Changed
+- **Post-Cleanup GitHub Baseline Sync (`profile.ts`, `translations.ts`, `README.md`):** Updated verified static fallback telemetry from `59/45` to `58` public repositories (`44` original non-fork repositories + `14` forks) following the permanent removal of deprecated legacy portfolio repositories on GitHub.
+
 ## [1.6.0] - 2026-12-14
 
 ### Added

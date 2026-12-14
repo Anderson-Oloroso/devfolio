@@ -210,7 +210,7 @@ export const TRANSLATIONS: Record<Language, TranslationSchema> = {
       inspectArchitecture: 'Inspeccionar Arquitectura',
       viewRepository: 'Repositorio',
       openLiveDemo: 'Demo en Vivo',
-      viewAllOnGithub: 'Explorar los 59 repositorios públicos en GitHub',
+      viewAllOnGithub: 'Explorar los 58 repositorios públicos en GitHub',
       categories: {
         all: 'Todos (14)',
         fullstack: 'Fullstack & Ecosistemas',
@@ -364,7 +364,7 @@ export const TRANSLATIONS: Record<Language, TranslationSchema> = {
       inspectArchitecture: 'Inspect Architecture',
       viewRepository: 'Repository',
       openLiveDemo: 'Live Demo',
-      viewAllOnGithub: 'Explore all 59 public repositories on GitHub',
+      viewAllOnGithub: 'Explore all 58 public repositories on GitHub',
       categories: {
         all: 'All (14)',
         fullstack: 'Fullstack & Ecosystems',
