@@ -8,6 +8,7 @@ import { Footer } from './components/layout/Footer';
 import { ScrollProgressSpine } from './components/ui/ScrollProgressSpine';
 import { TechMarqueeRibbon } from './components/ui/TechMarqueeRibbon';
 import { AmbientAtelierBackdrop } from './components/ui/AmbientAtelierBackdrop';
+import { ScrollWorkstationRig } from './components/canvas/ScrollWorkstationRig';
 import { SectionBridgeDivider } from './components/ui/SectionBridgeDivider';
 import { HeroSection } from './components/sections/HeroSection';
 import { ArchitectureSection } from './components/sections/ArchitectureSection';
@@ -35,6 +36,7 @@ function DevFolioShell() {
   return (
     <div className="bg-architectural-grid relative min-h-screen">
       <AmbientAtelierBackdrop />
+      <ScrollWorkstationRig />
       <ScrollProgressSpine />
       <Navbar onOpenCommandPalette={() => setCommandOpen(true)} />
 

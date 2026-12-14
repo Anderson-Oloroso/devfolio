@@ -4,7 +4,9 @@
 html.dark {
   --bg-canvas: #090b10;
   --bg-surface: #10141f;
+  --bg-surface-translucent: rgba(16, 20, 31, 0.74);
   --bg-elevated: #161d2b;
+  --bg-elevated-translucent: rgba(22, 29, 43, 0.70);
   --bg-glass: rgba(16, 20, 31, 0.84);
   --fg-primary: #f5f7fc;
   --fg-secondary: #aab6ca;
@@ -29,7 +31,9 @@ html.dark {
 html.light {
   --bg-canvas: #faf8f4;
   --bg-surface: #ffffff;
+  --bg-surface-translucent: rgba(255, 255, 255, 0.76);
   --bg-elevated: #f2ede4;
+  --bg-elevated-translucent: rgba(242, 237, 228, 0.72);
   --bg-glass: rgba(255, 253, 249, 0.88);
   --fg-primary: #121621;
   --fg-secondary: #384357;
@@ -137,13 +141,17 @@ html.light {
 }
 
 .surface-card {
-  background-color: var(--bg-surface);
+  background-color: var(--bg-surface-translucent);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
   border: 1px solid var(--border-hairline);
   box-shadow: var(--shadow-architectural);
 }
 
 .surface-elevated {
-  background-color: var(--bg-elevated);
+  background-color: var(--bg-elevated-translucent);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
   border: 1px solid var(--border-hairline);
 }
 
