@@ -19,7 +19,7 @@ export const STACK_DOMAINS: StackDomain[] = [
       es: 'Servicios desacoplados con programación orientada a objetos, validación estricta de contratos en la frontera (Zod / express-validator), DTOs y manejo centralizado de errores.',
       en: 'Decoupled services built with object-oriented patterns, strict boundary contract validation (Zod / express-validator), DTOs, and centralized error handling.',
     },
-    accentColor: '#10B981',
+    accentColor: '#00E599',
   },
   {
     id: 'data',
@@ -39,7 +39,7 @@ export const STACK_DOMAINS: StackDomain[] = [
       es: 'Modelado relacional normalizado antes de escribir endpoints, procedimientos almacenados, triggers transaccionales, Row-Level Security y búsqueda vectorial híbrida.',
       en: 'Normalized relational modeling prior to coding endpoints, stored procedures, transactional triggers, Row-Level Security, and hybrid vector similarity search.',
     },
-    accentColor: '#38BDF8',
+    accentColor: '#22D3EE',
   },
   {
     id: 'ai_rag',
@@ -79,7 +79,7 @@ export const STACK_DOMAINS: StackDomain[] = [
       es: 'Entornos multi-servicio reproducibles con Docker Compose, autenticación stateless y Zero-Knowledge (Argon2id / XChaCha20 / AES-128) y colecciones HTTP versionadas en Git.',
       en: 'Reproducible multi-service Docker Compose stacks, stateless and Zero-Knowledge cryptography (Argon2id / XChaCha20 / AES-128), and Git-versioned HTTP contract suites.',
     },
-    accentColor: '#F59E0B',
+    accentColor: '#818CF8',
   },
 ];
 

@@ -8,11 +8,11 @@ import {
 } from 'motion/react';
 
 interface SectionBridgeDividerProps {
-  accent?: 'amber' | 'jade' | 'azure';
+  accent?: 'neo' | 'cyan' | 'indigo';
 }
 
 export function SectionBridgeDivider({
-  accent = 'amber',
+  accent = 'neo',
 }: SectionBridgeDividerProps) {
   const ref = useRef<HTMLDivElement | null>(null);
   const reduced = Boolean(useReducedMotion());
@@ -27,7 +27,6 @@ export function SectionBridgeDivider({
     damping: 26,
   });
 
-  // Left & right brackets slide inward to dock around the central warm diamond as you scroll
   const leftBracketX = useTransform(progress, [0, 0.5, 1], [-46, 0, -18]);
   const rightBracketX = useTransform(progress, [0, 0.5, 1], [46, 0, 18]);
   const diamondScale = useTransform(progress, [0, 0.5, 1], [0.45, 1.18, 0.85]);
@@ -35,11 +34,11 @@ export function SectionBridgeDivider({
   const beamScale = useTransform(progress, [0, 0.5, 1], [0.25, 1, 0.7]);
 
   const color =
-    accent === 'amber'
-      ? '#f59e0b'
-      : accent === 'jade'
-        ? '#10b981'
-        : '#38bdf8';
+    accent === 'neo'
+      ? '#00e599'
+      : accent === 'cyan'
+        ? '#22d3ee'
+        : '#818cf8';
 
   return (
     <div
@@ -47,13 +46,11 @@ export function SectionBridgeDivider({
       aria-hidden="true"
       className="relative z-10 mx-auto flex max-w-5xl items-center justify-center px-6 py-2"
     >
-      {/* Left Extending Beam */}
       <motion.div
         style={reduced ? undefined : { scaleX: beamScale }}
-        className="h-[1px] flex-1 origin-right bg-gradient-to-r from-transparent via-[var(--border-strong)] to-[var(--accent-tertiary)]/60"
+        className="h-[1px] flex-1 origin-right bg-gradient-to-r from-transparent via-[var(--border-strong)] to-[var(--accent-secondary)]/60"
       />
 
-      {/* Central Mechanical Assembly Joint */}
       <div className="relative mx-4 flex h-10 w-28 items-center justify-center">
         <motion.span
           style={reduced ? undefined : { x: leftBracketX }}
@@ -72,7 +69,7 @@ export function SectionBridgeDivider({
                   borderColor: color,
                 }
           }
-          className="mx-3 h-3.5 w-3.5 rounded-[3px] border-2 bg-[var(--bg-surface)] shadow-sm"
+          className="mx-3 h-3.5 w-3.5 rounded-[3px] border-2 bg-[var(--bg-surface)] shadow-[0_0_12px_rgba(0,229,153,0.35)]"
         />
 
         <motion.span
@@ -83,7 +80,6 @@ export function SectionBridgeDivider({
         </motion.span>
       </div>
 
-      {/* Right Extending Beam */}
       <motion.div
         style={reduced ? undefined : { scaleX: beamScale }}
         className="h-[1px] flex-1 origin-left bg-gradient-to-l from-transparent via-[var(--border-strong)] to-[var(--accent-primary)]/60"

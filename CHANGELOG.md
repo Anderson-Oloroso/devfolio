@@ -2,6 +2,17 @@
 
 All notable changes to **DevFolio** are documented in this file following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.6.0] - 2026-12-14
+
+### Added
+- **3D Perspective Cyber-Architect Command Battlestation (`ScrollWorkstationRig`):** Re-engineered the background workstation into a real-time 3D perspective `<canvas>` engine with depth-sorted volumetric geometry, 3D orbital camera rotation on scroll, panoramic triple-monitor array (21:9 ultrawide center monitor with floating holographic AR layer, angled left portrait code monitor, and angled right SOC radar monitor), triple-fan Tensor GPU brick with spinning 3D rotors, levitating quantum CPU reactor with counter-rotating 3D gyroscopic rings, 4 harmonic-wave DDR5 Neo-Blades, 32 mechanical keycaps rippling in a 3D sinusoidal wave, and orbiting Docker/Qdrant satellite pods tethered by photon-streaming fiber conduits.
+
+### Changed
+- **Neo-Emerald & Cyber-Cyan Cool Architectural Palette (`index.css`, `AmbientAtelierBackdrop`, `ProjectVisualBanner`, `BrandLogo`):** Eliminated all warm amber/coral/ivory tones across the entire design system, brand SVGs, and 14 project schematics in favor of a razor-sharp **Neo-Emerald (`#00e599` dark / `#00a36c` light)**, **Cyber-Cyan (`#22d3ee`)**, and **Electric Indigo (`#818cf8`)** palette with WCAG AAA button contrast.
+
+### Removed
+- **Section Header Sculpture Boxes (`SectionHeaderSculpture`):** Removed the boxed header sculpture widgets from Architecture, Career, Life, and Contact sections for a cleaner, unobstructed editorial layout.
+
 ## [1.5.0] - 2026-12-13
 
 ### Added

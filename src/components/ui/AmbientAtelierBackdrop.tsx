@@ -10,7 +10,7 @@ interface FloatingShard {
   angle: number;
   spin: number;
   kind: 'diamond' | 'bracket' | 'ring' | 'dot';
-  warm: boolean;
+  neo: boolean;
 }
 
 export function AmbientAtelierBackdrop() {
@@ -46,8 +46,7 @@ export function AmbientAtelierBackdrop() {
 
     resize();
 
-    // Bias particles toward left & right margins / blank spaces while keeping gentle presence across canvas
-    const count = width < 768 ? 22 : 44;
+    const count = width < 768 ? 20 : 38;
     const shards: FloatingShard[] = Array.from({ length: count }, (_, i) => {
       const inLeftMargin = i % 3 === 0;
       const inRightMargin = i % 3 === 1;
@@ -64,11 +63,11 @@ export function AmbientAtelierBackdrop() {
         y: ny * height,
         vx: (i % 2 === 0 ? 1 : -1) * (0.14 + (i % 5) * 0.04),
         vy: (i % 3 === 0 ? -1 : 1) * (0.1 + (i % 4) * 0.035),
-        size: 3.2 + (i % 4) * 1.6,
+        size: 3 + (i % 4) * 1.5,
         angle: (i * 0.6) % (Math.PI * 2),
         spin: (i % 2 === 0 ? 1 : -1) * 0.006,
         kind: kinds[i % kinds.length],
-        warm: i % 2 === 0,
+        neo: i % 2 === 0,
       };
     });
 
@@ -94,22 +93,22 @@ export function AmbientAtelierBackdrop() {
     const colors =
       theme === 'dark'
         ? {
-            warmStroke: 'rgba(245, 158, 11, 0.42)',
-            warmFill: 'rgba(251, 191, 36, 0.30)',
-            jadeStroke: 'rgba(16, 185, 129, 0.38)',
-            jadeFill: 'rgba(16, 185, 129, 0.26)',
-            linkWarm: 'rgba(245, 158, 11, 0.22)',
-            linkCursor: 'rgba(245, 158, 11, 0.36)',
-            cursorRing: 'rgba(16, 185, 129, 0.20)',
+            neoStroke: 'rgba(0, 229, 153, 0.44)',
+            neoFill: 'rgba(0, 229, 153, 0.24)',
+            cyanStroke: 'rgba(34, 211, 238, 0.38)',
+            cyanFill: 'rgba(34, 211, 238, 0.22)',
+            linkNeo: 'rgba(0, 229, 153, 0.18)',
+            linkCursor: 'rgba(0, 229, 153, 0.34)',
+            cursorRing: 'rgba(34, 211, 238, 0.24)',
           }
         : {
-            warmStroke: 'rgba(217, 119, 6, 0.36)',
-            warmFill: 'rgba(217, 119, 6, 0.22)',
-            jadeStroke: 'rgba(5, 150, 105, 0.34)',
-            jadeFill: 'rgba(5, 150, 105, 0.20)',
-            linkWarm: 'rgba(217, 119, 6, 0.18)',
-            linkCursor: 'rgba(5, 150, 105, 0.28)',
-            cursorRing: 'rgba(217, 119, 6, 0.18)',
+            neoStroke: 'rgba(0, 163, 108, 0.36)',
+            neoFill: 'rgba(0, 163, 108, 0.20)',
+            cyanStroke: 'rgba(2, 132, 199, 0.34)',
+            cyanFill: 'rgba(2, 132, 199, 0.18)',
+            linkNeo: 'rgba(0, 163, 108, 0.15)',
+            linkCursor: 'rgba(0, 163, 108, 0.28)',
+            cursorRing: 'rgba(2, 132, 199, 0.22)',
           };
 
     const renderFrame = () => {
@@ -134,7 +133,6 @@ export function AmbientAtelierBackdrop() {
         let drawX = s.x;
         let drawY = (((s.y - parallaxOffset) % height) + height) % height;
 
-        // Interactive Cursor Assembly: nearby pieces pull into an orbital assembly ring around cursor
         if (pointer.active && !reducedMotion) {
           const dx = pointer.x - drawX;
           const dy = pointer.y - drawY;
@@ -152,7 +150,6 @@ export function AmbientAtelierBackdrop() {
         rendered.push({ x: drawX, y: drawY, shard: s });
       }
 
-      // Connect nearby pieces into spontaneous assembled geometric triangles/bridges
       for (let i = 0; i < rendered.length; i += 1) {
         const a = rendered[i];
 
@@ -175,14 +172,13 @@ export function AmbientAtelierBackdrop() {
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
             ctx.lineTo(b.x, b.y);
-            ctx.strokeStyle = colors.linkWarm;
+            ctx.strokeStyle = colors.linkNeo;
             ctx.lineWidth = 0.75;
             ctx.stroke();
           }
         }
       }
 
-      // Draw subtle cursor assembly ring in blank spaces
       if (pointer.active && !reducedMotion) {
         ctx.beginPath();
         ctx.arc(pointer.x, pointer.y, 46, 0, Math.PI * 2);
@@ -193,11 +189,10 @@ export function AmbientAtelierBackdrop() {
         ctx.setLineDash([]);
       }
 
-      // Draw each micro-architectural piece
       for (let i = 0; i < rendered.length; i += 1) {
         const { x, y, shard } = rendered[i];
-        const stroke = shard.warm ? colors.warmStroke : colors.jadeStroke;
-        const fill = shard.warm ? colors.warmFill : colors.jadeFill;
+        const stroke = shard.neo ? colors.neoStroke : colors.cyanStroke;
+        const fill = shard.neo ? colors.neoFill : colors.cyanFill;
 
         ctx.save();
         ctx.translate(x, y);
@@ -260,30 +255,29 @@ export function AmbientAtelierBackdrop() {
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
     >
-      {/* Warm Volumetric Ambient Light Wash (eliminates cold dark-box feeling) */}
+      {/* Cool Neo-Emerald, Cyber-Cyan & Electric Indigo Volumetric Ambient Washes */}
       <div
-        className="ambient-aurora-warm absolute -top-32 -left-24 h-[520px] w-[560px] rounded-full opacity-80"
+        className="ambient-aurora-neo absolute -top-32 -left-24 h-[520px] w-[560px] rounded-full opacity-80"
         style={{
           background:
-            'radial-gradient(circle, var(--aurora-amber) 0%, transparent 70%)',
+            'radial-gradient(circle, var(--aurora-neo) 0%, transparent 70%)',
         }}
       />
       <div
-        className="ambient-aurora-jade absolute top-[34%] -right-28 h-[560px] w-[600px] rounded-full opacity-75"
+        className="ambient-aurora-cyan absolute top-[34%] -right-28 h-[560px] w-[600px] rounded-full opacity-75"
         style={{
           background:
-            'radial-gradient(circle, var(--aurora-jade) 0%, transparent 70%)',
+            'radial-gradient(circle, var(--aurora-cyan) 0%, transparent 70%)',
         }}
       />
       <div
-        className="ambient-aurora-coral absolute -bottom-36 left-[18%] h-[500px] w-[620px] rounded-full opacity-75"
+        className="ambient-aurora-indigo absolute -bottom-36 left-[18%] h-[500px] w-[620px] rounded-full opacity-75"
         style={{
           background:
-            'radial-gradient(circle, var(--aurora-coral) 0%, transparent 72%)',
+            'radial-gradient(circle, var(--aurora-indigo) 0%, transparent 72%)',
         }}
       />
 
-      {/* Interactive Blank-Space Micro-Assembly Canvas */}
       <canvas ref={canvasRef} className="block h-full w-full" />
     </div>
   );

@@ -46,19 +46,19 @@ function DevFolioShell() {
           onOpenCommandPalette={() => setCommandOpen(true)}
         />
         <TechMarqueeRibbon />
-        <SectionBridgeDivider accent="amber" />
+        <SectionBridgeDivider accent="neo" />
         <ArchitectureSection onSelectProofFilter={setProofKeyword} />
-        <SectionBridgeDivider accent="jade" />
+        <SectionBridgeDivider accent="cyan" />
         <ProjectsSection
           githubSync={githubSync}
           externalSearchKeyword={proofKeyword}
           onClearExternalKeyword={() => setProofKeyword('')}
         />
-        <SectionBridgeDivider accent="azure" />
+        <SectionBridgeDivider accent="indigo" />
         <CareerSection />
-        <SectionBridgeDivider accent="amber" />
+        <SectionBridgeDivider accent="neo" />
         <LifeSection />
-        <SectionBridgeDivider accent="jade" />
+        <SectionBridgeDivider accent="cyan" />
         <ContactSection />
       </main>
 

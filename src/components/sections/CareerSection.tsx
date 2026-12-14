@@ -16,7 +16,6 @@ import {
 } from '../../data/career';
 import { PROFILE_DATA } from '../../data/profile';
 import { KineticSection } from '../ui/KineticSection';
-import { SectionHeaderSculpture } from '../ui/SectionHeaderSculpture';
 import { IsometricStackPreview } from './IsometricStackPreview';
 
 export function CareerSection() {
@@ -29,61 +28,55 @@ export function CareerSection() {
   return (
     <KineticSection id="career">
       <div>
-        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
-          <div className="flex flex-col gap-6 lg:col-span-7">
-            <div>
-              <h2 className="font-display text-3xl font-bold tracking-tight text-[var(--fg-primary)] sm:text-4xl">
-                {t.career.heading}
-              </h2>
-              <p className="mt-4 text-base leading-relaxed text-[var(--fg-secondary)] sm:text-lg">
-                {t.career.intro}
-              </p>
-            </div>
-
-            {/* Interactive Tab Switcher (Experience vs Intensive Education) */}
-            <div
-              role="tablist"
-              aria-label={t.career.heading}
-              className="inline-flex self-start rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-1.5"
-            >
-              {(
-                [
-                  { id: 'experience', label: t.career.experienceTab, icon: Briefcase },
-                  { id: 'education', label: t.career.educationTab, icon: GraduationCap },
-                ] as const
-              ).map((tab) => {
-                const selected = activeTab === tab.id;
-                const Icon = tab.icon;
-                return (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={selected}
-                    onClick={() => setActiveTab(tab.id)}
-                    className={`relative inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
-                      selected
-                        ? 'text-white'
-                        : 'text-[var(--fg-secondary)] hover:text-[var(--fg-primary)]'
-                    }`}
-                  >
-                    {selected && (
-                      <motion.span
-                        layoutId="career-tab-pill"
-                        className="absolute inset-0 -z-10 rounded-xl bg-[var(--accent-primary)]"
-                        transition={{ type: 'spring', stiffness: 400, damping: 32 }}
-                      />
-                    )}
-                    <Icon className="h-4 w-4" aria-hidden="true" />
-                    <span>{tab.label}</span>
-                  </button>
-                );
-              })}
-            </div>
+        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <div className="max-w-3xl">
+            <h2 className="font-display text-3xl font-bold tracking-tight text-[var(--fg-primary)] sm:text-4xl">
+              {t.career.heading}
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-[var(--fg-secondary)] sm:text-lg">
+              {t.career.intro}
+            </p>
           </div>
 
-          <div className="lg:col-span-5">
-            <SectionHeaderSculpture variant="gyroscope" />
+          {/* Interactive Tab Switcher (Experience vs Intensive Education) */}
+          <div
+            role="tablist"
+            aria-label={t.career.heading}
+            className="inline-flex self-start rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)]/80 p-1.5 backdrop-blur-xs"
+          >
+            {(
+              [
+                { id: 'experience', label: t.career.experienceTab, icon: Briefcase },
+                { id: 'education', label: t.career.educationTab, icon: GraduationCap },
+              ] as const
+            ).map((tab) => {
+              const selected = activeTab === tab.id;
+              const Icon = tab.icon;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={selected}
+                  onClick={() => setActiveTab(tab.id)}
+                  className={`relative inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
+                    selected
+                      ? 'text-white'
+                      : 'text-[var(--fg-secondary)] hover:text-[var(--fg-primary)]'
+                  }`}
+                >
+                  {selected && (
+                    <motion.span
+                      layoutId="career-tab-pill"
+                      className="absolute inset-0 -z-10 rounded-xl bg-[var(--accent-primary)]"
+                      transition={{ type: 'spring', stiffness: 400, damping: 32 }}
+                    />
+                  )}
+                  <Icon className="h-4 w-4" aria-hidden="true" />
+                  <span>{tab.label}</span>
+                </button>
+              );
+            })}
           </div>
         </div>
 
