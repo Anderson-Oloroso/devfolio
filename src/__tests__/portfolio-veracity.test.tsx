@@ -98,6 +98,12 @@ describe('DevFolio Veracity, Asset Integrity & Bilingual Parity Suite', () => {
     expect(
       screen.getByText('Disciplina, Estrategia y Vida Fuera del Código'),
     ).toBeInTheDocument();
+    expect(
+      screen.getByText('NÚCLEO MODULAR · ENSAMBLE AL SCROLL'),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText('EQUILIBRIO CÁLIDO · PRISMA HUMANO'),
+    ).toBeInTheDocument();
 
     // Switch to English in real time
     const enBtn = screen.getByTestId('lang-btn-en');
@@ -112,6 +118,12 @@ describe('DevFolio Veracity, Asset Integrity & Bilingual Parity Suite', () => {
     ).toBeInTheDocument();
     expect(
       screen.getByText('Let’s Engineer Reliable, Verifiable Software'),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText('MODULAR CORE · SCROLL ASSEMBLY'),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText('WARM BALANCE · HUMAN PRISM'),
     ).toBeInTheDocument();
 
     // Switch back to Spanish in real time

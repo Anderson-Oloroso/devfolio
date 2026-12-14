@@ -7,7 +7,7 @@ export function Footer() {
   const { t } = useLanguage();
 
   return (
-    <footer className="border-t border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-10 sm:px-6">
+    <footer className="relative z-10 border-t border-[var(--border-hairline)] bg-[var(--bg-surface)]/95 px-4 py-10 backdrop-blur-md sm:px-6">
       <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
         <div className="flex flex-col gap-2">
           <BrandLogo
