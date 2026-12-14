@@ -1,673 +1,673 @@
-import {
-  motion,
-  useReducedMotion,
-  useScroll,
-  useSpring,
-  useTransform,
-} from 'motion/react';
+import { useEffect, useRef } from 'react';
 import { useLanguage } from '../../context/LanguageContext';
 import { useTheme } from '../../context/ThemeContext';
 
-const KEY_ROWS = [0, 1, 2, 3] as const;
-const KEY_COLS = [0, 1, 2, 3, 4, 5, 6, 7] as const;
+interface Vec3 {
+  x: number;
+  y: number;
+  z: number;
+}
+
+interface Pt2 {
+  x: number;
+  y: number;
+  z: number;
+  scale: number;
+}
+
+interface FaceQuad {
+  pts: [Pt2, Pt2, Pt2, Pt2];
+  avgZ: number;
+  fill: string;
+  stroke: string;
+  lineWidth: number;
+}
+
+const BOX_FACES: [number, number, number, number][] = [
+  [0, 1, 2, 3], // bottom
+  [4, 5, 6, 7], // top
+  [0, 1, 5, 4], // front
+  [2, 3, 7, 6], // back
+  [1, 2, 6, 5], // right
+  [3, 0, 4, 7], // left
+];
+
+function rotatePoint(
+  p: Vec3,
+  cosY: number,
+  sinY: number,
+  cosX: number,
+  sinX: number,
+  cosZ: number,
+  sinZ: number,
+): Vec3 {
+  // Yaw (Y)
+  const x1 = p.x * cosY + p.z * sinY;
+  const z1 = -p.x * sinY + p.z * cosY;
+  const y1 = p.y;
+
+  // Pitch (X)
+  const y2 = y1 * cosX - z1 * sinX;
+  const z2 = y1 * sinX + z1 * cosX;
+  const x2 = x1;
+
+  // Roll (Z)
+  const x3 = x2 * cosZ - y2 * sinZ;
+  const y3 = x2 * sinZ + y2 * cosZ;
+  return { x: x3, y: y3, z: z2 };
+}
+
+function rotateLocalY(p: Vec3, pivotX: number, pivotZ: number, angle: number): Vec3 {
+  const c = Math.cos(angle);
+  const s = Math.sin(angle);
+  const dx = p.x - pivotX;
+  const dz = p.z - pivotZ;
+  return {
+    x: pivotX + dx * c + dz * s,
+    y: p.y,
+    z: pivotZ - dx * s + dz * c,
+  };
+}
 
 /**
- * Projects normalized (u, v) coordinates onto the 30° isometric keyboard plane:
- * Top-left (-112, 54), Top-right (10, -7), Bottom-right (122, 49), Bottom-left (0, 110)
+ * Multi-wave smooth explosion envelope across normalized page scroll [0..1].
+ * Alternates cleanly between exploded 3D internal inspection in open spaces
+ * and magnetically locked precision docking.
  */
-function projectIsoDeck(u: number, v: number): { x: number; y: number } {
-  const ax = -112 + u * 122 + v * 112;
-  const ay = 54 - u * 61 + v * 56;
-  return { x: Number(ax.toFixed(1)), y: Number(ay.toFixed(1)) };
+function computeExplodeEnvelope(progress: number): number {
+  const wave = 0.5 - 0.5 * Math.cos(progress * Math.PI * 5.5 + 0.65);
+  return Math.max(0, Math.min(1, Math.pow(wave, 0.88)));
 }
 
 export function ScrollWorkstationRig() {
-  const reduced = Boolean(useReducedMotion());
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const { lang } = useLanguage();
   const { theme } = useTheme();
 
-  const { scrollYProgress } = useScroll();
-  const smoothScroll = useSpring(scrollYProgress, {
-    stiffness: 110,
-    damping: 26,
-    mass: 0.55,
-  });
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx || typeof ctx.clearRect !== 'function') return;
 
-  /**
-   * Multi-cycle Assemble <-> Disassemble waveform across the full page scroll:
-   * Peaks (1.0) occur inside blank transitions & open margins so the user clearly watches
-   * the computer explode into its 9 internal subsystems; valleys (0.0) lock every component
-   * flush into a unified isometric developer workstation!
-   */
-  const explode = useTransform(
-    smoothScroll,
-    [0, 0.11, 0.24, 0.39, 0.54, 0.69, 0.84, 0.96, 1],
-    reduced ? [0, 0, 0, 0, 0, 0, 0, 0, 0] : [0.28, 1, 0.04, 0.96, 0.02, 0.94, 0.05, 0.88, 0.12],
-  );
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isDark = theme === 'dark';
 
-  // Smooth spatial glide across left & right open viewport zones while remaining visible behind glass cards
-  const rigOffsetX = useTransform(
-    smoothScroll,
-    [0, 0.18, 0.38, 0.58, 0.78, 1],
-    reduced ? ['0vw', '0vw', '0vw', '0vw', '0vw', '0vw'] : ['20vw', '24vw', '-20vw', '21vw', '-19vw', '18vw'],
-  );
-  const rigOffsetY = useTransform(
-    smoothScroll,
-    [0, 0.25, 0.5, 0.75, 1],
-    reduced ? ['0vh', '0vh', '0vh', '0vh', '0vh'] : ['6vh', '-4vh', '3vh', '-5vh', '4vh'],
-  );
-  const rigRotate = useTransform(
-    smoothScroll,
-    [0, 0.25, 0.5, 0.75, 1],
-    reduced ? [0, 0, 0, 0, 0] : [-3, 4, -4, 3, -2],
-  );
-  const rigScale = useTransform(
-    explode,
-    [0, 1],
-    reduced ? [1, 1] : [0.94, 1.05],
-  );
+    let width = window.innerWidth;
+    let height = window.innerHeight;
+    let rafId = 0;
 
-  // Individual 3D Isometric Component Separation Vectors driven by `explode` (0 = docked, 1 = disassembled)
-  const chassisY = useTransform(explode, (e) => e * 54);
-  const pcbY = useTransform(explode, (e) => e * 10);
-  const cpuY = useTransform(explode, (e) => -e * 34);
-  const ramX = useTransform(explode, (e) => e * 48);
-  const ramY = useTransform(explode, (e) => -e * 24);
-  const fanX = useTransform(explode, (e) => -e * 38);
-  const fanY = useTransform(explode, (e) => -e * 20);
-  const fanSpin = useTransform(smoothScroll, [0, 1], reduced ? [0, 0] : [0, 1080]);
-  const keyboardY = useTransform(explode, (e) => -e * 44);
-  const monitorX = useTransform(explode, (e) => -e * 30);
-  const monitorY = useTransform(explode, (e) => -e * 52);
-  const codeGlassX = useTransform(explode, (e) => e * 28);
-  const codeGlassY = useTransform(explode, (e) => -e * 32);
-  const serverX = useTransform(explode, (e) => e * 56);
-  const serverY = useTransform(explode, (e) => -e * 26);
-  const serverBladeTopY = useTransform(explode, (e) => -e * 18);
-  const serverBladeBottomY = useTransform(explode, (e) => e * 18);
-  const guideOpacity = useTransform(explode, [0, 0.25, 1], [0, 0.55, 0.9]);
+    const getScrollProgress = () => {
+      const maxScroll = Math.max(
+        1,
+        document.documentElement.scrollHeight - window.innerHeight,
+      );
+      return Math.max(0, Math.min(1, window.scrollY / maxScroll));
+    };
 
-  // Companion opposite-side subtle server matrix counter-drift on ultra-wide screens
-  const counterOffsetX = useTransform(
-    smoothScroll,
-    [0, 0.35, 0.7, 1],
-    reduced ? ['-26vw', '-26vw', '-26vw', '-26vw'] : ['-26vw', '25vw', '-24vw', '-26vw'],
-  );
+    let targetProgress = getScrollProgress();
+    let smoothProgress = targetProgress;
 
-  const isDark = theme === 'dark';
-  const baseOpacityClass = isDark ? 'opacity-[0.46]' : 'opacity-[0.34]';
+    const resize = () => {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
 
-  const palette = isDark
-    ? {
-        chassisFill: 'rgba(16, 23, 38, 0.72)',
-        chassisBevel: 'rgba(22, 32, 52, 0.78)',
-        chassisStroke: 'rgba(148, 163, 184, 0.52)',
-        pcbFill: 'rgba(16, 185, 129, 0.16)',
-        pcbStroke: '#10b981',
-        amberFill: 'rgba(245, 158, 11, 0.20)',
-        amberStroke: '#f59e0b',
-        skyFill: 'rgba(56, 189, 248, 0.16)',
-        skyStroke: '#38bdf8',
-        deckFill: 'rgba(18, 25, 40, 0.78)',
-        screenFill: 'rgba(9, 14, 24, 0.82)',
-        glassFill: 'rgba(15, 23, 42, 0.62)',
-        guideStroke: 'rgba(245, 158, 11, 0.52)',
-      }
-    : {
-        chassisFill: 'rgba(241, 236, 227, 0.78)',
-        chassisBevel: 'rgba(226, 219, 207, 0.82)',
-        chassisStroke: 'rgba(71, 85, 105, 0.45)',
-        pcbFill: 'rgba(5, 150, 105, 0.14)',
-        pcbStroke: '#059669',
-        amberFill: 'rgba(217, 119, 6, 0.16)',
-        amberStroke: '#d97706',
-        skyFill: 'rgba(2, 132, 199, 0.14)',
-        skyStroke: '#0284c7',
-        deckFill: 'rgba(248, 245, 239, 0.82)',
-        screenFill: 'rgba(241, 245, 249, 0.86)',
-        glassFill: 'rgba(255, 255, 255, 0.68)',
-        guideStroke: 'rgba(217, 119, 6, 0.48)',
+    const onScroll = () => {
+      targetProgress = getScrollProgress();
+    };
+
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    const pal = isDark
+      ? {
+          neoStroke: 'rgba(0, 229, 153, 0.82)',
+          neoBright: '#00ffb2',
+          neoFill: 'rgba(0, 229, 153, 0.13)',
+          neoGlass: 'rgba(0, 229, 153, 0.20)',
+          cyanStroke: 'rgba(34, 211, 238, 0.78)',
+          cyanFill: 'rgba(34, 211, 238, 0.12)',
+          indigoStroke: 'rgba(129, 140, 248, 0.76)',
+          indigoFill: 'rgba(129, 140, 248, 0.13)',
+          chassisFill: 'rgba(8, 15, 28, 0.72)',
+          chassisStroke: 'rgba(148, 163, 184, 0.44)',
+          screenFill: 'rgba(5, 11, 22, 0.84)',
+          guideRail: 'rgba(0, 229, 153, 0.36)',
+          haloInner: 'rgba(0, 229, 153, 0.16)',
+          haloOuter: 'rgba(34, 211, 238, 0.08)',
+        }
+      : {
+          neoStroke: 'rgba(0, 158, 104, 0.76)',
+          neoBright: '#008f5d',
+          neoFill: 'rgba(0, 163, 108, 0.11)',
+          neoGlass: 'rgba(0, 163, 108, 0.17)',
+          cyanStroke: 'rgba(2, 132, 199, 0.72)',
+          cyanFill: 'rgba(2, 132, 199, 0.10)',
+          indigoStroke: 'rgba(79, 70, 229, 0.68)',
+          indigoFill: 'rgba(79, 70, 229, 0.10)',
+          chassisFill: 'rgba(235, 242, 250, 0.76)',
+          chassisStroke: 'rgba(71, 85, 105, 0.40)',
+          screenFill: 'rgba(241, 246, 252, 0.86)',
+          guideRail: 'rgba(0, 158, 104, 0.32)',
+          haloInner: 'rgba(0, 163, 108, 0.12)',
+          haloOuter: 'rgba(2, 132, 199, 0.06)',
+        };
+
+    const render = (timeMs: number) => {
+      const t = timeMs * 0.001;
+      smoothProgress += (targetProgress - smoothProgress) * (reducedMotion ? 1 : 0.085);
+
+      ctx.clearRect(0, 0, width, height);
+
+      const explode = reducedMotion ? 0.18 : computeExplodeEnvelope(smoothProgress);
+
+      // Glide gracefully between right & left open margins while passing softly beneath glass cards
+      const marginBias = width < 768 ? 0.12 : 0.23;
+      const centerX =
+        width * 0.5 +
+        (reducedMotion
+          ? width * 0.18
+          : Math.cos(smoothProgress * Math.PI * 2.2) * width * marginBias);
+      const centerY =
+        height * 0.54 +
+        (reducedMotion ? 0 : Math.sin(smoothProgress * Math.PI * 3.0) * height * 0.045);
+
+      const unitScale = Math.min(width, height) < 640 ? 0.72 : width < 1100 ? 0.96 : 1.16;
+      const fov = 780;
+
+      // True 3D camera rotation angles driven by scroll + subtle idle breathing
+      const rotY = reducedMotion
+        ? -0.46
+        : -0.52 + Math.sin(smoothProgress * Math.PI * 2.4) * 0.62 + Math.sin(t * 0.35) * 0.05;
+      const rotX = reducedMotion
+        ? 0.34
+        : 0.32 + explode * 0.16 + Math.cos(t * 0.28) * 0.025;
+      const rotZ = reducedMotion ? 0 : Math.sin(smoothProgress * Math.PI * 2) * 0.045;
+
+      const cosY = Math.cos(rotY);
+      const sinY = Math.sin(rotY);
+      const cosX = Math.cos(rotX);
+      const sinX = Math.sin(rotX);
+      const cosZ = Math.cos(rotZ);
+      const sinZ = Math.sin(rotZ);
+
+      const project = (raw: Vec3): Pt2 => {
+        const p = {
+          x: raw.x * unitScale,
+          y: raw.y * unitScale,
+          z: raw.z * unitScale,
+        };
+        const r = rotatePoint(p, cosY, sinY, cosX, sinX, cosZ, sinZ);
+        const perspective = fov / Math.max(160, fov + r.z);
+        return {
+          x: centerX + r.x * perspective,
+          y: centerY - r.y * perspective,
+          z: r.z,
+          scale: perspective,
+        };
       };
+
+      // Volumetric Neo-Emerald & Cyber-Cyan Atmospheric Backlight Halo
+      const haloRadius = (235 + explode * 55) * unitScale;
+      const halo = ctx.createRadialGradient(
+        centerX,
+        centerY - 20 * unitScale,
+        12,
+        centerX,
+        centerY - 20 * unitScale,
+        haloRadius,
+      );
+      halo.addColorStop(0, pal.haloInner);
+      halo.addColorStop(0.52, pal.haloOuter);
+      halo.addColorStop(1, 'transparent');
+      ctx.fillStyle = halo;
+      ctx.beginPath();
+      ctx.arc(centerX, centerY - 20 * unitScale, haloRadius, 0, Math.PI * 2);
+      ctx.fill();
+
+      const faces: FaceQuad[] = [];
+
+      const pushBox = (
+        cx: number,
+        cy: number,
+        cz: number,
+        w: number,
+        h: number,
+        d: number,
+        fill: string,
+        stroke: string,
+        lineWidth = 1.15,
+        localYaw = 0,
+        pivotX = cx,
+        pivotZ = cz,
+      ) => {
+        const hw = w * 0.5;
+        const hh = h * 0.5;
+        const hd = d * 0.5;
+        const rawCorners: Vec3[] = [
+          { x: cx - hw, y: cy - hh, z: cz - hd },
+          { x: cx + hw, y: cy - hh, z: cz - hd },
+          { x: cx + hw, y: cy - hh, z: cz + hd },
+          { x: cx - hw, y: cy - hh, z: cz + hd },
+          { x: cx - hw, y: cy + hh, z: cz - hd },
+          { x: cx + hw, y: cy + hh, z: cz - hd },
+          { x: cx + hw, y: cy + hh, z: cz + hd },
+          { x: cx - hw, y: cy + hh, z: cz + hd },
+        ];
+
+        const projected = rawCorners.map((pt) =>
+          project(localYaw !== 0 ? rotateLocalY(pt, pivotX, pivotZ, localYaw) : pt),
+        );
+
+        for (let i = 0; i < BOX_FACES.length; i += 1) {
+          const [a, b, c, e] = BOX_FACES[i];
+          const p0 = projected[a];
+          const p1 = projected[b];
+          const p2 = projected[c];
+          const p3 = projected[e];
+          faces.push({
+            pts: [p0, p1, p2, p3],
+            avgZ: (p0.z + p1.z + p2.z + p3.z) * 0.25,
+            fill,
+            stroke,
+            lineWidth,
+          });
+        }
+      };
+
+      // =========================================================================
+      // 1. OPEN-FRAME CYBER-ARCHITECT BASE UNIBODY & UNDERGLOW RAILS
+      // =========================================================================
+      const baseDropY = -36 - explode * 58;
+      pushBox(0, baseDropY, 18, 250, 14, 155, pal.chassisFill, pal.chassisStroke, 1.3);
+      // Left & Right Chamfered Neo-Emerald Light-Pipe Rails on Base
+      pushBox(-122, baseDropY + 2, 18, 6, 8, 146, pal.neoGlass, pal.neoStroke, 1.2);
+      pushBox(122, baseDropY + 2, 18, 6, 8, 146, pal.neoGlass, pal.neoStroke, 1.2);
+
+      // =========================================================================
+      // 2. MULTI-LAYER HIGH-DENSITY MOTHERBOARD PCB
+      // =========================================================================
+      const pcbY = -20 - explode * 14;
+      pushBox(0, pcbY, 16, 218, 5, 130, pal.neoFill, pal.neoStroke, 1.35);
+
+      // =========================================================================
+      // 3. QUANTUM-SILICON CPU REACTOR CORE & FINNED CRYO-TOWER
+      // =========================================================================
+      const cpuY = pcbY + 12 + explode * 44;
+      pushBox(-12, cpuY, 8, 44, 10, 44, pal.neoGlass, pal.neoStroke, 1.5);
+      pushBox(-12, cpuY + 8 + explode * 14, 8, 26, 6, 26, pal.cyanFill, pal.cyanStroke, 1.3);
+
+      // =========================================================================
+      // 4. 4x STAGGERED DDR5 NEO-BLADE RAM STICKS (harmonic wave ejection!)
+      // =========================================================================
+      for (let i = 0; i < 4; i += 1) {
+        const waveLift = explode * (26 + i * 11);
+        const rx = 34 + i * 11;
+        pushBox(
+          rx,
+          pcbY + 14 + waveLift,
+          6,
+          5,
+          22,
+          56,
+          i % 2 === 0 ? pal.neoGlass : pal.cyanFill,
+          i % 2 === 0 ? pal.neoStroke : pal.cyanStroke,
+          1.15,
+        );
+      }
+
+      // =========================================================================
+      // 5. TRIPLE-FAN TENSOR / COMPUTE GPU ACCELERATOR BRICK
+      // =========================================================================
+      const gpuX = -46 - explode * 52;
+      const gpuY = pcbY + 18 + explode * 24;
+      const gpuZ = 44 + explode * 36;
+      pushBox(gpuX, gpuY, gpuZ, 108, 18, 44, pal.indigoFill, pal.indigoStroke, 1.4);
+
+      // =========================================================================
+      // 6. 3D SCULPTED MECHANICAL KEYBOARD MATRIX (32 keycaps ripple in 3D!)
+      // =========================================================================
+      const deckY = -6 + explode * 28;
+      pushBox(0, deckY, 44, 216, 6, 86, pal.chassisFill, pal.cyanStroke, 1.15);
+
+      const rows = 4;
+      const cols = 8;
+      for (let r = 0; r < rows; r += 1) {
+        for (let c = 0; c < cols; c += 1) {
+          const kx = -82 + c * 23.5;
+          const kz = 14 + r * 16.5;
+          const ripple =
+            Math.sin(c * 0.75 + r * 0.9 + t * 3.2) * (explode * 9) + explode * 18;
+          const isAccent = (r === 0 && c === 0) || (r === 3 && c === 7) || (r === 3 && c === 3);
+          pushBox(
+            kx,
+            deckY + 6 + ripple,
+            kz,
+            17,
+            5,
+            11.5,
+            isAccent ? pal.neoGlass : pal.cyanFill,
+            isAccent ? pal.neoStroke : pal.chassisStroke,
+            0.9,
+          );
+        }
+      }
+
+      // =========================================================================
+      // 7. TRIPLE-MONITOR PANORAMIC CYBER-ARCHITECT COMMAND ARRAY
+      //    Center 21:9 Ultrawide + Left Portrait Code Wing + Right SOC Radar Wing
+      // =========================================================================
+      const monY = 66 + explode * 48;
+      const monZ = -56 - explode * 46;
+
+      // Dual Articulated Hydraulic Monitor Arms
+      pushBox(-42, 18 + explode * 14, -48 - explode * 22, 10, 68, 10, pal.chassisFill, pal.chassisStroke, 1.1);
+      pushBox(42, 18 + explode * 14, -48 - explode * 22, 10, 68, 10, pal.chassisFill, pal.chassisStroke, 1.1);
+
+      // Center 21:9 Ultrawide Primary Command Monitor
+      pushBox(0, monY, monZ, 216, 108, 8, pal.screenFill, pal.neoStroke, 1.6);
+
+      // Floating 3D Holographic AR Projection Layer in front of Center Monitor!
+      const holoZ = monZ + 18 + explode * 38;
+      pushBox(0, monY, holoZ, 196, 90, 2, pal.neoFill, pal.cyanStroke, 1.25);
+
+      // Left Angled Portrait Code Wing Monitor (+32° inward yaw)
+      const wingSpreadX = 156 + explode * 58;
+      const wingZ = monZ + 36 + explode * 18;
+      const leftYaw = 0.54 + explode * 0.18;
+      pushBox(
+        -wingSpreadX,
+        monY - 2,
+        wingZ,
+        78,
+        122,
+        7,
+        pal.screenFill,
+        pal.cyanStroke,
+        1.4,
+        leftYaw,
+      );
+
+      // Right Angled SOC / Vector Telemetry Wing Monitor (-32° inward yaw)
+      const rightYaw = -0.54 - explode * 0.18;
+      pushBox(
+        wingSpreadX,
+        monY - 2,
+        wingZ,
+        78,
+        122,
+        7,
+        pal.screenFill,
+        pal.indigoStroke,
+        1.4,
+        rightYaw,
+      );
+
+      // =========================================================================
+      // 8. ORBITING MODULAR DOCKER & QDRANT VECTOR SATELLITE PODS
+      // =========================================================================
+      const podX = 188 + explode * 64;
+      const podY = -4 + explode * 26;
+      for (let stackIdx = -1; stackIdx <= 1; stackIdx += 1) {
+        const bladeY = podY + stackIdx * (18 + explode * 15);
+        pushBox(
+          podX,
+          bladeY,
+          24,
+          52,
+          10,
+          52,
+          stackIdx === 0 ? pal.neoGlass : pal.cyanFill,
+          stackIdx === 0 ? pal.neoStroke : pal.cyanStroke,
+          1.25,
+          t * 0.45 * (reducedMotion ? 0 : 1),
+        );
+      }
+
+      // =========================================================================
+      // PAINTER'S DEPTH SORT (back-to-front in 3D camera space)
+      // =========================================================================
+      faces.sort((a, b) => b.avgZ - a.avgZ);
+
+      for (let i = 0; i < faces.length; i += 1) {
+        const f = faces[i];
+        ctx.beginPath();
+        ctx.moveTo(f.pts[0].x, f.pts[0].y);
+        ctx.lineTo(f.pts[1].x, f.pts[1].y);
+        ctx.lineTo(f.pts[2].x, f.pts[2].y);
+        ctx.lineTo(f.pts[3].x, f.pts[3].y);
+        ctx.closePath();
+        ctx.fillStyle = f.fill;
+        ctx.fill();
+        ctx.strokeStyle = f.stroke;
+        ctx.lineWidth = f.lineWidth;
+        ctx.stroke();
+      }
+
+      // =========================================================================
+      // 9. VOLUMETRIC OVERLAYS: 3D GYRO RINGS, SPINNING GPU ROTORS, HOLOGRAM UI
+      //    & FIBER-OPTIC DATA PHOTONS
+      // =========================================================================
+
+      // A) 3D Laser CAD Alignment Rails when exploding
+      if (explode > 0.08) {
+        ctx.save();
+        ctx.strokeStyle = pal.guideRail;
+        ctx.lineWidth = 1;
+        ctx.setLineDash([4, 5]);
+        const railPairs: [Vec3, Vec3][] = [
+          [{ x: -105, y: baseDropY, z: -42 }, { x: -105, y: deckY, z: -42 }],
+          [{ x: 105, y: baseDropY, z: -42 }, { x: 105, y: deckY, z: -42 }],
+          [{ x: -105, y: baseDropY, z: 78 }, { x: -105, y: deckY, z: 78 }],
+          [{ x: 105, y: baseDropY, z: 78 }, { x: 105, y: deckY, z: 78 }],
+          [{ x: -12, y: pcbY, z: 8 }, { x: -12, y: cpuY + 20, z: 8 }],
+          [{ x: 0, y: monY, z: monZ }, { x: 0, y: monY, z: holoZ }],
+        ];
+        for (const [a, b] of railPairs) {
+          const pa = project(a);
+          const pb = project(b);
+          ctx.beginPath();
+          ctx.moveTo(pa.x, pa.y);
+          ctx.lineTo(pb.x, pb.y);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      // B) Dual 3D Gyroscopic Energy Rings orbiting the Levitating Quantum CPU Core
+      for (let ring = 0; ring < 2; ring += 1) {
+        const radius = ring === 0 ? 34 + explode * 12 : 48 + explode * 18;
+        const tilt = (ring === 0 ? 1 : -1) * (0.48 + t * (reducedMotion ? 0 : 1.3));
+        ctx.beginPath();
+        const segs = 28;
+        for (let s = 0; s <= segs; s += 1) {
+          const ang = (s / segs) * Math.PI * 2;
+          const rx = Math.cos(ang) * radius;
+          const rz = Math.sin(ang) * radius * Math.cos(tilt);
+          const ry = Math.sin(ang) * radius * Math.sin(tilt);
+          const pt = project({ x: -12 + rx, y: cpuY + 6 + ry, z: 8 + rz });
+          if (s === 0) ctx.moveTo(pt.x, pt.y);
+          else ctx.lineTo(pt.x, pt.y);
+        }
+        ctx.strokeStyle = ring === 0 ? pal.neoStroke : pal.cyanStroke;
+        ctx.lineWidth = 1.3;
+        ctx.stroke();
+      }
+
+      // C) 3 Spinning 3D Turbine Fans on the Tensor GPU Brick
+      for (let fIdx = -1; fIdx <= 1; fIdx += 1) {
+        const fx = gpuX + fIdx * 32;
+        const fy = gpuY;
+        const fz = gpuZ - 23;
+        const hub = project({ x: fx, y: fy, z: fz });
+        for (let blade = 0; blade < 4; blade += 1) {
+          const ang = (reducedMotion ? 0 : t * 5.5) + (blade * Math.PI) / 2;
+          const tip = project({
+            x: fx + Math.cos(ang) * 11,
+            y: fy + Math.sin(ang) * 11,
+            z: fz,
+          });
+          ctx.beginPath();
+          ctx.moveTo(hub.x, hub.y);
+          ctx.lineTo(tip.x, tip.y);
+          ctx.strokeStyle = pal.cyanStroke;
+          ctx.lineWidth = 1.4;
+          ctx.stroke();
+        }
+      }
+
+      // D) Live 3D Holographic Topology & Code Telemetry inside the Center AR Screen
+      const holoNodes: Vec3[] = [
+        { x: -66, y: monY + 14, z: holoZ + 2 },
+        { x: -22, y: monY - 12, z: holoZ + 2 },
+        { x: 24, y: monY + 16, z: holoZ + 2 },
+        { x: 68, y: monY - 8, z: holoZ + 2 },
+      ];
+      const pNodes = holoNodes.map(project);
+      ctx.beginPath();
+      for (let i = 0; i < pNodes.length; i += 1) {
+        if (i === 0) ctx.moveTo(pNodes[i].x, pNodes[i].y);
+        else ctx.lineTo(pNodes[i].x, pNodes[i].y);
+      }
+      ctx.strokeStyle = pal.neoStroke;
+      ctx.lineWidth = 1.7;
+      ctx.stroke();
+
+      for (let i = 0; i < pNodes.length; i += 1) {
+        ctx.beginPath();
+        ctx.arc(pNodes[i].x, pNodes[i].y, 3.8 * pNodes[i].scale, 0, Math.PI * 2);
+        ctx.fillStyle = i % 2 === 0 ? pal.neoBright : pal.cyanStroke;
+        ctx.fill();
+      }
+
+      // 3D Projected Code Lines on Left Portrait Monitor
+      for (let line = 0; line < 7; line += 1) {
+        const ly = monY + 38 - line * 13;
+        const len = 22 + ((line * 17) % 30);
+        const startLocal = rotateLocalY(
+          { x: -wingSpreadX - 26, y: ly, z: wingZ + 5 },
+          -wingSpreadX,
+          wingZ,
+          leftYaw,
+        );
+        const endLocal = rotateLocalY(
+          { x: -wingSpreadX - 26 + len, y: ly, z: wingZ + 5 },
+          -wingSpreadX,
+          wingZ,
+          leftYaw,
+        );
+        const ps = project(startLocal);
+        const pe = project(endLocal);
+        ctx.beginPath();
+        ctx.moveTo(ps.x, ps.y);
+        ctx.lineTo(pe.x, pe.y);
+        ctx.strokeStyle = line % 2 === 0 ? pal.neoStroke : pal.cyanStroke;
+        ctx.lineWidth = 2.1;
+        ctx.stroke();
+      }
+
+      // 3D Projected Radar Ring & Sweep on Right SOC Wing Monitor
+      const radarCenter = rotateLocalY(
+        { x: wingSpreadX, y: monY + 6, z: wingZ + 5 },
+        wingSpreadX,
+        wingZ,
+        rightYaw,
+      );
+      const pRadar = project(radarCenter);
+      ctx.beginPath();
+      ctx.arc(pRadar.x, pRadar.y, 20 * pRadar.scale, 0, Math.PI * 2);
+      ctx.strokeStyle = pal.neoStroke;
+      ctx.lineWidth = 1.3;
+      ctx.stroke();
+
+      const sweepAng = reducedMotion ? 0.8 : t * 2.6;
+      const sweepTip = project(
+        rotateLocalY(
+          {
+            x: wingSpreadX + Math.cos(sweepAng) * 20,
+            y: monY + 6 + Math.sin(sweepAng) * 20,
+            z: wingZ + 5,
+          },
+          wingSpreadX,
+          wingZ,
+          rightYaw,
+        ),
+      );
+      ctx.beginPath();
+      ctx.moveTo(pRadar.x, pRadar.y);
+      ctx.lineTo(sweepTip.x, sweepTip.y);
+      ctx.strokeStyle = pal.neoBright;
+      ctx.lineWidth = 1.8;
+      ctx.stroke();
+
+      // E) 3D Fiber-Optic Spline Conduit & Traveling Neo-Green Photon Packets to Server Pod
+      const conduitPts: Pt2[] = [];
+      const steps = 18;
+      for (let s = 0; s <= steps; s += 1) {
+        const u = s / steps;
+        const cx = 108 + (podX - 108) * u;
+        const cy = pcbY + Math.sin(u * Math.PI) * (28 + explode * 22) + (podY - pcbY) * u;
+        const cz = 16 + Math.cos(u * Math.PI) * 14;
+        conduitPts.push(project({ x: cx, y: cy, z: cz }));
+      }
+      ctx.beginPath();
+      for (let s = 0; s < conduitPts.length; s += 1) {
+        if (s === 0) ctx.moveTo(conduitPts[s].x, conduitPts[s].y);
+        else ctx.lineTo(conduitPts[s].x, conduitPts[s].y);
+      }
+      ctx.strokeStyle = pal.cyanStroke;
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+
+      if (!reducedMotion) {
+        const packetIdx = Math.floor(((t * 1.4) % 1) * steps);
+        const pkt = conduitPts[packetIdx];
+        if (pkt) {
+          ctx.beginPath();
+          ctx.arc(pkt.x, pkt.y, 4.2 * pkt.scale, 0, Math.PI * 2);
+          ctx.fillStyle = pal.neoBright;
+          ctx.fill();
+        }
+      }
+
+      if (!reducedMotion) {
+        rafId = window.requestAnimationFrame(render);
+      }
+    };
+
+    rafId = window.requestAnimationFrame(render);
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      window.removeEventListener('resize', resize);
+      window.removeEventListener('scroll', onScroll);
+    };
+  }, [theme]);
 
   return (
     <div
       aria-hidden="true"
       data-testid="scroll-workstation-rig"
-      className="pointer-events-none fixed inset-0 z-[1] flex items-center justify-center overflow-hidden select-none"
+      className={`pointer-events-none fixed inset-0 z-[1] overflow-hidden select-none ${
+        theme === 'dark' ? 'opacity-[0.52]' : 'opacity-[0.38]'
+      }`}
     >
-      {/* Secondary Counter-Gliding Modular DB / Shield Blueprint on Wide Screens */}
-      <motion.div
-        style={{ x: counterOffsetX }}
-        className={`hidden xl:block ${isDark ? 'opacity-[0.20]' : 'opacity-[0.16]'}`}
-      >
-        <svg viewBox="-120 -120 240 240" className="h-[270px] w-[270px]">
-          <motion.g style={{ y: serverBladeTopY }}>
-            <polygon
-              points="0,-58 64,-26 0,6 -64,-26"
-              fill={palette.skyFill}
-              stroke={palette.skyStroke}
-              strokeWidth="1.4"
-            />
-          </motion.g>
-          <polygon
-            points="0,-22 64,10 0,42 -64,10"
-            fill={palette.pcbFill}
-            stroke={palette.pcbStroke}
-            strokeWidth="1.4"
-          />
-          <motion.g style={{ y: serverBladeBottomY }}>
-            <polygon
-              points="0,14 64,46 0,78 -64,46"
-              fill={palette.amberFill}
-              stroke={palette.amberStroke}
-              strokeWidth="1.4"
-            />
-          </motion.g>
-          <line
-            x1="0"
-            y1="-58"
-            x2="0"
-            y2="78"
-            stroke={palette.guideStroke}
-            strokeWidth="1"
-            strokeDasharray="4 4"
-          />
-        </svg>
-      </motion.div>
+      <canvas ref={canvasRef} className="block h-full w-full" />
 
-      {/* Primary Scroll-Choreographed 3D Isometric Engineering Workstation Computer */}
-      <motion.div
-        style={{
-          x: rigOffsetX,
-          y: rigOffsetY,
-          rotate: rigRotate,
-          scale: rigScale,
-        }}
-        className={`relative flex flex-col items-center transition-opacity duration-300 ${baseOpacityClass}`}
-      >
-        {/* Soft Warm Halo Behind the Workstation */}
-        <div
-          className="absolute inset-8 -z-10 rounded-full blur-3xl"
-          style={{
-            background:
-              'radial-gradient(circle, rgba(245, 158, 11, 0.22) 0%, rgba(16, 185, 129, 0.16) 48%, transparent 74%)',
-          }}
-        />
-
-        <svg
-          viewBox="-310 -245 640 465"
-          className="h-[310px] w-[350px] sm:h-[420px] sm:w-[490px] lg:h-[510px] lg:w-[600px]"
-        >
-          {/* ===================================================================== */}
-          {/* CAD Alignment Guide Rails (visible as the computer explodes on scroll) */}
-          {/* ===================================================================== */}
-          <motion.g style={{ opacity: guideOpacity }}>
-            {/* 4 Corner Vertical Assembly Guide Lines connecting Chassis <-> PCB <-> Keyboard */}
-            <line
-              x1="-118"
-              y1="-10"
-              x2="-118"
-              y2="115"
-              stroke={palette.guideStroke}
-              strokeWidth="1.1"
-              strokeDasharray="4 4"
-            />
-            <line
-              x1="10"
-              y1="-65"
-              x2="10"
-              y2="45"
-              stroke={palette.guideStroke}
-              strokeWidth="1.1"
-              strokeDasharray="4 4"
-            />
-            <line
-              x1="132"
-              y1="-4"
-              x2="132"
-              y2="112"
-              stroke={palette.guideStroke}
-              strokeWidth="1.1"
-              strokeDasharray="4 4"
-            />
-            <line
-              x1="4"
-              y1="52"
-              x2="4"
-              y2="175"
-              stroke={palette.guideStroke}
-              strokeWidth="1.1"
-              strokeDasharray="4 4"
-            />
-            {/* CPU Vertical Levitation Axis */}
-            <line
-              x1="4"
-              y1="-12"
-              x2="4"
-              y2="68"
-              stroke={palette.pcbStroke}
-              strokeWidth="1.2"
-              strokeDasharray="3 3"
-            />
-            {/* Monitor Hinge Docking Guides */}
-            <line
-              x1="-102"
-              y1="-32"
-              x2="-74"
-              y2="24"
-              stroke={palette.skyStroke}
-              strokeWidth="1.1"
-              strokeDasharray="4 4"
-            />
-            <line
-              x1="-22"
-              y1="-72"
-              x2="4"
-              y2="-14"
-              stroke={palette.skyStroke}
-              strokeWidth="1.1"
-              strokeDasharray="4 4"
-            />
-          </motion.g>
-
-          {/* ===================================================================== */}
-          {/* 1. LOWER CNC UNIBODY CHASSIS & I/O PORTS (drops down on disassemble)   */}
-          {/* ===================================================================== */}
-          <motion.g style={{ y: chassisY }}>
-            {/* Base Interior Tray */}
-            <polygon
-              points="-130,56 10,-14 146,54 6,124"
-              fill={palette.chassisFill}
-              stroke={palette.chassisStroke}
-              strokeWidth="1.6"
-            />
-            {/* Front-Left Aluminum Side Bevel with USB-C / Audio Ports */}
-            <polygon
-              points="-130,56 6,124 6,138 -130,70"
-              fill={palette.chassisBevel}
-              stroke={palette.chassisStroke}
-              strokeWidth="1.5"
-            />
-            {/* USB-C & Thunderbolt Port Cutouts */}
-            <polygon points="-98,77 -88,82 -88,86 -98,81" fill={palette.amberStroke} />
-            <polygon points="-78,87 -68,92 -68,96 -78,91" fill={palette.skyStroke} />
-            <circle cx="-54" cy="101" r="2.2" fill={palette.pcbStroke} />
-
-            {/* Front-Right Aluminum Side Bevel with Cooling Vents */}
-            <polygon
-              points="6,124 146,54 146,68 6,138"
-              fill={palette.chassisBevel}
-              stroke={palette.chassisStroke}
-              strokeWidth="1.5"
-            />
-            <line
-              x1="44"
-              y1="112"
-              x2="96"
-              y2="86"
-              stroke={palette.pcbStroke}
-              strokeWidth="1.8"
-              strokeDasharray="6 4"
-            />
-          </motion.g>
-
-          {/* ===================================================================== */}
-          {/* 2. MOTHERBOARD / LOGIC BOARD PCB (revealed in center when exploded)   */}
-          {/* ===================================================================== */}
-          <motion.g style={{ y: pcbY }}>
-            <polygon
-              points="-114,55 10,-7 128,52 4,114"
-              fill={palette.pcbFill}
-              stroke={palette.pcbStroke}
-              strokeWidth="1.7"
-            />
-            {/* Isometric Gold & Emerald Circuit Bus Traces */}
-            <polyline
-              points="-78,54 -34,32 4,51 46,30"
-              fill="none"
-              stroke={palette.amberStroke}
-              strokeWidth="1.3"
-            />
-            <polyline
-              points="-42,74 4,51 54,76"
-              fill="none"
-              stroke={palette.skyStroke}
-              strokeWidth="1.3"
-            />
-            {/* CPU Socket Reticle on Motherboard */}
-            <polygon
-              points="4,35 28,47 4,59 -20,47"
-              fill="none"
-              stroke={palette.amberStroke}
-              strokeWidth="1.2"
-              strokeDasharray="3 2"
-            />
-            {/* VRM Capacitor Nodes */}
-            <circle cx="-54" cy="56" r="2.8" fill={palette.amberStroke} />
-            <circle cx="-44" cy="61" r="2.8" fill={palette.amberStroke} />
-            <circle cx="38" cy="68" r="2.8" fill={palette.pcbStroke} />
-            <circle cx="48" cy="63" r="2.8" fill={palette.pcbStroke} />
-          </motion.g>
-
-          {/* ===================================================================== */}
-          {/* 3. TWIN COOLING TURBINE FAN (lifts left & spins with scroll)          */}
-          {/* ===================================================================== */}
-          <motion.g style={{ x: fanX, y: fanY }}>
-            <ellipse
-              cx="-44"
-              cy="34"
-              rx="22"
-              ry="11"
-              fill={palette.skyFill}
-              stroke={palette.skyStroke}
-              strokeWidth="1.5"
-            />
-            <motion.g
-              style={{
-                rotate: fanSpin,
-                transformOrigin: '-44px 34px',
-              }}
-            >
-              <line
-                x1="-56"
-                y1="34"
-                x2="-32"
-                y2="34"
-                stroke={palette.skyStroke}
-                strokeWidth="1.5"
-              />
-              <line
-                x1="-44"
-                y1="27"
-                x2="-44"
-                y2="41"
-                stroke={palette.skyStroke}
-                strokeWidth="1.5"
-              />
-            </motion.g>
-            <circle cx="-44" cy="34" r="3" fill={palette.amberStroke} />
-          </motion.g>
-
-          {/* ===================================================================== */}
-          {/* 4. DUAL DDR5 / NVME MEMORY BLADES (slide out diagonally right)        */}
-          {/* ===================================================================== */}
-          <motion.g style={{ x: ramX, y: ramY }}>
-            <polygon
-              points="34,20 76,41 68,45 26,24"
-              fill={palette.amberFill}
-              stroke={palette.amberStroke}
-              strokeWidth="1.5"
-            />
-            <polygon
-              points="46,13 88,34 80,38 38,17"
-              fill={palette.pcbFill}
-              stroke={palette.pcbStroke}
-              strokeWidth="1.5"
-            />
-          </motion.g>
-
-          {/* ===================================================================== */}
-          {/* 5. MULTI-CORE CPU SILICON DIE (levitates above socket on scroll)      */}
-          {/* ===================================================================== */}
-          <motion.g style={{ y: cpuY }}>
-            {/* CPU Substrate & Heatspreader */}
-            <polygon
-              points="4,31 30,44 4,57 -22,44"
-              fill={palette.amberFill}
-              stroke={palette.amberStroke}
-              strokeWidth="1.8"
-            />
-            {/* CPU Thickness */}
-            <polygon
-              points="-22,44 4,57 4,62 -22,49"
-              fill={palette.chassisBevel}
-              stroke={palette.amberStroke}
-              strokeWidth="1.2"
-            />
-            <polygon
-              points="4,57 30,44 30,49 4,62"
-              fill={palette.chassisBevel}
-              stroke={palette.amberStroke}
-              strokeWidth="1.2"
-            />
-            {/* Glowing Silicon Core */}
-            <polygon
-              points="4,38 16,44 4,50 -8,44"
-              fill={palette.pcbFill}
-              stroke={palette.pcbStroke}
-              strokeWidth="1.4"
-            />
-            <circle cx="4" cy="44" r="2.8" fill={palette.amberStroke} />
-          </motion.g>
-
-          {/* ===================================================================== */}
-          {/* 6. MECHANICAL KEYBOARD & GLASS TRACKPAD DECK (lifts above PCB)        */}
-          {/* ===================================================================== */}
-          <motion.g style={{ y: keyboardY }}>
-            {/* Upper Palmrest & Keyboard Deck Surface */}
-            <polygon
-              points="-128,54 10,-15 144,52 6,121"
-              fill={palette.deckFill}
-              stroke={palette.chassisStroke}
-              strokeWidth="1.7"
-            />
-
-            {/* Sculpted Isometric Keycap Matrix (4x8 keys) */}
-            {KEY_ROWS.map((row) =>
-              KEY_COLS.map((col) => {
-                const u0 = 0.08 + col * 0.105;
-                const v0 = 0.1 + row * 0.125;
-                const p1 = projectIsoDeck(u0, v0);
-                const p2 = projectIsoDeck(u0 + 0.082, v0);
-                const p3 = projectIsoDeck(u0 + 0.082, v0 + 0.09);
-                const p4 = projectIsoDeck(u0, v0 + 0.09);
-                const isAccentKey =
-                  (row === 0 && col === 0) || (row === 3 && col === 7);
-
-                return (
-                  <polygon
-                    key={`${row}-${col}`}
-                    points={`${p1.x},${p1.y} ${p2.x},${p2.y} ${p3.x},${p3.y} ${p4.x},${p4.y}`}
-                    fill={isAccentKey ? palette.amberFill : palette.skyFill}
-                    stroke={isAccentKey ? palette.amberStroke : palette.chassisStroke}
-                    strokeWidth="0.95"
-                  />
-                );
-              }),
-            )}
-
-            {/* Isometric Precision Glass Trackpad */}
-            {(() => {
-              const t1 = projectIsoDeck(0.33, 0.66);
-              const t2 = projectIsoDeck(0.67, 0.66);
-              const t3 = projectIsoDeck(0.67, 0.91);
-              const t4 = projectIsoDeck(0.33, 0.91);
-              return (
-                <polygon
-                  points={`${t1.x},${t1.y} ${t2.x},${t2.y} ${t3.x},${t3.y} ${t4.x},${t4.y}`}
-                  fill={palette.pcbFill}
-                  stroke={palette.pcbStroke}
-                  strokeWidth="1.2"
-                />
-              );
-            })()}
-          </motion.g>
-
-          {/* ===================================================================== */}
-          {/* 7. WIDESCREEN MONITOR ENCLOSURE & DUAL HINGES (detaches back/up)      */}
-          {/* ===================================================================== */}
-          <motion.g style={{ x: monitorX, y: monitorY }}>
-            {/* Left & Right Mechanical Hinges */}
-            <polygon
-              points="-102,40 -86,32 -82,40 -98,48"
-              fill={palette.amberFill}
-              stroke={palette.amberStroke}
-              strokeWidth="1.3"
-            />
-            <polygon
-              points="-18,-2 -2,-10 2,-2 -14,6"
-              fill={palette.amberFill}
-              stroke={palette.amberStroke}
-              strokeWidth="1.3"
-            />
-
-            {/* Outer Aluminum Display Lid / Bezel */}
-            <polygon
-              points="-130,52 10,-18 2,-176 -138,-106"
-              fill={palette.screenFill}
-              stroke={palette.chassisStroke}
-              strokeWidth="1.9"
-            />
-            {/* Inner Bezel Frame */}
-            <polygon
-              points="-122,42 2,-20 -5,-164 -129,-102"
-              fill="none"
-              stroke={palette.skyStroke}
-              strokeOpacity="0.55"
-              strokeWidth="1.2"
-            />
-            {/* Webcam / Sensor Notch */}
-            <circle cx="-66" cy="-136" r="2.3" fill={palette.pcbStroke} />
-          </motion.g>
-
-          {/* ===================================================================== */}
-          {/* 8. HOLOGRAPHIC IDE CODE & ARCHITECTURE SCREEN (floats forward!)       */}
-          {/* ===================================================================== */}
-          <motion.g style={{ x: codeGlassX, y: codeGlassY }}>
-            {/* Floating AR Display Glass Plane */}
-            <polygon
-              points="-118,36 -2,-22 -9,-156 -125,-98"
-              fill={palette.glassFill}
-              stroke={palette.pcbStroke}
-              strokeWidth="1.6"
-            />
-
-            {/* Window Traffic-Light Dots */}
-            <circle cx="-115" cy="-94" r="2.4" fill="#fb7185" />
-            <circle cx="-107" cy="-98" r="2.4" fill="#f59e0b" />
-            <circle cx="-99" cy="-102" r="2.4" fill="#10b981" />
-
-            {/* Isometric Skewed Code Lines (Routes -> Controllers -> Services -> Repos) */}
-            <line
-              x1="-112"
-              y1="-78"
-              x2="-74"
-              y2="-97"
-              stroke={palette.amberStroke}
-              strokeWidth="2.6"
-              strokeLinecap="round"
-            />
-            <line
-              x1="-104"
-              y1="-64"
-              x2="-38"
-              y2="-97"
-              stroke={palette.pcbStroke}
-              strokeWidth="2.4"
-              strokeLinecap="round"
-            />
-            <line
-              x1="-96"
-              y1="-50"
-              x2="-46"
-              y2="-75"
-              stroke={palette.skyStroke}
-              strokeWidth="2.4"
-              strokeLinecap="round"
-            />
-            <line
-              x1="-104"
-              y1="-30"
-              x2="-28"
-              y2="-68"
-              stroke={palette.pcbStroke}
-              strokeWidth="2.2"
-              strokeLinecap="round"
-            />
-            <line
-              x1="-96"
-              y1="-14"
-              x2="-52"
-              y2="-36"
-              stroke={palette.amberStroke}
-              strokeWidth="2.2"
-              strokeLinecap="round"
-            />
-
-            {/* Live Architecture Mini Node Graph on Right Half of Screen */}
-            <circle cx="-32" cy="-118" r="4" fill={palette.amberFill} stroke={palette.amberStroke} strokeWidth="1.4" />
-            <circle cx="-18" cy="-96" r="4" fill={palette.pcbFill} stroke={palette.pcbStroke} strokeWidth="1.4" />
-            <circle cx="-38" cy="-84" r="4" fill={palette.skyFill} stroke={palette.skyStroke} strokeWidth="1.4" />
-            <line x1="-32" y1="-118" x2="-18" y2="-96" stroke={palette.amberStroke} strokeWidth="1.2" />
-            <line x1="-18" y1="-96" x2="-38" y2="-84" stroke={palette.pcbStroke} strokeWidth="1.2" />
-            <line x1="-38" y1="-84" x2="-32" y2="-118" stroke={palette.skyStroke} strokeWidth="1.2" />
-
-            {/* Terminal Prompt Wave at Bottom of Screen */}
-            <polyline
-              points="-110,16 -88,5 -76,9 -54,-6 -36,-2 -14,-15"
-              fill="none"
-              stroke={palette.amberStroke}
-              strokeWidth="1.8"
-              strokeLinecap="round"
-            />
-          </motion.g>
-
-          {/* ===================================================================== */}
-          {/* 9. EXTERNAL DOCKER / DATABASE SERVER POD & FIBER BUS                  */}
-          {/* ===================================================================== */}
-          <motion.g style={{ x: serverX, y: serverY }}>
-            {/* Fiber-Optic Data Link from Workstation I/O to Server Pod */}
-            <path
-              d="M 118 42 C 155 24, 165 -6, 188 -18"
-              fill="none"
-              stroke={palette.pcbStroke}
-              strokeWidth="1.5"
-              strokeDasharray="5 4"
-            />
-
-            {/* Top Server Blade */}
-            <motion.g style={{ y: serverBladeTopY }}>
-              <polygon
-                points="214,-56 262,-32 214,-8 166,-32"
-                fill={palette.amberFill}
-                stroke={palette.amberStroke}
-                strokeWidth="1.6"
-              />
-              <circle cx="214" cy="-32" r="3.2" fill={palette.amberStroke} />
-            </motion.g>
-
-            {/* Middle Database Vector Blade */}
-            <polygon
-              points="214,-30 262,-6 214,18 166,-6"
-              fill={palette.pcbFill}
-              stroke={palette.pcbStroke}
-              strokeWidth="1.6"
-            />
-            <circle cx="214" cy="-6" r="3.2" fill={palette.pcbStroke} />
-
-            {/* Bottom Storage / Container Blade */}
-            <motion.g style={{ y: serverBladeBottomY }}>
-              <polygon
-                points="214,-4 262,20 214,44 166,20"
-                fill={palette.skyFill}
-                stroke={palette.skyStroke}
-                strokeWidth="1.6"
-              />
-              <circle cx="214" cy="20" r="3.2" fill={palette.skyStroke} />
-            </motion.g>
-          </motion.g>
-        </svg>
-
-        {/* Subtle Blueprint Telemetry Watermark */}
-        <div className="font-mono -mt-3 flex items-center gap-2 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)]/55 px-3 py-1 text-[10px] tracking-wider text-[var(--fg-muted)] backdrop-blur-xs">
-          <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-tertiary)]" />
-          <span>
-            {lang === 'en'
-              ? 'WORKSTATION RIG · SCROLL ASSEMBLY'
-              : 'ESTACIÓN DE INGENIERÍA · ENSAMBLE AL SCROLL'}
-          </span>
-        </div>
-      </motion.div>
+      <div className="font-mono fixed right-5 bottom-4 hidden items-center gap-2 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)]/65 px-3 py-1 text-[10px] tracking-wider text-[var(--fg-muted)] backdrop-blur-xs lg:flex">
+        <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-primary)] shadow-[0_0_8px_var(--accent-primary)]" />
+        <span>
+          {lang === 'en'
+            ? '3D NEO COMMAND RIG · SCROLL ENGINE'
+            : 'ESTACIÓN 3D NEO · MOTOR AL SCROLL'}
+        </span>
+      </div>
     </div>
   );
 }
