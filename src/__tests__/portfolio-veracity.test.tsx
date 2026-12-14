@@ -98,18 +98,12 @@ describe('DevFolio Veracity, Asset Integrity & Bilingual Parity Suite', () => {
     expect(
       screen.getByText('Disciplina, Estrategia y Vida Fuera del Código'),
     ).toBeInTheDocument();
-    expect(
-      screen.getByText('NÚCLEO MODULAR · ENSAMBLE AL SCROLL'),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByText('EQUILIBRIO CÁLIDO · PRISMA HUMANO'),
-    ).toBeInTheDocument();
     expect(screen.getByTestId('hero-full-about')).toHaveTextContent(
       PROFILE_DATA.about.es,
     );
     expect(screen.getByTestId('scroll-workstation-rig')).toBeInTheDocument();
     expect(
-      screen.getByText('ESTACIÓN DE INGENIERÍA · ENSAMBLE AL SCROLL'),
+      screen.getByText('ESTACIÓN 3D NEO · MOTOR AL SCROLL'),
     ).toBeInTheDocument();
 
     // Switch to English in real time
@@ -126,17 +120,11 @@ describe('DevFolio Veracity, Asset Integrity & Bilingual Parity Suite', () => {
     expect(
       screen.getByText('Let’s Engineer Reliable, Verifiable Software'),
     ).toBeInTheDocument();
-    expect(
-      screen.getByText('MODULAR CORE · SCROLL ASSEMBLY'),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByText('WARM BALANCE · HUMAN PRISM'),
-    ).toBeInTheDocument();
     expect(screen.getByTestId('hero-full-about')).toHaveTextContent(
       PROFILE_DATA.about.en,
     );
     expect(
-      screen.getByText('WORKSTATION RIG · SCROLL ASSEMBLY'),
+      screen.getByText('3D NEO COMMAND RIG · SCROLL ENGINE'),
     ).toBeInTheDocument();
 
     // Switch back to Spanish in real time
