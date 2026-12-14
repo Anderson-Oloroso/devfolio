@@ -72,7 +72,7 @@ export function BrandLogo({
             />
           </g>
           <g
-            stroke="var(--accent-primary, #10B981)"
+            stroke="var(--accent-primary, #00E599)"
             strokeWidth="4.5"
             strokeLinecap="butt"
             strokeLinejoin="round"
@@ -113,7 +113,7 @@ export function BrandLogo({
           <path d="M 207 26 L 203 22 L 197 22 L 193 26 L 193 29 L 196 32 L 204 32 L 207 35 L 207 38 L 203 42 L 197 42 L 193 38" />
           <path d="M 218 22 L 224 22 L 228 26 L 228 38 L 224 42 L 218 42 L 214 38 L 214 26 Z" />
           <path d="M 235 42 L 235 22 M 235.4 23.1 L 248.6 40.9 M 249 42 L 249 22" />
-          <path d="M 257 32 L 267 32" stroke="var(--accent-primary, #10B981)" strokeWidth="3.5" />
+          <path d="M 257 32 L 267 32" stroke="var(--accent-primary, #00E599)" strokeWidth="3.5" />
           <path d="M 279 22 L 285 22 L 289 26 L 289 38 L 285 42 L 279 42 L 275 38 L 275 26 Z" />
           <path d="M 296 22 L 296 42 L 308 42" />
           <path d="M 319 22 L 325 22 L 329 26 L 329 38 L 325 42 L 319 42 L 315 38 L 315 26 Z" />
@@ -166,7 +166,7 @@ export function BrandLogo({
         />
       </g>
       <g
-        stroke="var(--accent-primary, #10B981)"
+        stroke="var(--accent-primary, #00E599)"
         strokeWidth="4.5"
         strokeLinecap="butt"
         strokeLinejoin="round"

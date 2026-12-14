@@ -95,22 +95,22 @@ export function VectorTopologyCanvas({ className = '' }: { className?: string })
       theme === 'dark'
         ? {
             edge: 'rgba(148, 163, 184, 0.20)',
-            edgeActive: 'rgba(16, 185, 129, 0.52)',
-            packet: '#10b981',
-            nodeBg: '#0d121c',
-            nodeRingIngress: '#38bdf8',
-            nodeRingService: '#10b981',
-            nodeRingData: '#f59e0b',
+            edgeActive: 'rgba(0, 229, 153, 0.54)',
+            packet: '#00e599',
+            nodeBg: '#0a111f',
+            nodeRingIngress: '#22d3ee',
+            nodeRingService: '#00e599',
+            nodeRingData: '#818cf8',
             label: 'rgba(226, 232, 240, 0.82)',
           }
         : {
             edge: 'rgba(15, 23, 42, 0.14)',
-            edgeActive: 'rgba(5, 150, 105, 0.48)',
-            packet: '#059669',
+            edgeActive: 'rgba(0, 163, 108, 0.48)',
+            packet: '#00a36c',
             nodeBg: '#ffffff',
             nodeRingIngress: '#0284c7',
-            nodeRingService: '#059669',
-            nodeRingData: '#d97706',
+            nodeRingService: '#00a36c',
+            nodeRingData: '#4f46e5',
             label: 'rgba(15, 23, 42, 0.80)',
           };
 

@@ -5,14 +5,14 @@
       --fav-bg: #F8FAFC;
       --fav-border: #CBD5E1;
       --fav-ink: #0F172A;
-      --fav-accent: #059669;
+      --fav-accent: #00A36C;
     }
     @media (prefers-color-scheme: dark) {
       :root {
         --fav-bg: #0B111A;
         --fav-border: #1E293B;
         --fav-ink: #F1F5F9;
-        --fav-accent: #10B981;
+        --fav-accent: #00E599;
       }
     }
     @media (prefers-color-scheme: light) {
@@ -20,7 +20,7 @@
         --fav-bg: #F8FAFC;
         --fav-border: #CBD5E1;
         --fav-ink: #0F172A;
-        --fav-accent: #059669;
+        --fav-accent: #00A36C;
       }
     }
     .fav-tile {

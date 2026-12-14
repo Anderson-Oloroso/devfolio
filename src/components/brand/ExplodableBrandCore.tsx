@@ -210,7 +210,7 @@ export function ExplodableBrandCore() {
               x="68"
               y="34"
               textAnchor="start"
-              fill="#f59e0b"
+              fill="#818cf8"
               fontSize="6"
               fontFamily="JetBrains Mono"
               animate={{ opacity: exploded ? 1 : 0 }}
@@ -230,8 +230,8 @@ export function ExplodableBrandCore() {
           >
             <path
               d="M 32 33 A 5.5 5.5 0 0 1 32 44 A 5.5 5.5 0 0 1 32 33 Z"
-              fill="rgba(16, 185, 129, 0.22)"
-              stroke="#10b981"
+              fill="rgba(0, 229, 153, 0.22)"
+              stroke="#00e599"
               strokeWidth="4.2"
             />
             <motion.text

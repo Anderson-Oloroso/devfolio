@@ -13,7 +13,7 @@
       <path id="path-controllers-arch" d="M 18 42 L 18 32 L 28 22 L 36 22 L 46 32 L 46 42" />
       <path id="path-controllers-tie-right" d="M 46 32 L 58 32" />
     </g>
-    <g id="layer-services" data-layer="services" stroke="var(--brand-accent, #10B981)" stroke-width="4.5" stroke-linecap="butt" stroke-linejoin="round">
+    <g id="layer-services" data-layer="services" stroke="var(--brand-accent, #00E599)" stroke-width="4.5" stroke-linecap="butt" stroke-linejoin="round">
       <path id="path-services-vector-node" d="M 32 33 A 5.5 5.5 0 0 1 32 44 A 5.5 5.5 0 0 1 32 33 Z" />
     </g>
     <g id="layer-repositories" data-layer="repositories" stroke="currentColor" stroke-width="5" stroke-linecap="butt" stroke-linejoin="miter">
@@ -39,7 +39,7 @@
       <path id="glyph-n2" d="M 235 42 L 235 22 M 235.4 23.1 L 248.6 40.9 M 249 42 L 249 22" />
     </g>
 
-    <g id="wordmark-bridge" stroke="var(--brand-accent, #10B981)" stroke-width="3.5">
+    <g id="wordmark-bridge" stroke="var(--brand-accent, #00E599)" stroke-width="3.5">
       <path id="glyph-hyphen" d="M 257 32 L 267 32" />
     </g>
 
