@@ -30,7 +30,7 @@ export function ProjectVisualBanner({
   const heightClass = size === 'modal' ? 'h-56 sm:h-64' : 'h-48';
 
   const glowColor = project.categories.includes('security')
-    ? 'rgba(16, 185, 129, 0.28)'
+    ? 'rgba(0, 229, 153, 0.28)'
     : project.categories.includes('ai_rag')
       ? 'rgba(56, 189, 248, 0.28)'
       : 'rgba(20, 184, 166, 0.26)';
@@ -119,7 +119,7 @@ export function ProjectVisualBanner({
               cy="72"
               r="50"
               fill="none"
-              stroke="#10b981"
+              stroke="#00e599"
               strokeWidth="1.5"
               strokeDasharray="10 6"
               animate={
@@ -155,9 +155,9 @@ export function ProjectVisualBanner({
             {/* 4 Locking Cryptographic Plates that slide outward on explode */}
             {[
               { label: 'Argon2id', dx: -88, dy: -34, dockX: -66, dockY: -22, c: '#38bdf8' },
-              { label: 'XChaCha20', dx: 88, dy: -34, dockX: 66, dockY: -22, c: '#10b981' },
+              { label: 'XChaCha20', dx: 88, dy: -34, dockX: 66, dockY: -22, c: '#00e599' },
               { label: 'BIP-39 24w', dx: -88, dy: 34, dockX: -66, dockY: 22, c: '#94a3b8' },
-              { label: 'WebAuthn', dx: 88, dy: 34, dockX: 66, dockY: 22, c: '#f59e0b' },
+              { label: 'WebAuthn', dx: 88, dy: 34, dockX: 66, dockY: 22, c: '#818cf8' },
             ].map((chip) => (
               <motion.g
                 key={chip.label}
@@ -197,11 +197,11 @@ export function ProjectVisualBanner({
             >
               <polygon
                 points="160,48 181,58 181,82 160,96 139,82 139,58"
-                fill="rgba(16,185,129,0.20)"
-                stroke="#10b981"
+                fill="rgba(0,229,153,0.20)"
+                stroke="#00e599"
                 strokeWidth="2"
               />
-              <circle cx="160" cy="72" r="5.5" fill="#10b981" />
+              <circle cx="160" cy="72" r="5.5" fill="#00e599" />
             </motion.g>
           </svg>
         )}
@@ -221,7 +221,7 @@ export function ProjectVisualBanner({
                     }}
                     transition={SPRING}
                     fill="none"
-                    stroke="#10b981"
+                    stroke="#00e599"
                     strokeWidth="2"
                     strokeDasharray="8 6"
                   />
@@ -240,7 +240,7 @@ export function ProjectVisualBanner({
                       height="20"
                       rx="5"
                       fill="#0f172a"
-                      stroke="#10b981"
+                      stroke="#00e599"
                       strokeWidth="1.4"
                     />
                     <text
@@ -276,10 +276,10 @@ export function ProjectVisualBanner({
               <polygon
                 points="148,54 166,72 148,90 130,72"
                 fill="#0f172a"
-                stroke="#10b981"
+                stroke="#00e599"
                 strokeWidth="2"
               />
-              <text x="148" y="75" textAnchor="middle" fill="#10b981" fontSize="7.5" fontFamily="JetBrains Mono">
+              <text x="148" y="75" textAnchor="middle" fill="#00e599" fontSize="7.5" fontFamily="JetBrains Mono">
                 NAP
               </text>
             </motion.g>
@@ -300,7 +300,7 @@ export function ProjectVisualBanner({
                 transition={SPRING}
                 width="13"
                 rx="3.5"
-                fill={i % 2 === 0 ? '#10b981' : '#38bdf8'}
+                fill={i % 2 === 0 ? '#00e599' : '#38bdf8'}
               />
             ))}
             <motion.line
@@ -328,7 +328,7 @@ export function ProjectVisualBanner({
                 stroke="#38bdf8"
                 strokeWidth="1.9"
               />
-              <circle r="8" fill="#10b981" />
+              <circle r="8" fill="#00e599" />
             </motion.g>
             <text x="24" y="22" fill="#94a3b8" fontSize="8" fontFamily="JetBrains Mono">
               7 SQL KPIs ↔ Qdrant 3072d
@@ -355,7 +355,7 @@ export function ProjectVisualBanner({
                   transition={SPRING}
                   width="9"
                   rx="4.5"
-                  fill={Math.abs(slot) % 2 === 0 ? '#38bdf8' : '#10b981'}
+                  fill={Math.abs(slot) % 2 === 0 ? '#38bdf8' : '#00e599'}
                 />
               );
             })}
@@ -368,11 +368,11 @@ export function ProjectVisualBanner({
               transition={SPRING}
               style={{ transformOrigin: '160px 72px' }}
             >
-              <circle cx="160" cy="72" r="24" fill="#0b1322" stroke="#10b981" strokeWidth="2" />
+              <circle cx="160" cy="72" r="24" fill="#0b1322" stroke="#00e599" strokeWidth="2" />
               <circle cx="160" cy="72" r="15" fill="none" stroke="#38bdf8" strokeDasharray="4 3" />
               <path
                 d="M160 61 L163 69 L171 72 L163 75 L160 83 L157 75 L149 72 L157 69 Z"
-                fill="#10b981"
+                fill="#00e599"
               />
             </motion.g>
           </svg>
@@ -412,7 +412,7 @@ export function ProjectVisualBanner({
               transition={SPRING}
               style={{ transformOrigin: '160px 72px' }}
             >
-              <circle cx="160" cy="72" r="15" fill="#0f172a" stroke="#10b981" strokeWidth="2.2" />
+              <circle cx="160" cy="72" r="15" fill="#0f172a" stroke="#00e599" strokeWidth="2.2" />
               <text x="160" y="75" textAnchor="middle" fill="#34d399" fontSize="7.5" fontFamily="JetBrains Mono">
                 0.94
               </text>
@@ -440,8 +440,8 @@ export function ProjectVisualBanner({
               />
               <polygon
                 points="0,-36 35,-11 19,26 -22,30 -28,-9"
-                fill="rgba(16,185,129,0.22)"
-                stroke="#10b981"
+                fill="rgba(0,229,153,0.22)"
+                stroke="#00e599"
                 strokeWidth="2"
               />
               <text x="0" y="3" textAnchor="middle" fill="#e2e8f0" fontSize="8" fontFamily="JetBrains Mono">
@@ -451,8 +451,8 @@ export function ProjectVisualBanner({
             {/* Right: 3 Decoupled Repo Capsules that separate vertically */}
             {[
               { name: 'Frontend OOP', c: '#38bdf8', slot: -1 },
-              { name: 'Express 5 API', c: '#10b981', slot: 0 },
-              { name: 'n8n + Qdrant', c: '#f59e0b', slot: 1 },
+              { name: 'Express 5 API', c: '#00e599', slot: 0 },
+              { name: 'n8n + Qdrant', c: '#818cf8', slot: 1 },
             ].map((cap) => (
               <motion.g
                 key={cap.name}
@@ -496,25 +496,25 @@ export function ProjectVisualBanner({
               transition={SPRING}
               style={{ transformOrigin: '160px 72px' }}
             >
-              <circle cx="160" cy="72" r="46" fill="none" stroke="rgba(16,185,129,0.32)" strokeWidth="1.4" />
+              <circle cx="160" cy="72" r="46" fill="none" stroke="rgba(0,229,153,0.32)" strokeWidth="1.4" />
               <circle cx="160" cy="72" r="28" fill="none" stroke="rgba(56,189,248,0.28)" strokeWidth="1.2" />
-              <line x1="114" y1="72" x2="206" y2="72" stroke="rgba(16,185,129,0.2)" />
-              <line x1="160" y1="26" x2="160" y2="118" stroke="rgba(16,185,129,0.2)" />
+              <line x1="114" y1="72" x2="206" y2="72" stroke="rgba(0,229,153,0.2)" />
+              <line x1="160" y1="26" x2="160" y2="118" stroke="rgba(0,229,153,0.2)" />
               {!reduced && (
                 <motion.line
                   x1="160"
                   y1="72"
                   x2="200"
                   y2="46"
-                  stroke="#10b981"
+                  stroke="#00e599"
                   strokeWidth="2.5"
                   animate={{ rotate: 360 }}
                   transition={{ duration: 4, repeat: Infinity, ease: 'linear' }}
                   style={{ transformOrigin: '160px 72px' }}
                 />
               )}
-              <circle cx="182" cy="54" r="3.5" fill="#f59e0b" />
-              <circle cx="140" cy="88" r="3.5" fill="#10b981" />
+              <circle cx="182" cy="54" r="3.5" fill="#818cf8" />
+              <circle cx="140" cy="88" r="3.5" fill="#00e599" />
             </motion.g>
             {/* 4 Tactical OWASP Shield Brackets that slide outward on explode */}
             {[
@@ -532,8 +532,8 @@ export function ProjectVisualBanner({
                 }}
                 transition={SPRING}
               >
-                <rect x="-26" y="-9" width="52" height="18" rx="4" fill="#0f172a" stroke="#f59e0b" strokeOpacity="0.6" />
-                <text x="0" y="3" textAnchor="middle" fill="#fbbf24" fontSize="7.4" fontFamily="JetBrains Mono">
+                <rect x="-26" y="-9" width="52" height="18" rx="4" fill="#0f172a" stroke="#818cf8" strokeOpacity="0.6" />
+                <text x="0" y="3" textAnchor="middle" fill="#a5b4fc" fontSize="7.4" fontFamily="JetBrains Mono">
                   {b.label}
                 </text>
               </motion.g>
@@ -561,7 +561,7 @@ export function ProjectVisualBanner({
             {/* 5 Architectural Book Spines that levitate & fan open on hover/explode */}
             {[-2, -1, 0, 1, 2].map((slot) => {
               const color =
-                slot === 0 ? '#10b981' : Math.abs(slot) === 1 ? '#38bdf8' : '#14b8a6';
+                slot === 0 ? '#00e599' : Math.abs(slot) === 1 ? '#38bdf8' : '#14b8a6';
               return (
                 <motion.g
                   key={slot}
@@ -637,18 +637,18 @@ export function ProjectVisualBanner({
                 height="66"
                 rx="8"
                 fill="#0f172a"
-                stroke="#10b981"
+                stroke="#00e599"
                 strokeWidth="2"
               />
               {/* Exponential Time-Decay Ranking Curve */}
               <path
                 d="M -38 -18 C -18 6, 8 16, 38 20"
                 fill="none"
-                stroke="#10b981"
+                stroke="#00e599"
                 strokeWidth="2.2"
               />
-              <circle cx="-38" cy="-18" r="3.2" fill="#f59e0b" />
-              <circle cx="-4" cy="6" r="3.2" fill="#10b981" />
+              <circle cx="-38" cy="-18" r="3.2" fill="#818cf8" />
+              <circle cx="-4" cy="6" r="3.2" fill="#00e599" />
               <text x="0" y="-16" textAnchor="middle" fill="#e2e8f0" fontSize="7.4" fontFamily="JetBrains Mono">
                 70% Decay · ACID
               </text>
@@ -676,8 +676,8 @@ export function ProjectVisualBanner({
               animate={{ x: isExploded ? 48 : 70, y: 72, scale: isExploded ? 1.08 : 0.96 }}
               transition={SPRING}
             >
-              <rect x="-32" y="-14" width="64" height="28" rx="8" fill="#0f172a" stroke="#f59e0b" strokeWidth="1.6" />
-              <text x="0" y="3" textAnchor="middle" fill="#fbbf24" fontSize="7.8" fontFamily="JetBrains Mono">
+              <rect x="-32" y="-14" width="64" height="28" rx="8" fill="#0f172a" stroke="#818cf8" strokeWidth="1.6" />
+              <text x="0" y="3" textAnchor="middle" fill="#a5b4fc" fontSize="7.8" fontFamily="JetBrains Mono">
                 PDF Docs
               </text>
             </motion.g>
@@ -686,7 +686,7 @@ export function ProjectVisualBanner({
               animate={{ x: 154, y: 72, scale: isExploded ? 1.18 : 1 }}
               transition={SPRING}
             >
-              <rect x="-36" y="-17" width="72" height="34" rx="9" fill="#0f172a" stroke="#10b981" strokeWidth="2" />
+              <rect x="-36" y="-17" width="72" height="34" rx="9" fill="#0f172a" stroke="#00e599" strokeWidth="2" />
               <text x="0" y="3" textAnchor="middle" fill="#34d399" fontSize="8" fontFamily="JetBrains Mono">
                 n8n Gemini
               </text>
@@ -694,7 +694,7 @@ export function ProjectVisualBanner({
             {/* Node 3 & 4: Qdrant & MongoDB */}
             {[
               { label: 'Qdrant KB', c: '#38bdf8', dir: -1 },
-              { label: 'Mongo Mem', c: '#10b981', dir: 1 },
+              { label: 'Mongo Mem', c: '#00e599', dir: 1 },
             ].map((n) => (
               <motion.g
                 key={n.label}
@@ -728,7 +728,7 @@ export function ProjectVisualBanner({
               stroke="#1e293b"
               strokeWidth="1.5"
             />
-            <circle cx="58" cy="30" r="2.6" fill="#10b981" />
+            <circle cx="58" cy="30" r="2.6" fill="#00e599" />
             <circle cx="68" cy="30" r="2.6" fill="#38bdf8" />
             <text x="160" y="33" textAnchor="middle" fill="#94a3b8" fontSize="7.8" fontFamily="JetBrains Mono">
               https://lotusneo.dev · SRI
@@ -746,8 +746,8 @@ export function ProjectVisualBanner({
               >
                 <polygon
                   points="160,50 172,78 160,102 148,78"
-                  fill="rgba(16, 185, 129, 0.18)"
-                  stroke={petal === 0 ? '#10b981' : '#38bdf8'}
+                  fill="rgba(0, 229, 153, 0.18)"
+                  stroke={petal === 0 ? '#00e599' : '#38bdf8'}
                   strokeWidth="1.6"
                 />
               </motion.g>
@@ -764,12 +764,12 @@ export function ProjectVisualBanner({
               transition={SPRING}
               y1="72"
               y2="72"
-              stroke="#10b981"
+              stroke="#00e599"
               strokeWidth="1.8"
             />
             {[
               { name: 'suppliers', sub: 'PK id_sup', slot: -1, c: '#38bdf8' },
-              { name: 'sales_plpgsql', sub: 'FK + Trigger', slot: 0, c: '#10b981' },
+              { name: 'sales_plpgsql', sub: 'FK + Trigger', slot: 0, c: '#00e599' },
               { name: 'products', sub: 'PK + Index', slot: 1, c: '#14b8a6' },
             ].map((tbl) => (
               <motion.g
@@ -830,7 +830,7 @@ export function ProjectVisualBanner({
             <motion.path
               d="M 145 64 L 145 46 A 15 15 0 0 1 175 46 L 175 64"
               fill="none"
-              stroke="#10b981"
+              stroke="#00e599"
               strokeWidth="3.5"
               strokeLinecap="round"
               animate={{ y: isExploded ? -13 : 0 }}
@@ -848,11 +848,11 @@ export function ProjectVisualBanner({
                 height="42"
                 rx="8"
                 fill="#0f172a"
-                stroke="#10b981"
+                stroke="#00e599"
                 strokeWidth="2"
               />
-              <circle cx="160" cy="80" r="4.5" fill="#f59e0b" />
-              <line x1="160" y1="84" x2="160" y2="93" stroke="#f59e0b" strokeWidth="2.5" />
+              <circle cx="160" cy="80" r="4.5" fill="#818cf8" />
+              <line x1="160" y1="84" x2="160" y2="93" stroke="#818cf8" strokeWidth="2.5" />
             </motion.g>
           </svg>
         )}
@@ -872,7 +872,7 @@ export function ProjectVisualBanner({
                     y1={72}
                     animate={{ x2: px, y2: py }}
                     transition={SPRING}
-                    stroke="#10b981"
+                    stroke="#00e599"
                     strokeOpacity="0.4"
                     strokeDasharray="3 3"
                   />
@@ -891,7 +891,7 @@ export function ProjectVisualBanner({
                       height="22"
                       rx="5"
                       fill="#0f172a"
-                      stroke={idx % 2 === 0 ? '#38bdf8' : '#10b981'}
+                      stroke={idx % 2 === 0 ? '#38bdf8' : '#00e599'}
                       strokeWidth="1.5"
                     />
                     <text x="0" y="3" textAnchor="middle" fill="#e2e8f0" fontSize="7.4" fontFamily="JetBrains Mono">
@@ -906,8 +906,8 @@ export function ProjectVisualBanner({
               transition={SPRING}
               style={{ transformOrigin: '160px 72px' }}
             >
-              <circle cx="160" cy="72" r="16" fill="#0f172a" stroke="#f59e0b" strokeWidth="2" />
-              <text x="160" y="75" textAnchor="middle" fill="#fbbf24" fontSize="7.2" fontFamily="JetBrains Mono">
+              <circle cx="160" cy="72" r="16" fill="#0f172a" stroke="#818cf8" strokeWidth="2" />
+              <text x="160" y="75" textAnchor="middle" fill="#a5b4fc" fontSize="7.2" fontFamily="JetBrains Mono">
                 MySQL8
               </text>
             </motion.g>

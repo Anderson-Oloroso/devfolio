@@ -10,7 +10,6 @@ import {
 import { useLanguage } from '../../context/LanguageContext';
 import { PROFILE_DATA } from '../../data/profile';
 import { KineticSection } from '../ui/KineticSection';
-import { SectionHeaderSculpture } from '../ui/SectionHeaderSculpture';
 
 export function ContactSection() {
   const { pick, t } = useLanguage();
@@ -104,10 +103,8 @@ export function ContactSection() {
               </div>
             </div>
 
-            {/* Right 6 Columns: Nexus Signal Sculpture + Verified Channels Grid */}
-            <div className="flex flex-col gap-4 lg:col-span-6">
-              <SectionHeaderSculpture variant="nexus" />
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {/* Right 6 Columns: Verified Channels Grid */}
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-6">
               <a
                 href={PROFILE_DATA.contact.githubUrl}
                 target="_blank"
@@ -210,7 +207,6 @@ export function ContactSection() {
                     {pick(PROFILE_DATA.locationDetail)}
                   </p>
                 </div>
-              </div>
               </div>
             </div>
           </div>
