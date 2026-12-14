@@ -57,10 +57,10 @@ export function ArchitectureSection({ onSelectProofFilter }: ArchitectureSection
                   type="button"
                   onClick={() => setActiveDomainId(domain.id)}
                   aria-pressed={isSelected}
-                  className={`relative cursor-pointer rounded-2xl border p-5 text-left transition-all duration-200 ${
+                  className={`relative cursor-pointer rounded-2xl border p-5 text-left backdrop-blur-xs transition-all duration-200 ${
                     isSelected
-                      ? 'border-[var(--accent-primary)] bg-[var(--bg-surface)] shadow-md'
-                      : 'border-[var(--border-hairline)] bg-[var(--bg-surface)]/60 hover:border-[var(--border-strong)]'
+                      ? 'border-[var(--accent-primary)] bg-[var(--bg-surface)]/78 shadow-md'
+                      : 'border-[var(--border-hairline)] bg-[var(--bg-surface)]/58 hover:border-[var(--border-strong)]'
                   }`}
                 >
                   <div className="flex items-start justify-between gap-3">
