@@ -2,6 +2,13 @@
 
 All notable changes to **DevFolio** are documented in this file following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.7.0] - 2026-12-15
+
+### Added
+- **Direct Validated Contact Form (`ContactSection.tsx` & `src/shared/contactSchema.ts`):** Replaced the static direct-email tiles with a bilingual (`ES`/`EN`), accessible contact form featuring required `email`, `subject`, and `message` fields, live character counters, client + server Zod validation, an invisible anti-spam honeypot field (`companyWebsite`), timing check (`formLoadedAt`), and dedicated live status/confirmation/error feedback.
+- **Node.js / TypeScript Serverless Mailer Backend (`netlify/functions/contact.mts`, `netlify.toml`):** Added Netlify Functions v2 endpoint (`/api/contact`) with strict `CORS` origin allowlist, `16 KB` payload cap, CRLF header-injection prevention, HTML XSS escaping, sliding-window per-IP rate limiting, and secure HTTPS mail delivery via Resend (`RESEND_API_KEY`) or Brevo (`BREVO_API_KEY`) reading secrets exclusively via `Netlify.env.get()`.
+- **HTTP Contract & Backend Verification Suites (`bruno/contact/` & `contact-backend.test.ts`):** Added reproducible Bruno HTTP requests and automated Vitest coverage testing empty fields, malformed emails, CRLF injection, oversized payloads, honeypot bots, timing bursts, IP rate limits, and email provider dispatch.
+
 ## [1.6.1] - 2026-12-14
 
 ### Changed

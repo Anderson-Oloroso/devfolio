@@ -1,0 +1,31 @@
+meta {
+  name: Reject Invalid Email & Short Message
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/contact
+  body: json
+  auth: none
+}
+
+headers {
+  Origin: https://anderson-oloroso.github.io
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "email": "not-an-email",
+    "subject": "Hi",
+    "message": "Short",
+    "companyWebsite": "",
+    "formLoadedAt": 1700000000000
+  }
+}
+
+assert {
+  res.status: eq 400
+  res.body.ok: eq false
+}

@@ -1,0 +1,32 @@
+meta {
+  name: Block Honeypot Spam Bot
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/api/contact
+  body: json
+  auth: none
+}
+
+headers {
+  Origin: https://anderson-oloroso.github.io
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "email": "bot@spammer.example",
+    "subject": "Guaranteed SEO Ranking",
+    "message": "Automated spam payload attempting to bypass client validation checks.",
+    "companyWebsite": "https://spam-offer.example",
+    "formLoadedAt": 1700000000000
+  }
+}
+
+assert {
+  res.status: eq 400
+  res.body.ok: eq false
+  res.body.code: eq spam_detected
+}

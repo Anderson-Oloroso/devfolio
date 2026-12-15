@@ -87,15 +87,24 @@ if (typeof window !== 'undefined') {
     });
   }
 
+  window.scrollTo = (() => {}) as typeof window.scrollTo;
+
   HTMLCanvasElement.prototype.getContext = (() => ({
     setTransform: () => {},
     clearRect: () => {},
     beginPath: () => {},
+    closePath: () => {},
     moveTo: () => {},
     lineTo: () => {},
     stroke: () => {},
     arc: () => {},
     fill: () => {},
     fillText: () => {},
+    save: () => {},
+    restore: () => {},
+    translate: () => {},
+    rotate: () => {},
+    setLineDash: () => {},
+    createRadialGradient: () => ({ addColorStop: () => {} }),
   })) as unknown as typeof HTMLCanvasElement.prototype.getContext;
 }
