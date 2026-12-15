@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { fireEvent, render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
 import { App } from '../App';
 import { TRANSLATIONS } from '../i18n/translations';
 import { PROFILE_DATA } from '../data/profile';
@@ -82,7 +82,7 @@ describe('DevFolio Veracity, Asset Integrity & Bilingual Parity Suite', () => {
     }
   });
 
-  it('renders semantic single h1, SVG brand identity, and translates 100% of sections between ES and EN in real time', () => {
+  it('renders semantic single h1, SVG brand identity, and translates 100% of sections between ES and EN in real time', async () => {
     window.localStorage.setItem('devfolio_lang', 'es');
     render(<App />);
 
@@ -162,5 +162,52 @@ describe('DevFolio Veracity, Asset Integrity & Bilingual Parity Suite', () => {
     const explodeAllBtn = screen.getByText('Explode All (14)');
     fireEvent.click(explodeAllBtn);
     expect(screen.getByText('Assemble All (14)')).toBeInTheDocument();
+    // Verify v1.7 Direct Contact Form replaces static "contactar a" email blocks and enforces validation
+    expect(screen.queryByText('Direct Personal Email')).not.toBeInTheDocument();
+    expect(screen.queryByText('Correo Personal Directo')).not.toBeInTheDocument();
+
+    const contactForm = screen.getByTestId('direct-contact-form');
+    expect(contactForm).toBeInTheDocument();
+
+    const emailInput = screen.getByLabelText(/^Your email address/i);
+    const subjectInput = screen.getByLabelText(/^Subject/i);
+    const messageInput = screen.getByLabelText(/^Message \*/i);
+    const submitBtn = screen.getByTestId('contact-submit-button');
+
+    const fetchSpy = vi.fn().mockResolvedValue(
+      new Response(JSON.stringify({ ok: true, code: 'sent' }), {
+        status: 200,
+        headers: { 'Content-Type': 'application/json' },
+      }),
+    );
+    vi.stubGlobal('fetch', fetchSpy);
+
+    // 1. Test empty fields trigger validation without network dispatch
+    fireEvent.click(submitBtn);
+    expect(screen.getByTestId('contact-form-error')).toBeInTheDocument();
+    expect(fetchSpy).not.toHaveBeenCalled();
+
+    // 2. Test invalid email submission blocks fetch on client
+    fireEvent.change(emailInput, { target: { value: 'invalid-email' } });
+    fireEvent.change(subjectInput, { target: { value: 'Architecture Inquiry' } });
+    fireEvent.change(messageInput, {
+      target: { value: 'Valid message length describing our backend architecture need.' },
+    });
+    fireEvent.click(submitBtn);
+    expect(screen.getByTestId('contact-form-error')).toBeInTheDocument();
+    expect(fetchSpy).not.toHaveBeenCalled();
+
+    // 2. Test valid form submission sends POST to /api/contact and renders confirmation
+    fireEvent.change(emailInput, { target: { value: 'recruiter@enterprise.dev' } });
+    fireEvent.click(submitBtn);
+
+    await waitFor(() => {
+      expect(screen.getByTestId('contact-form-success')).toBeInTheDocument();
+    });
+    expect(fetchSpy).toHaveBeenCalledWith(
+      '/api/contact',
+      expect.objectContaining({ method: 'POST' }),
+    );
+    vi.unstubAllGlobals();
   });
 });

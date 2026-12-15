@@ -17,7 +17,8 @@
 - **Bespoke SVG Brand System («Aegis Nexus»):** Mathematical integer-grid SVG monogram (`public/brand/logo-mark.svg`), custom 45°-chamfered pure-path vector wordmark lockup (`public/brand/logo-lockup.svg`), adaptive OS-theme SVG favicon (`public/favicon.svg`), and path-draw choreographed `BrandLogo.tsx` encoding the `H · A · O` initials alongside the four architectural layers (`routes → controllers → services → repositories`) and central semantic vector ring.
 - **Interactive Vector Topology Canvas (`VectorTopologyCanvas.tsx`):** DPR-aware 60 FPS spatial node lattice modeling ingress guards, service cores, and relational/vector persistence with pointer gravity, automatic offscreen `IntersectionObserver` pausing, and full `prefers-reduced-motion` respect.
 - **100% Real-Time Bilingual Localization (`ES` ↔ `EN`):** Instant zero-reload language switcher (`LanguageContext.tsx`) with recursive key-parity enforcement, dynamic `<html lang>` and metadata updates, and `localStorage` persistence.
-- **Dual-Theme Architectural System:** Seamless switching between **Obsidian Atelier** (Dark, `#070A10` / `#10B981` Jade Signal) and **Daylight Blueprint** (Light, `#F5F8FC` / `#0B1220` Navy Ink) meeting WCAG AA+ contrast ratios.
+- **Dual-Theme Architectural System:** Seamless switching between **Neo Cyber Obsidian** (Dark, `#050912` / `#00E599` Neo-Emerald) and **Daylight Blueprint** (Light, `#F3F7FC` / `#00A36C`) meeting WCAG AA+ contrast ratios.
+- **Direct Contact Form & Serverless Netlify Function (`netlify/functions/contact.mts`):** Validated (`Zod`) bilingual direct contact workflow (`email`, `subject`, `message`, honeypot trap, human timing verification, and per-IP rate limiting) delivering sanitized HTTPS emails via Resend or Brevo using server-only secrets (`Netlify.env.get()`).
 - **Live GitHub Synchronization (`useGitHubSync.ts`):** Queries `https://api.github.com/users/Anderson-Oloroso/repos` with session caching and verified static fallback across 58 public repositories (44 original builds + 14 forks) and 14 deep-inspected flagship architectures.
 - **Quick Command Palette (`Ctrl+K` / `⌘K`):** Keyboard-first navigation, instant ES/EN and theme toggles, one-click email copy, and direct CV PDF download.
 
@@ -30,7 +31,8 @@
 | **Core UI & Typing** | React 19, TypeScript 5.7 (Strict Mode), Vite 6 |
 | **Styling & Design Tokens** | Tailwind CSS v4, CSS Custom Properties (Dual-Theme WCAG AA+) |
 | **Motion & Graphics** | `motion` (Framer Motion 12), HTML5 2D `<canvas>`, Bespoke Inline SVG, `lucide-react` |
-| **Quality & Testing** | Vitest 3, React Testing Library, JSDOM (Veracity, Asset & ES/EN Parity Suite) |
+| **Serverless Backend & Validation** | Netlify Functions v2 (`Node.js 22 / TypeScript .mts`), Zod v4, Resend / Brevo HTTPS Mail API |
+| **Quality & Testing** | Vitest 3, React Testing Library, JSDOM, Bruno HTTP Contract Suite (`bruno/contact/`) |
 | **CI/CD & Version Control** | GitHub Actions (`deploy.yml`), GitFlow (`main`, `develop`, `feature/*`, `release/*`), Conventional Commits |
 
 ---
@@ -40,6 +42,12 @@
 ```text
 devfolio/
 ├── .github/workflows/deploy.yml       # CI quality gate (typecheck + vitest + build) & GitHub Pages CD
+├── netlify.toml                       # Netlify build & Node.js ESBuild functions configuration
+├── .env.example                       # Public & Netlify Functions secret variable template
+├── bruno/contact/                     # Reproducible HTTP contract assertions
+├── netlify/functions/                 # Serverless TypeScript mailer & security boundary
+│   ├── contact.mts                    # POST /api/contact handler (Zod, CORS, Honeypot, Rate Limit)
+│   └── lib/{mailer,security}.ts       # Resend / Brevo HTTPS delivery & origin allowlist
 ├── requirements/requirements.md       # Spec-First functional & veracity specification
 ├── DESIGN.md                          # Visual world, dual-theme color tokens & typography spec
 ├── CHANGELOG.md                       # Curated Semantic Versioning release history
@@ -90,11 +98,18 @@ npm install
 # 3. Start local development server
 npm run dev
 
-# 4. Run strict TypeScript validation, Vitest veracity suite, and production build
+# 4. Run strict TypeScript validation, Vitest veracity + backend suites, and production build
 npm run typecheck
 npm test
 npm run build
 ```
+
+### Netlify Serverless Deployment & GitHub Pages Connection
+1. Import `Anderson-Oloroso/devfolio` in Netlify (`netlify.toml` auto-configures `publish = "dist"` and `functions = "netlify/functions"`).
+2. Add your secret email provider key in **Netlify Project Settings → Environment variables** with scope **Functions**:
+   - `RESEND_API_KEY` (or `BREVO_API_KEY`)
+   - `CONTACT_RECIPIENT_EMAIL=o.and871@gmail.com`
+3. *(Optional for GitHub Pages)* Set Repository Variable `VITE_CONTACT_API_URL=https://<your-netlify-site>.netlify.app/api/contact` in GitHub Repository Settings → **Secrets and variables → Actions → Variables** so the GitHub Pages frontend posts directly to your Netlify Function.
 
 ---
 
