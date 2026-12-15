@@ -110,6 +110,39 @@ export interface TranslationSchema {
     copyEmail: string;
     copiedEmail: string;
     sendEmail: string;
+    formTitle: string;
+    requiredHint: string;
+    emailLabel: string;
+    emailPlaceholder: string;
+    subjectLabel: string;
+    subjectPlaceholder: string;
+    messageLabel: string;
+    messagePlaceholder: string;
+    honeypotLabel: string;
+    submitButton: string;
+    submittingButton: string;
+    sendAnotherButton: string;
+    successTitle: string;
+    successBody: string;
+    errorBannerTitle: string;
+    errors: {
+      email_required: string;
+      email_invalid: string;
+      email_too_long: string;
+      subject_too_short: string;
+      subject_too_long: string;
+      subject_invalid: string;
+      message_too_short: string;
+      message_too_long: string;
+      spam_detected: string;
+      rate_limited: string;
+      payload_too_large: string;
+      method_not_allowed: string;
+      mailer_not_configured: string;
+      delivery_failed: string;
+      invalid_json: string;
+      network_error: string;
+    };
     githubCardLabel: string;
     linkedinCardLabel: string;
     lotusNeoCardLabel: string;
@@ -260,12 +293,47 @@ export const TRANSLATIONS: Record<Language, TranslationSchema> = {
     contact: {
       heading: 'Construyamos Software Sólido y Verificable',
       intro:
-        'Disponible para integrarme a equipos de ingeniería en roles de Backend, Bases de Datos, DevOps o Ciberseguridad, así como colaboraciones de arquitectura a medida.',
+        'Disponible para integrarme a equipos de ingeniería en roles de Backend, Bases de Datos, DevOps o Ciberseguridad. Escríbeme directamente desde este formulario.',
       primaryEmailLabel: 'Correo Personal Directo',
       studioEmailLabel: 'Correo Laboratorio Lotus Neo',
       copyEmail: 'Copiar correo',
       copiedEmail: 'Correo copiado al portapapeles',
       sendEmail: 'Enviar correo',
+      formTitle: 'Envíame un mensaje directo',
+      requiredHint: '* Campos obligatorios',
+      emailLabel: 'Tu correo electrónico *',
+      emailPlaceholder: 'nombre@empresa.com',
+      subjectLabel: 'Asunto *',
+      subjectPlaceholder: 'Ej. Vacante Backend Node.js / Colaboración técnica',
+      messageLabel: 'Mensaje *',
+      messagePlaceholder: 'Cuéntame sobre el proyecto, vacante o consulta técnica (mínimo 15 caracteres)...',
+      honeypotLabel: 'Sitio web de la empresa (dejar vacío)',
+      submitButton: 'Enviar mensaje',
+      submittingButton: 'Enviando mensaje...',
+      sendAnotherButton: 'Enviar otro mensaje',
+      successTitle: 'Mensaje enviado correctamente',
+      successBody:
+        'Tu consulta fue validada y enviada a mi bandeja de entrada. Responderé directamente a tu correo lo antes posible.',
+      errorBannerTitle: 'No se pudo completar el envío',
+      errors: {
+        email_required: 'Ingresa tu correo electrónico.',
+        email_invalid: 'Ingresa un formato de correo válido (ej. nombre@dominio.com).',
+        email_too_long: 'El correo no puede superar los 160 caracteres.',
+        subject_too_short: 'El asunto debe tener al menos 4 caracteres.',
+        subject_too_long: 'El asunto no puede superar los 120 caracteres.',
+        subject_invalid: 'El asunto contiene caracteres no permitidos.',
+        message_too_short: 'El mensaje debe tener al menos 15 caracteres para darte contexto claro.',
+        message_too_long: 'El mensaje no puede superar los 2,000 caracteres.',
+        spam_detected: 'El envío fue bloqueado por la verificación automática anti-spam.',
+        rate_limited: 'Demasiados intentos recientes desde tu conexión. Espera unos minutos e intenta de nuevo.',
+        payload_too_large: 'La solicitud excede el tamaño máximo permitido.',
+        method_not_allowed: 'Método HTTP no permitido en este endpoint.',
+        mailer_not_configured:
+          'El servidor Netlify recibió tu validación, pero aún falta configurar la variable secreta RESEND_API_KEY o BREVO_API_KEY en Netlify.',
+        delivery_failed: 'El proveedor de correo rechazó el envío temporalmente. Intenta de nuevo en unos momentos.',
+        invalid_json: 'Formato de datos inválido.',
+        network_error: 'No se pudo conectar con la función serverless de Netlify. Verifica tu conexión e inténtalo de nuevo.',
+      },
       githubCardLabel: 'Perfil y Código Fuente',
       linkedinCardLabel: 'Red Profesional',
       lotusNeoCardLabel: 'Laboratorio de Ingeniería',
@@ -414,12 +482,47 @@ export const TRANSLATIONS: Record<Language, TranslationSchema> = {
     contact: {
       heading: 'Let’s Engineer Reliable, Verifiable Software',
       intro:
-        'Open to joining engineering teams in Backend, Data Engineering, DevOps, or Cybersecurity roles, as well as tailored software architecture collaborations.',
+        'Open to joining engineering teams in Backend, Data Engineering, DevOps, or Cybersecurity roles. Send me a direct message using the form below.',
       primaryEmailLabel: 'Direct Personal Email',
       studioEmailLabel: 'Lotus Neo Lab Email',
       copyEmail: 'Copy email',
       copiedEmail: 'Email copied to clipboard',
       sendEmail: 'Send email',
+      formTitle: 'Send a direct message',
+      requiredHint: '* Required fields',
+      emailLabel: 'Your email address *',
+      emailPlaceholder: 'name@company.com',
+      subjectLabel: 'Subject *',
+      subjectPlaceholder: 'e.g. Node.js Backend Role / Architecture Collaboration',
+      messageLabel: 'Message *',
+      messagePlaceholder: 'Share details about your team, role, or technical inquiry (min. 15 characters)...',
+      honeypotLabel: 'Company website (leave blank)',
+      submitButton: 'Send message',
+      submittingButton: 'Sending message...',
+      sendAnotherButton: 'Send another message',
+      successTitle: 'Message delivered successfully',
+      successBody:
+        'Your inquiry passed validation and has been dispatched to my inbox. I will reply directly to your email soon.',
+      errorBannerTitle: 'Unable to send message',
+      errors: {
+        email_required: 'Please enter your email address.',
+        email_invalid: 'Please provide a valid email address (e.g. name@domain.com).',
+        email_too_long: 'Email address cannot exceed 160 characters.',
+        subject_too_short: 'Subject must be at least 4 characters long.',
+        subject_too_long: 'Subject cannot exceed 120 characters.',
+        subject_invalid: 'Subject contains unsupported line-break characters.',
+        message_too_short: 'Message must contain at least 15 characters for clarity.',
+        message_too_long: 'Message cannot exceed 2,000 characters.',
+        spam_detected: 'Submission blocked by automated anti-spam verification.',
+        rate_limited: 'Too many recent submissions from your connection. Please wait a few minutes and try again.',
+        payload_too_large: 'Request payload exceeds the maximum allowed size.',
+        method_not_allowed: 'HTTP method not allowed on this endpoint.',
+        mailer_not_configured:
+          'The Netlify function validated your payload, but RESEND_API_KEY or BREVO_API_KEY is not configured yet in Netlify environment secrets.',
+        delivery_failed: 'The email gateway temporarily rejected the delivery. Please try again shortly.',
+        invalid_json: 'Malformed JSON request payload.',
+        network_error: 'Could not reach the Netlify serverless function. Check your network and try again.',
+      },
       githubCardLabel: 'Source Code & Activity',
       linkedinCardLabel: 'Professional Network',
       lotusNeoCardLabel: 'Software Engineering Lab',
