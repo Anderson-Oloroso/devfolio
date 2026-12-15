@@ -1,0 +1,32 @@
+meta {
+  name: Send Valid Contact Message
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/contact
+  body: json
+  auth: none
+}
+
+headers {
+  Origin: https://anderson-oloroso.github.io
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "email": "recruiter@example.com",
+    "subject": "Backend Node.js / TypeScript Opportunity",
+    "message": "Hola Henrik, revisamos tu arquitectura en DevFolio y nos gustaria coordinar una entrevista tecnica esta semana.",
+    "companyWebsite": "",
+    "formLoadedAt": 1700000000000
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.ok: eq true
+  res.body.code: eq sent
+}
