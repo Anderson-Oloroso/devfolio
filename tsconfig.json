@@ -18,5 +18,5 @@
     "noFallthroughCasesInSwitch": true,
     "types": ["node", "vitest/globals", "@testing-library/jest-dom"]
   },
-  "include": ["src", "vitest.setup.ts"]
+  "include": ["src", "netlify", "vitest.setup.ts"]
 }
