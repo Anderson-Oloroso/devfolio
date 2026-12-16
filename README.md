@@ -108,7 +108,7 @@ npm run build
 1. Import `Anderson-Oloroso/devfolio` in Netlify (`netlify.toml` auto-configures `publish = "dist"` and `functions = "netlify/functions"`).
 2. Add your secret email provider key in **Netlify Project Settings → Environment variables** with scope **Functions**:
    - `RESEND_API_KEY` (or `BREVO_API_KEY`)
-   - `CONTACT_RECIPIENT_EMAIL=o.and871@gmail.com`
+   - `CONTACT_RECIPIENT_EMAIL=your-email@example.com`
 3. *(Optional for GitHub Pages)* Set Repository Variable `VITE_CONTACT_API_URL=https://<your-netlify-site>.netlify.app/api/contact` in GitHub Repository Settings → **Secrets and variables → Actions → Variables** so the GitHub Pages frontend posts directly to your Netlify Function.
 
 ---
