@@ -9,7 +9,7 @@
   # The contact recipient email and allowed CORS origins are public by design
   # (shown on the portfolio and in the source), so secrets scanning should not
   # treat them as leaks. BREVO_API_KEY stays fully scanned.
-  SECRETS_SCAN_OMIT_KEYS = "CONTACT_RECIPIENT_EMAIL,ALLOWED_ORIGINS"
+  SECRETS_SCAN_OMIT_KEYS = "CONTACT_RECIPIENT_EMAIL,ALLOWED_ORIGINS,CONTACT_SENDER_NAME"
 
 [functions]
   directory = "netlify/functions"
