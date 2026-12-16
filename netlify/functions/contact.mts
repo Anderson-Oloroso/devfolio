@@ -17,10 +17,17 @@ export interface ContactHandlerDeps {
 }
 
 function defaultGetEnv(key: string): string | undefined {
-  if (typeof Netlify !== 'undefined' && Netlify.env?.get) {
-    return Netlify.env.get(key);
+  if (typeof Netlify !== 'undefined' && typeof Netlify.env?.get === 'function') {
+    const netlifyValue = Netlify.env.get(key);
+    if (typeof netlifyValue === 'string' && netlifyValue.trim().length > 0) {
+      return netlifyValue;
+    }
   }
-  return process.env[key];
+  const nodeValue = process.env[key];
+  if (typeof nodeValue === 'string' && nodeValue.trim().length > 0) {
+    return nodeValue;
+  }
+  return undefined;
 }
 
 function mapZodIssue(
