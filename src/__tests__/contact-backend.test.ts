@@ -290,7 +290,7 @@ describe('Netlify Serverless Contact Function (Stage 3–7 Verification)', () =>
       }),
       {
         getEnv: createEnv({
-          BREVO_API_KEY: 'xkeysib-secret',
+          BREVO_API_KEY: 'test-brevo-api-key',
           CONTACT_RECIPIENT_EMAIL: 'o.and871@gmail.com',
         }),
         fetchImpl: brevoFetch as unknown as typeof fetch,
@@ -301,7 +301,7 @@ describe('Netlify Serverless Contact Function (Stage 3–7 Verification)', () =>
     expect(brevoRes.status).toBe(200);
     const [brevoUrl, brevoInit] = brevoFetch.mock.calls[0] as [string, RequestInit];
     expect(brevoUrl).toBe('https://api.brevo.com/v3/smtp/email');
-    expect((brevoInit.headers as Record<string, string>)['api-key']).toBe('xkeysib-secret');
+    expect((brevoInit.headers as Record<string, string>)['api-key']).toBe('test-brevo-api-key');
   });
 
   it('falls back to process.env when default Netlify.env.get returns undefined', async () => {
