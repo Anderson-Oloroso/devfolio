@@ -1,4 +1,5 @@
 const BUILTIN_ALLOWED_ORIGINS = new Set<string>([
+  'https://devfolio.lotusneo.dev',
   'https://anderson-oloroso.github.io',
   'http://localhost:5173',
   'http://localhost:8888',
