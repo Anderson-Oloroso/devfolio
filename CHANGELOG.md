@@ -2,6 +2,11 @@
 
 All notable changes to **DevFolio** are documented in this file following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.7.1] - 2026-12-15
+
+### Fixed
+- **Netlify Runtime Env Fallback & Diagnostics (`contact.mts`, `mailer.ts`):** Added explicit `process.env` fallback when `Netlify.env.get()` returns empty or undefined in Node.js Lambda bundles, plus safe server-side HTTP error logging for Resend/Brevo responses without exposing secrets.
+
 ## [1.7.0] - 2026-12-15
 
 ### Added

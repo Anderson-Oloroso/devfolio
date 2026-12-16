@@ -81,6 +81,11 @@ export async function deliverContactEmail(
     });
 
     if (!response.ok) {
+      const errorDetail = await response.text().catch(() => '');
+      console.error('[contact-mailer] Resend API rejected request', {
+        status: response.status,
+        detail: errorDetail.slice(0, 300),
+      });
       return { ok: false, provider: 'resend', reason: 'delivery_failed' };
     }
     return { ok: true, provider: 'resend' };
@@ -108,6 +113,11 @@ export async function deliverContactEmail(
     });
 
     if (!response.ok) {
+      const errorDetail = await response.text().catch(() => '');
+      console.error('[contact-mailer] Brevo API rejected request', {
+        status: response.status,
+        detail: errorDetail.slice(0, 300),
+      });
       return { ok: false, provider: 'brevo', reason: 'delivery_failed' };
     }
     return { ok: true, provider: 'brevo' };
