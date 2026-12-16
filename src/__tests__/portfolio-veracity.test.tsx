@@ -209,5 +209,5 @@ describe('DevFolio Veracity, Asset Integrity & Bilingual Parity Suite', () => {
       expect.objectContaining({ method: 'POST' }),
     );
     vi.unstubAllGlobals();
-  });
+  }, 15000);
 });

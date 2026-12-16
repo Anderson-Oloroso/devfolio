@@ -303,4 +303,35 @@ describe('Netlify Serverless Contact Function (Stage 3–7 Verification)', () =>
     expect(brevoUrl).toBe('https://api.brevo.com/v3/smtp/email');
     expect((brevoInit.headers as Record<string, string>)['api-key']).toBe('xkeysib-secret');
   });
+
+  it('falls back to process.env when default Netlify.env.get returns undefined', async () => {
+    const prevKey = process.env.RESEND_API_KEY;
+    process.env.RESEND_API_KEY = 're_from_process_env';
+    const resendFetch = vi.fn().mockResolvedValue(new Response('{"id":"msg_2"}', { status: 200 }));
+
+    try {
+      const res = await handleContactRequest(
+        makeContactRequest({
+          email: 'envcheck@company.com',
+          subject: 'Netlify Fallback Check',
+          message: 'Testing process.env fallback when Netlify.env.get is unavailable.',
+          companyWebsite: '',
+          formLoadedAt: 1_000_000,
+        }),
+        {
+          fetchImpl: resendFetch as unknown as typeof fetch,
+          nowMs: () => 1_005_000,
+          clientIp: '10.0.0.29',
+        },
+      );
+      expect(res.status).toBe(200);
+      expect(resendFetch).toHaveBeenCalledTimes(1);
+    } finally {
+      if (prevKey === undefined) {
+        delete process.env.RESEND_API_KEY;
+      } else {
+        process.env.RESEND_API_KEY = prevKey;
+      }
+    }
+  });
 });
