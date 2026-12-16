@@ -620,20 +620,20 @@ export const PROJECTS_DATA: ProjectItem[] = [
       en: 'Live · lotusneo.dev',
     },
     summary: {
-      es: 'Página institucional oficial de Lotus Neo como punto central de acceso a proyectos de backend, bases de datos, automatización y contenedores.',
-      en: 'Official institutional portal for Lotus Neo serving as a central hub for backend, relational data, automation, and containerized systems.',
+      es: 'Portal institucional oficial de Lotus Neo (`v2.0.0`) con canvas prismático a 60 FPS, inspector interactivo de 4 capas arquitectónicas, esquemas SVG y enlace directo a devfolio.lotusneo.dev.',
+      en: 'Official institutional portal for Lotus Neo (`v2.0.0`) featuring a 60 FPS prism constellation canvas, interactive 4-layer architecture inspector, SVG schematics, and direct devfolio.lotusneo.dev bridge.',
     },
     architecture: {
-      es: 'HTML5 semántico con metadatos OpenGraph/SEO, Bootstrap 5.3.3 con Subresource Integrity (SRI), tokens CSS3 Claro/Oscuro (theme.js), internacionalización ES/EN modular (i18n.js) y dominio personalizado CNAME.',
-      en: 'Semantic HTML5 with OpenGraph/SEO metadata, Bootstrap 5.3.3 with Subresource Integrity (SRI), Dark/Light CSS3 tokens (theme.js), modular ES/EN i18n, and custom domain CNAME.',
+      es: 'HTML5 semántico con canonical/OpenGraph SEO, Bootstrap 5.3.3 con Subresource Integrity (SRI), canvas 2D DPR-aware (canvas.js), inspector de metodología en 4 capas (main.js), filtro de stack, bitema y ES/EN (i18n.js).',
+      en: 'Semantic HTML5 with canonical/OpenGraph SEO, Bootstrap 5.3.3 with Subresource Integrity (SRI), DPR-aware 2D canvas (canvas.js), 4-layer architecture inspector (main.js), stack filter, dual-theme, and ES/EN i18n.',
     },
     highlights: [
       {
-        es: 'Cero sobrecarga de compilación, recursos WebP/SVG optimizados e integridad criptográfica SRI en CDN.',
-        en: 'Zero bundler overhead, optimized WebP/SVG assets, and cryptographic Subresource Integrity (SRI).',
+        es: 'Ecosistema curado de 3 sistemas núcleo en producción (Minerva-lib, Orion Link, Prisma Vault), cero bundler overhead y dominio propio CNAME.',
+        en: 'Curated 3-system live core showcase (Minerva-lib, Orion Link, Prisma Vault), zero bundler overhead, and custom CNAME domain.',
       },
     ],
-    technologies: ['HTML5', 'CSS3 Tokens', 'JavaScript ES6+', 'Bootstrap 5 SRI', 'Custom Domain DNS'],
+    technologies: ['HTML5 + SEO', 'CSS3 Tokens', 'JavaScript ES6+', 'Canvas 2D', 'Bootstrap 5 SRI', 'Custom Domain DNS'],
     repoUrl: 'https://github.com/Anderson-Oloroso/lotusneo',
     demoUrl: 'https://lotusneo.dev',
     liveEndpoints: [
