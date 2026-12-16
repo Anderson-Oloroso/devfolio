@@ -2,7 +2,7 @@
 
 > **Bilingual (ES / EN) Interactive Engineering Portfolio & Personal Brand** built from scratch with **React 19**, **TypeScript**, **Vite 6**, **Tailwind CSS v4**, **Motion (Framer Motion)**, a bespoke **60 FPS Vector Topology `<canvas>` Engine**, and the custom-designed **«Aegis Nexus» (`H · A · O`)** SVG monogram system.
 
-- **Live Deployment:** [https://anderson-oloroso.github.io/devfolio/](https://anderson-oloroso.github.io/devfolio/)
+- **Live Deployment:** [https://devfolio.lotusneo.dev/](https://devfolio.lotusneo.dev/) *(GitHub Pages mirror: [anderson-oloroso.github.io/devfolio](https://anderson-oloroso.github.io/devfolio/))*
 - **GitHub Profile:** [@Anderson-Oloroso](https://github.com/Anderson-Oloroso)
 - **Engineering Lab:** [Lotus Neo (`lotusneo.dev`)](https://lotusneo.dev)
 - **LinkedIn:** [linkedin.com/in/Anderson-oloroso](https://linkedin.com/in/Anderson-oloroso)

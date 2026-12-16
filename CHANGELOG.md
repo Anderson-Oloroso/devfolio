@@ -2,6 +2,11 @@
 
 All notable changes to **DevFolio** are documented in this file following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.7.2] - 2026-12-16
+
+### Changed
+- **Custom Domain Support (`security.ts`, `README.md`):** Added `https://devfolio.lotusneo.dev` to built-in `CORS` allowed origins for the serverless contact endpoint and updated primary deployment links.
+
 ## [1.7.1] - 2026-12-15
 
 ### Fixed
