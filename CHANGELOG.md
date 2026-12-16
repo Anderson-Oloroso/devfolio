@@ -2,6 +2,12 @@
 
 All notable changes to **DevFolio** are documented in this file following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.7.3] - 2026-12-16
+
+### Changed
+- **SEO Canonical & OpenGraph Metadata (`index.html`, `.env.example`):** Added `<link rel="canonical" href="https://devfolio.lotusneo.dev/" />`, `og:url`, and absolute `og:image` targeting the custom domain, plus updated `.env.example` `ALLOWED_ORIGINS`.
+- **Lotus Neo Project Telemetry Sync (`projects.ts`):** Updated the `lotusneo` showcase metadata to reflect the `v2.0.0` interactive architecture upgrade on `lotusneo.dev`.
+
 ## [1.7.2] - 2026-12-16
 
 ### Changed
